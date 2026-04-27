@@ -1,0 +1,541 @@
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="LVR_SG_VoyageConversion" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Prompt_Assignment" Type="InOutArgument(x:String)" />
+    <x:Property Name="vCompany" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTerminalFilePath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorSnapShotPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskStatus" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorDescription" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorLineNo" Type="InOutArgument(x:String)" />
+    <x:Property Name="vLogType" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskDetails" Type="InOutArgument(x:String)" />
+    <x:Property Name="m_string_start_in_path" Type="InOutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+    
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="1523,3435" sap2010:WorkflowViewState.IdRef="Sequence_19">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[&quot;LVR_SG_VoyageConversion.xaml&quot;]" Name="WorkflowName" />
+      <Variable x:TypeArguments="x:Boolean" Default="[true]" Name="M_IsBotExecutedSuccessfully" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Excel_Column" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Excel_Column_1" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Loop_Counter_1" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Error_Description" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="Error_LineNumber" />
+      <Variable x:TypeArguments="sd:DataTable" Name="m_temp_get_multiple_cells_1" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))" Default="[new Dictionary(of String,  Dictionary(of String, String))]" Name="ExcelSession" />
+      <Variable x:TypeArguments="x:String" Name="defaultSheet" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:Comment DisplayName="Comment 1" sap:VirtualizedContainerService.HintSize="470,225" sap2010:WorkflowViewState.IdRef="Comment_1" Text="LVR SG CompanyConversion&#xA;##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=7211ed47-6ad2-4d82-bab5-de64e0c9f486" DisplayName="TryCatch 1" sap:VirtualizedContainerService.HintSize="470,2762" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="468,1170" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=37861166-d30c-4ba5-9f56-a5e7646689c1&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\&#xA;return=vErrorSnapShotPath" DisplayName="Assign 1" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bb19d63e-5a3c-4f07-af75-3284213eb155&#xA;sourceString=$vErrorSnapShotPath$&#xA;return=vErrorSnapShotPath" DisplayName="Assign 2" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:Comment DisplayName="Excel operation block 1" sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Comment_2" Text="_TODO:_ Excel operation block, optimisations may be necessary" />
+          <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bf91a3c8-370f-4cf6-a983-88843c23ca22&#xA;filePath=file://$vTerminalFilePath$&#xA;sheetName=Sheet1&#xA;loadAddIns=False&#xA;isSecure=False&#xA;containsHeader=False&#xA;isSpecificSheet=True&#xA;fileAccessMode=EDIT&#xA;excludeHiddenSheets=True" DisplayName="Assign 3" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[ExcelSession("Conversion")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(of String, String)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bf91a3c8-370f-4cf6-a983-88843c23ca22&#xA;filePath=file://$vTerminalFilePath$&#xA;sheetName=Sheet1&#xA;loadAddIns=False&#xA;isSecure=False&#xA;containsHeader=False&#xA;isSpecificSheet=True&#xA;fileAccessMode=EDIT&#xA;excludeHiddenSheets=True" DisplayName="Assign 4" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[ExcelSession("Conversion")("FileName")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vTerminalFilePath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ExcelApplicationScope Password="{x:Null}" SensitivityLabel="{x:Null}" sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bf91a3c8-370f-4cf6-a983-88843c23ca22&#xA;filePath=file://$vTerminalFilePath$&#xA;sheetName=Sheet1&#xA;loadAddIns=False&#xA;isSecure=False&#xA;containsHeader=False&#xA;isSpecificSheet=True&#xA;fileAccessMode=EDIT&#xA;excludeHiddenSheets=True" DisplayName="ExcelApplicationScope 1" sap:VirtualizedContainerService.HintSize="434,162" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" SensitivityOperation="None" WorkbookPath="[vTerminalFilePath]">
+            <ui:ExcelApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ContextTarget" />
+                </ActivityAction.Argument>
+                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_1">
+                  <ui:ExcelGetWorkbookSheet sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bf91a3c8-370f-4cf6-a983-88843c23ca22&#xA;filePath=file://$vTerminalFilePath$&#xA;sheetName=Sheet1&#xA;loadAddIns=False&#xA;isSecure=False&#xA;containsHeader=False&#xA;isSpecificSheet=True&#xA;fileAccessMode=EDIT&#xA;excludeHiddenSheets=True" DisplayName="ExcelGetWorkbookSheet 1" sap2010:WorkflowViewState.IdRef="ExcelGetWorkbookSheet_1" Index="[0]" Sheet="[defaultSheet]" />
+                </Sequence>
+              </ActivityAction>
+            </ui:ExcelApplicationScope.Body>
+          </ui:ExcelApplicationScope>
+          <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bf91a3c8-370f-4cf6-a983-88843c23ca22&#xA;filePath=file://$vTerminalFilePath$&#xA;sheetName=Sheet1&#xA;loadAddIns=False&#xA;isSecure=False&#xA;containsHeader=False&#xA;isSpecificSheet=True&#xA;fileAccessMode=EDIT&#xA;excludeHiddenSheets=True" DisplayName="Assign 5" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[ExcelSession("Conversion")("Sheet")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[defaultSheet]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:Comment sap2010:Annotation.AnnotationText="command=enableDisableAutoUpdate&#xA;uid=75347a3a-3816-4201-bc94-25d9c993979d&#xA;enableDisableScreenUpdateOption=disable" DisplayName="Not Migrated 1" sap2010:WorkflowViewState.IdRef="Comment_3" Text="_TODO:_ enableDisableAutoUpdate" />
+          <ui:Comment DisplayName="Excel operation block 2" sap2010:WorkflowViewState.IdRef="Comment_4" Text="_TODO:_ Adjust the range used in the following activity based on the input excel number of columns/rows" />
+          <ui:ReadRange WorkbookPathResource="{x:Null}" AddHeaders="True" sap2010:Annotation.AnnotationText="command=GetMultipleCells&#xA;uid=aa28aac4-f1a8-4dbc-926e-c3de914dbbbc&#xA;loopSelection=ALL_ROWS&#xA;readOption=READ_CELL_VALUE&#xA;return=m-temp-get-multiple-cells-1" DataTable="[m_temp_get_multiple_cells_1]" DisplayName="ReadRange 1" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="[Nothing]" SheetName="[ExcelSession(&quot;Conversion&quot;)(&quot;Sheet&quot;)]" WorkbookPath="[ExcelSession(&quot;Conversion&quot;)(&quot;FileName&quot;)]" />
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=307755f6-5edd-4e51-8fb5-a70c547fc69e&#xA;sourceString=0&#xA;return=Loop-Counter-1" DisplayName="Assign 6" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=65ec5d73-a374-4467-be1a-f03f5143b906&#xA;attributes.return=Loop-Excel-Column-1&#xA;loopType=ITERATOR" DataTable="[m_temp_get_multiple_cells_1]" DisplayName="ForEachRow 1" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Loop_Excel_Column_1" />
+                </ActivityAction.Argument>
+                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_13">
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=c9b98f44-9fcc-4ffd-8d1e-e885a39e7f12&#xA;sourceString=$Loop-Counter-1.LegacyAutomation:getIncrementedNumber.Number:toString$&#xA;return=Loop-Counter-1" DisplayName="Assign 7" sap2010:WorkflowViewState.IdRef="Assign_7">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[(Integer.Parse(Loop_Counter_1) + 1).ToString()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5c65b401-ceaa-4456-abf6-970a32347418&#xA;sourceRecord=Loop-Excel-Column-1&#xA;return=Loop-Excel-Column" DisplayName="Assign 8" sap2010:WorkflowViewState.IdRef="Assign_8">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[Loop_Excel_Column]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[Loop_Excel_Column_1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=bcb0b05d-1413-4925-b280-a59bf28957fd&#xA;condition=legacyConditionVariable" Condition="[Loop_Counter_1 &lt;&gt; &quot;1&quot;]" DisplayName="If 5" sap2010:WorkflowViewState.IdRef="If_5">
+                    <If.Then>
+                      <Sequence sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8c4203a4-c27d-47a4-acc2-49006f486bf0&#xA;return=Prompt-Assignment" DisplayName="Assign 9" sap2010:WorkflowViewState.IdRef="Assign_9">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=683b0741-d47c-491b-a897-90aed17858ed&#xA;sourceString=$Prompt-Assignment$&#xA;return=Prompt-Assignment" DisplayName="Assign 10" sap2010:WorkflowViewState.IdRef="Assign_10">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[Prompt_Assignment]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=3f68becf-5679-4762-9ef4-639cd97a99cc&#xA;sourceString=$Loop-Excel-Column-1[1]$&#xA;return=Prompt-Assignment" DisplayName="Assign 11" sap2010:WorkflowViewState.IdRef="Assign_11">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[Loop_Excel_Column_1(1).ToString()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=bec1fa5a-9e1a-4f88-a6e2-508bb99947c1&#xA;condition=legacyConditionVariable" Condition="[Prompt_Assignment &lt;&gt; &quot;&quot;]" DisplayName="If 4" sap2010:WorkflowViewState.IdRef="If_4">
+                          <If.Then>
+                            <Sequence sap2010:WorkflowViewState.IdRef="Sequence_11">
+                              <ui:IfElseIf sap2010:Annotation.AnnotationText="command=if&#xA;uid=81b78d61-5d9f-49a3-80d0-2903d47439c9&#xA;condition=stringVariable" DisplayName="IfElseIf 1" sap2010:WorkflowViewState.IdRef="IfElseIf_1">
+                                <ui:IfElseIf.ConditionBlocks>
+                                  <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                                    <ui:IfElseIfBlock BlockType="If" Condition="[vCompany.Contains(&quot;CNC&quot;)]" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_1">
+                                      <ui:IfElseIfBlock.Then>
+                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_4">
+                                          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=c59391d7-c6cb-4fa3-9300-37b568676802&#xA;condition=stringVariable" Condition="[Prompt_Assignment.Contains(&quot;1MA&quot;)]" DisplayName="If 1" sap2010:WorkflowViewState.IdRef="If_1">
+                                            <If.Then>
+                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_2">
+                                                <ui:Replace sap2010:Annotation.AnnotationText="command=replace&#xA;uid=d2ad4cfc-7519-4683-a8c9-3e2c4a766b26&#xA;sourceString=$Prompt-Assignment$&#xA;find=1MA&#xA;replaceWith=1NC&#xA;startIndex=1&#xA;count=-1&#xA;isCaseSensitive=false&#xA;isRegularExpression=false&#xA;return=Prompt-Assignment" DisplayName="Replace 1" sap2010:WorkflowViewState.IdRef="Replace_1" Input="[Prompt_Assignment]" IsBuilderTabModified="False" Pattern="1MA" RegexOption="IgnoreCase" Replacement="1NC" Result="[Prompt_Assignment]" />
+                                              </Sequence>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=68282a1f-c5f7-43dd-aede-33097ed7e761&#xA;sourceString=$Prompt-Assignment$CNC&#xA;return=Prompt-Assignment" DisplayName="Assign 12" sap2010:WorkflowViewState.IdRef="Assign_12">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[Prompt_Assignment+"CNC"]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=021cdd1c-7bad-4f82-89ff-47feb3748f44&#xA;sourceString=$Prompt-Assignment$&#xA;return=Prompt-Assignment" DisplayName="Assign 13" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[Prompt_Assignment]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                              </Sequence>
+                                            </If.Else>
+                                          </If>
+                                        </Sequence>
+                                      </ui:IfElseIfBlock.Then>
+                                    </ui:IfElseIfBlock>
+                                    <ui:IfElseIfBlock BlockType="ElseIf" Condition="[vCompany.Contains(&quot;ANL&quot;)]" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_2">
+                                      <ui:IfElseIfBlock.Then>
+                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=7a7a40fd-fcdd-4cc6-af61-06eaa68f9ce5&#xA;condition=stringVariable" Condition="[Prompt_Assignment.Contains(&quot;1MA&quot;)]" DisplayName="If 2" sap2010:WorkflowViewState.IdRef="If_2">
+                                            <If.Then>
+                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                                <ui:Replace sap2010:Annotation.AnnotationText="command=replace&#xA;uid=93b6fd18-dace-4fba-a6cf-d75457ac56ae&#xA;sourceString=$Prompt-Assignment$&#xA;find=1MA&#xA;replaceWith=1NL&#xA;startIndex=1&#xA;count=-1&#xA;isCaseSensitive=false&#xA;isRegularExpression=false&#xA;return=Prompt-Assignment" DisplayName="Replace 2" sap2010:WorkflowViewState.IdRef="Replace_2" Input="[Prompt_Assignment]" IsBuilderTabModified="False" Pattern="1MA" RegexOption="IgnoreCase" Replacement="1NL" Result="[Prompt_Assignment]" />
+                                              </Sequence>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7beef2e2-33ab-4bc8-ae5f-b82c2a7b3e44&#xA;sourceString=$Prompt-Assignment$ANL&#xA;return=Prompt-Assignment" DisplayName="Assign 14" sap2010:WorkflowViewState.IdRef="Assign_14">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[Prompt_Assignment+"ANL"]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=233d60e7-5d1c-476b-8476-54abf6acac8f&#xA;sourceString=$Prompt-Assignment$&#xA;return=Prompt-Assignment" DisplayName="Assign 15" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[Prompt_Assignment]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                              </Sequence>
+                                            </If.Else>
+                                          </If>
+                                        </Sequence>
+                                      </ui:IfElseIfBlock.Then>
+                                    </ui:IfElseIfBlock>
+                                    <ui:IfElseIfBlock BlockType="ElseIf" Condition="[vCompany.Contains(&quot;APL&quot;)]" sap2010:WorkflowViewState.IdRef="IfElseIfBlock_3">
+                                      <ui:IfElseIfBlock.Then>
+                                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=3eccdf84-58d9-4578-9f50-084a9ff79153&#xA;condition=stringVariable" Condition="[Prompt_Assignment.Contains(&quot;1MA&quot;)]" DisplayName="If 3" sap2010:WorkflowViewState.IdRef="If_3">
+                                            <If.Then>
+                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                                <ui:Replace sap2010:Annotation.AnnotationText="command=replace&#xA;uid=7202aa6f-3ab2-457a-a8ff-5e0c3420d463&#xA;sourceString=$Prompt-Assignment$&#xA;find=1MA&#xA;replaceWith=1PL&#xA;startIndex=1&#xA;count=-1&#xA;isCaseSensitive=false&#xA;isRegularExpression=false&#xA;return=Prompt-Assignment" DisplayName="Replace 3" sap2010:WorkflowViewState.IdRef="Replace_3" Input="[Prompt_Assignment]" IsBuilderTabModified="False" Pattern="1MA" RegexOption="IgnoreCase" Replacement="1PL" Result="[Prompt_Assignment]" />
+                                              </Sequence>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=2fb1c6c6-d76a-4263-b160-a97eae2012fb&#xA;sourceString=$Prompt-Assignment$APL&#xA;return=Prompt-Assignment" DisplayName="Assign 16" sap2010:WorkflowViewState.IdRef="Assign_16">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[Prompt_Assignment+"APL"]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=c0710ffe-9706-482c-ba77-2a2c92ee1087&#xA;sourceString=$Prompt-Assignment$&#xA;return=Prompt-Assignment" DisplayName="Assign 17" sap2010:WorkflowViewState.IdRef="Assign_17">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[Prompt_Assignment]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                              </Sequence>
+                                            </If.Else>
+                                          </If>
+                                        </Sequence>
+                                      </ui:IfElseIfBlock.Then>
+                                    </ui:IfElseIfBlock>
+                                  </sc:BindingList>
+                                </ui:IfElseIf.ConditionBlocks>
+                              </ui:IfElseIf>
+                              <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=e2ebbbe3-6e50-4167-951c-cef7745072bd&#xA;cell=B$Loop-Counter-1$&#xA;value=$Prompt-Assignment$&#xA;cellOption=SPECIFIC_CELL" Cell="[&quot;B&quot;+Loop_Counter_1]" DisplayName="WriteCell 1" sap2010:WorkflowViewState.IdRef="WriteCell_1" SheetName="[ExcelSession(&quot;Conversion&quot;)(&quot;Sheet&quot;)]" Text="[Prompt_Assignment]" WorkbookPath="[ExcelSession(&quot;Conversion&quot;)(&quot;FileName&quot;)]" />
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <ui:Comment DisplayName="Comment 6" sap2010:WorkflowViewState.IdRef="Comment_5" Text="Excel: Save Spreadsheet - No migration necesary" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="468,1328" sap2010:WorkflowViewState.IdRef="Sequence_15">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=7211ed47-6ad2-4d82-bab5-de64e0c9f486" DisplayName="Assign 18" sap2010:WorkflowViewState.IdRef="Assign_18">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=a7f09026-e13e-45fb-9985-7d77ddb8894e&#xA;source=constant&#xA;userDefined=false&#xA;return=M-IsBotExecutedSuccessfully" DisplayName="Assign 19" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_19">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[M_IsBotExecutedSuccessfully]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[false]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" sap2010:Annotation.AnnotationText="command=createFolder&#xA;uid=cdda68c3-be94-4288-81eb-edf007803f2c&#xA;folderPath=$@AAApplicationPath$\Temp\Error Handling&#xA;isOverwrite=True" DisplayName="CreateDirectory 1" sap:VirtualizedContainerService.HintSize="434,113" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Temp\Error Handling&quot;]" />
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=77f19e4d-a578-4965-bd3e-0b983fd437d1&#xA;sourceString=$vErrorSnapShotPath$Error_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$_$System:Hour.Number:toString$_$System:Minute.Number:toString$_$System:Second.Number:toString$.png&#xA;return=m-string-start-in-path" DisplayName="Assign 20" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_20">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath+"Error_"+Date.Now.Day.ToString()+"_"+Date.Now.Month.ToString()+"_"+Date.Now.Year.ToString()+"_"+Date.Now.Hour.ToString()+"_"+Date.Now.Minute.ToString()+"_"+Date.Now.Second.ToString()+".png"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <uix:NTakeScreenshot sap2010:Annotation.AnnotationText="command=captureDesktop&#xA;uid=714189aa-07ba-42e0-b8d8-cf8bd0d611a4&#xA;filePath=file://$m-string-start-in-path$&#xA;isOverwriteFile=True" DisplayName="NTakeScreenshot 1" FileName="[m_string_start_in_path]" FileNameMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,277" sap2010:WorkflowViewState.IdRef="NTakeScreenshot_1" />
+              <ui:WriteTextFile File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=4ca09548-d2da-42e8-ad95-2fa022493139&#xA;filePath=file://$@AAApplicationPath$/Temp/Error%20Handling/Error%20Message.txt&#xA;logContent=$Error-LineNumber.Number:toString$&#xA;$Error-Description$&#xA;appendTimestamp=False&#xA;logOption=OVERWRITE_FILE&#xA;encodingValue=UTF8" DisplayName="LogToFile 1" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Temp/Error%20Handling/Error%20Message.txt&quot;]" sap:VirtualizedContainerService.HintSize="434,167" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[Error_LineNumber.ToString()+Environment.NewLine+Error_Description]" />
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d0c1d71d-e179-43f7-a299-dc07b3f49d33&#xA;sourceString=Fail&#xA;return=vTaskStatus" DisplayName="Assign 21" sap:VirtualizedContainerService.HintSize="434,175" sap2010:WorkflowViewState.IdRef="Assign_21">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Fail"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=ed5b5836-b476-443e-9be7-c0d430b19c86&#xA;sourceString=$vTaskStatus$&#xA;return=vTaskStatus" DisplayName="Assign 22" sap:VirtualizedContainerService.HintSize="434,166" sap2010:WorkflowViewState.IdRef="Assign_22">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[vTaskStatus]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="468,90" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=90323988-6203-4d03-b082-7af0019937b2" DisplayName="TryCatch 2" sap:VirtualizedContainerService.HintSize="470,425" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,140" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=3fb1ebba-49ec-41e8-9a32-c79f66b32050&#xA;condition=stringVariable" Condition="[vTaskStatus.Contains(&quot;Fail&quot;)]" DisplayName="If 6" sap:VirtualizedContainerService.HintSize="452,1124" sap2010:WorkflowViewState.IdRef="If_6">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,927" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=37cb1955-ebcb-461d-9b53-51a0d656abb9&#xA;sourceString=Error&#xA;return=vLogType" DisplayName="Assign 23" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_23">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLogType]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Error"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=894c1065-9f08-4a6f-96f2-769cc563ad08&#xA;sourceString=$vLogType$&#xA;return=vLogType" DisplayName="Assign 24" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_24">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLogType]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vLogType]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=08429c1b-9ead-431d-b51a-eb273d14679e&#xA;sourceString=$System:AATaskName$&#xA;return=vTaskDetails" DisplayName="Assign 25" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_25">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskDetails]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[WorkflowName]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d365d2cb-c8a2-4893-902e-baa48357d59c&#xA;sourceString=$vTaskDetails$&#xA;return=vTaskDetails" DisplayName="Assign 26" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_26">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskDetails]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vTaskDetails]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LVR_Logs&#xA;uid=1d71e15e-0e34-4ed2-9f19-f1c0b0c57433&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: [&#xA;    {&#xA;      &quot;key&quot;: &quot;vLogType&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$vLogType$&quot;&#xA;      }&#xA;    },&#xA;    {&#xA;      &quot;key&quot;: &quot;vTaskDetails&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$vTaskDetails$&quot;&#xA;      }&#xA;    },&#xA;    {&#xA;      &quot;key&quot;: &quot;vErrorLineNo&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$Error-LineNumber.Number:toString$&quot;&#xA;      }&#xA;    },&#xA;    {&#xA;      &quot;key&quot;: &quot;vErrorDescription&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$Error-Description$&quot;&#xA;      }&#xA;    }&#xA;  ]&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorDescription&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorDescription&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorLineNo&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorLineNo&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vLogType&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vLogType&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskDetails&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskDetails&quot;&#xA;    }&#xA;  }&#xA;]" DisplayName="InvokeWorkflowFile 1" sap:VirtualizedContainerService.HintSize="334,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LVR_Logs.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vLogType">[vLogType]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vTaskDetails">[vTaskDetails]</InOutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="vErrorLineNo">[Error_LineNumber.ToString()]</InArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vErrorDescription">[Error_Description]</InOutArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,100" sap2010:WorkflowViewState.IdRef="Sequence_18">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=90323988-6203-4d03-b082-7af0019937b2" DisplayName="Assign 27" sap2010:WorkflowViewState.IdRef="Assign_27">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e3927a31-f384-4f74-a687-b9beb72a582a&#xA;sourceString=$Error-LineNumber.Number:toString$    $Error-Description$&#xA;return=vErrorDescription" DisplayName="Assign 28" sap2010:WorkflowViewState.IdRef="Assign_28">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vErrorDescription]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String" xml:space="preserve">[Error_LineNumber.ToString()+"    "+Error_Description]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap2010:WorkflowViewState.IdRef="Sequence_21" />
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

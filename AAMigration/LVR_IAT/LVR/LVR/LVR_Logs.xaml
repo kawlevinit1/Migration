@@ -1,0 +1,286 @@
+﻿<Activity mc:Ignorable="sap2010" x:Class="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="vErrorLogPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vAuditLogPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorSnapShotPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vLogType" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskDetails" Type="InOutArgument(x:String)" />
+    <x:Property Name="vProcess_Step" Type="InOutArgument(x:String)" />
+    <x:Property Name="vStatus" Type="InOutArgument(x:String)" />
+    <x:Property Name="vRemarks" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorLineNo" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorDescription" Type="InOutArgument(x:String)" />
+    <x:Property Name="m_string_start_in_path_condition_2_1" Type="InOutArgument(x:String)" />
+    <x:Property Name="m_string_start_in_path" Type="InOutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+    
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+    
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Error_Description" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="Error_LineNumber" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vStrError" />
+      <Variable x:TypeArguments="x:Boolean" Name="FileExists" />
+    </Sequence.Variables>
+    <ui:Comment DisplayName="Comment 1" Text="##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=b3dc07fc-c9a6-46f5-bfb2-802f2a26218e" DisplayName="TryCatch 1">
+      <TryCatch.Try>
+        <Sequence>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=b9683277-8a4a-4209-94ec-3c5f2047057c&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\AuditLog\LVR_AuditLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.CSV&#xA;return=vAuditLogPath" DisplayName="Assign 1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vAuditLogPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\AuditLog\LVR_AuditLog_"+Date.Now.Day.ToString()+"_"+Date.Now.Month.ToString()+"_"+Date.Now.Year.ToString()+".CSV"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=de39836a-be3c-418f-ba9a-3407340d0bb2&#xA;sourceString=$vAuditLogPath$&#xA;return=vAuditLogPath" DisplayName="Assign 2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vAuditLogPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vAuditLogPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d1ca20bc-b363-40c1-ac3d-406a9cc03bdc&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\AuditLog\LVR_ErrorLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.TXT&#xA;return=vErrorLogPath" DisplayName="Assign 3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorLogPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\AuditLog\LVR_ErrorLog_"+Date.Now.Day.ToString()+"_"+Date.Now.Month.ToString()+"_"+Date.Now.Year.ToString()+".TXT"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=18e0e41e-3cd0-48e6-9a2a-912f01d37123&#xA;sourceString=$vErrorLogPath$&#xA;return=vErrorLogPath" DisplayName="Assign 4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorLogPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vErrorLogPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=66bed7d9-c105-49c3-814c-294d66979a1c&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\&#xA;return=vErrorSnapShotPath" DisplayName="Assign 5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=fa109187-4bf8-4e8e-95bb-d9e7e964bb6d&#xA;sourceString=$vErrorSnapShotPath$&#xA;return=vErrorSnapShotPath" DisplayName="Assign 6">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:IfElseIf sap2010:Annotation.AnnotationText="command=if&#xA;uid=89d25635-bcae-43c8-a948-0ea5318704e2&#xA;condition=stringVariable" DisplayName="IfElseIf 1">
+            <ui:IfElseIf.ConditionBlocks>
+              <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                <ui:IfElseIfBlock BlockType="If" Condition="[vLogType.Contains(&quot;Audit&quot;)]">
+                  <ui:IfElseIfBlock.Then>
+                    <Sequence>
+                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=49a23fd0-c82a-4595-a210-a731d2ceddf9&#xA;sourceString=$vAuditLogPath$&#xA;return=m-string-start-in-path-condition-2-1" DisplayName="Assign 7">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[m_string_start_in_path_condition_2_1]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[vAuditLogPath]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:PathExists Resource="{x:Null}" sap2010:Annotation.AnnotationText="command=if&#xA;uid=ba6e0972-44e7-449e-9946-ba0b952baa6b&#xA;condition=fileNotExists" DisplayName="PathExists 1" Exists="[FileExists]" Path="[m_string_start_in_path_condition_2_1]" PathType="File" />
+                      <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=ba6e0972-44e7-449e-9946-ba0b952baa6b&#xA;condition=fileNotExists" Condition="[not FileExists]" DisplayName="If 1">
+                        <If.Then>
+                          <Sequence>
+                            <ui:CreateFile ContinueOnError="{x:Null}" Output="{x:Null}" sap2010:Annotation.AnnotationText="command=createFile&#xA;uid=db7c54fa-b2b7-4fa7-83c0-b7314db31a93&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.txt&#xA;isOverwrite=True" DisplayName="CreateFile 1" Name="[&quot;LVR_AuditLog_&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;.txt&quot;]" Path="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog&quot;]" />
+                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8e575c49-e8a2-4f3a-865b-6f6daed3d17a&#xA;sourceString=$vAuditLogPath$&#xA;return=m-string-start-in-path" DisplayName="Assign 8">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[vAuditLogPath]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=1fc99b16-50ec-4c3a-bf3d-e71275b540f5&#xA;filePath=file://$m-string-start-in-path$&#xA;logContent=Task,ProcessStep,TimeStamp,Status,Comments&#xA;appendTimestamp=False&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 1" FileName="[m_string_start_in_path]" Text="Task,ProcessStep,TimeStamp,Status,Comments" UseDefaultEncoding="[true]" />
+                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=149d2ec6-c534-49b8-b4e5-c84767752e0a&#xA;sourceString=$vAuditLogPath$&#xA;return=m-string-start-in-path" DisplayName="Assign 9">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[vAuditLogPath]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=dbe8be82-1c41-4372-b481-1b62d5b311b9&#xA;filePath=file://$m-string-start-in-path$&#xA;logContent=$vTaskDetails$,$vProcess_Step$,$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$_$System:Hour.Number:toString$_$System:Minute.Number:toString$,$vStatus$,$vRemarks$&#xA;appendTimestamp=False&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 2" FileName="[m_string_start_in_path]" Text="[vTaskDetails+&quot;,&quot;+vProcess_Step+&quot;,&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;_&quot;+Date.Now.Hour.ToString()+&quot;_&quot;+Date.Now.Minute.ToString()+&quot;,&quot;+vStatus+&quot;,&quot;+vRemarks]" UseDefaultEncoding="[true]" />
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence>
+                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=b9bdb62d-a421-417d-bece-90db8e8dfe88&#xA;sourceString=$vAuditLogPath$&#xA;return=m-string-start-in-path" DisplayName="Assign 10">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[vAuditLogPath]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=4a7c4e80-29d0-4b7c-85c7-0e2c3f0cc665&#xA;filePath=file://$m-string-start-in-path$&#xA;logContent=$vTaskDetails$,$vProcess_Step$,$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$_$System:Hour.Number:toString$_$System:Minute.Number:toString$,$vStatus$,$vRemarks$&#xA;appendTimestamp=False&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 3" FileName="[m_string_start_in_path]" Text="[vTaskDetails+&quot;,&quot;+vProcess_Step+&quot;,&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;_&quot;+Date.Now.Hour.ToString()+&quot;_&quot;+Date.Now.Minute.ToString()+&quot;,&quot;+vStatus+&quot;,&quot;+vRemarks]" UseDefaultEncoding="[true]" />
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                    </Sequence>
+                  </ui:IfElseIfBlock.Then>
+                </ui:IfElseIfBlock>
+                <ui:IfElseIfBlock BlockType="ElseIf" Condition="[vLogType.Contains(&quot;Error&quot;)]">
+                  <ui:IfElseIfBlock.Then>
+                    <Sequence>
+                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=87fa111f-9a26-4bc3-b4e2-c31594027d69&#xA;sourceString=$vErrorLogPath$&#xA;return=m-string-start-in-path-condition-2-1" DisplayName="Assign 11">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[m_string_start_in_path_condition_2_1]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[vErrorLogPath]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:PathExists Resource="{x:Null}" sap2010:Annotation.AnnotationText="command=if&#xA;uid=a9a6c946-ee1d-4b0c-a1e0-6dbe92c498c7&#xA;condition=fileNotExists" DisplayName="PathExists 2" Exists="[FileExists]" Path="[m_string_start_in_path_condition_2_1]" PathType="File" />
+                      <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=a9a6c946-ee1d-4b0c-a1e0-6dbe92c498c7&#xA;condition=fileNotExists" Condition="[not FileExists]" DisplayName="If 2">
+                        <If.Then>
+                          <Sequence>
+                            <ui:CreateFile ContinueOnError="{x:Null}" Output="{x:Null}" sap2010:Annotation.AnnotationText="command=createFile&#xA;uid=e8c8650f-51bd-499f-843a-2aca8c5e8a77&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/ErrorLog/LVR_ErrorLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.txt&#xA;isOverwrite=True" DisplayName="CreateFile 2" Name="[&quot;LVR_ErrorLog_&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;.txt&quot;]" Path="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/ErrorLog&quot;]" />
+                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=cc12c396-52b2-4511-a5d1-fd62410c7a4a&#xA;sourceString=$vErrorLogPath$&#xA;return=m-string-start-in-path" DisplayName="Assign 12">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[vErrorLogPath]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=aec24ef2-a5d9-49ed-9f30-74764c34eb03&#xA;filePath=file://$m-string-start-in-path$&#xA;logContent=*******************************************************************************************************************************************************&#xA;Task       :$vTaskDetails$&#xA;Error Line:$vErrorLineNo$&#xA;Description:$vErrorDescription$&#xA;&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 4" FileName="[m_string_start_in_path]" Text="[&quot;*******************************************************************************************************************************************************&quot;+Environment.NewLine+&quot;Task       :&quot;+vTaskDetails+Environment.NewLine+&quot;Error Line:&quot;+vErrorLineNo+Environment.NewLine+&quot;Description:&quot;+vErrorDescription+Environment.NewLine+&quot; &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence>
+                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=cd145942-59bb-4691-a103-d063433fcc78&#xA;sourceString=$vErrorLogPath$&#xA;return=m-string-start-in-path" DisplayName="Assign 13">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[vErrorLogPath]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=75272dd2-7364-4d2c-bb95-ac018d3c1c98&#xA;filePath=file://$m-string-start-in-path$&#xA;logContent=$vTaskDetails$,$vErrorLineNo$,$vErrorDescription$,$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$_$System:Hour.Number:toString$_$System:Minute.Number:toString$&#xA;appendTimestamp=False&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 5" FileName="[m_string_start_in_path]" Text="[vTaskDetails+&quot;,&quot;+vErrorLineNo+&quot;,&quot;+vErrorDescription+&quot;,&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;_&quot;+Date.Now.Hour.ToString()+&quot;_&quot;+Date.Now.Minute.ToString()]" UseDefaultEncoding="[true]" />
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                    </Sequence>
+                  </ui:IfElseIfBlock.Then>
+                </ui:IfElseIfBlock>
+              </sc:BindingList>
+            </ui:IfElseIf.ConditionBlocks>
+          </ui:IfElseIf>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=b3dc07fc-c9a6-46f5-bfb2-802f2a26218e" DisplayName="Assign 14">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=2f364640-d401-451f-9d15-be326c2a9052&#xA;sourceString=$Error-LineNumber.Number:toString$ $Error-Description$&#xA;return=vStrError" DisplayName="Assign 15">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vStrError]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Error_LineNumber.ToString()+" "+Error_Description]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

@@ -1,0 +1,347 @@
+﻿<Activity mc:Ignorable="sap2010" x:Class="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="vAuditLogPath" Type="InArgument(x:String)" />
+    <x:Property Name="vTabTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+    
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="SampleNumber" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="SampleString" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="ErrorMessage" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="ErrorLineNumber" />
+      <Variable x:TypeArguments="x:Double" Default="[1]" Name="vDelay" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vActiveWindow" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vFirstTabTitle" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vTaskName" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vTabFlag" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vLoopCounter" />
+      <Variable x:TypeArguments="ui:Window" Name="activeWindow" />
+    </Sequence.Variables>
+    <ui:Comment DisplayName="Comment 1" Text="Task Name- Close_EdgeTab&#xA;Description- This task closes individual tab inside Edge Browser&#xA;Date- 24-Sep-2024&#xA;Developer- Vivek Goklani" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=224c13fe-91f5-432c-8899-9311b228f245" DisplayName="TryCatch 1">
+      <TryCatch.Try>
+        <Sequence>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4aa856e3-8d0c-485e-b77d-cb816be1e2bb&#xA;sourceString=Close_EdgeTab&#xA;return=vTaskName" DisplayName="Assign 1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vTaskName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Close_EdgeTab"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=caa94ddc-9830-4b5d-ad12-76c7e2495fc3&#xA;sourceString=False&#xA;return=vTabFlag" DisplayName="Assign 2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vTabFlag]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["False"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:Comment DisplayName="Comment 5" Text="Inputs for testing" />
+          <ui:CommentOut DisplayName="Commented Out">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities">
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=42c21712-caff-4d1c-84a4-3cf73a1d590d&#xA;sourceString=C:\Users\ADM.VGOKLANI\Documents\Automation Anywhere Files\Automation Anywhere\My Docs\BayPlan\Logs\test.txt&#xA;return=vAuditLogPath" DisplayName="Assign 3">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vAuditLogPath]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["C:\Users\ADM.VGOKLANI\Documents\Automation Anywhere Files\Automation Anywhere\My Docs\BayPlan\Logs\test.txt"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ui:CommentOut.Body>
+          </ui:CommentOut>
+          <ui:CommentOut DisplayName="Commented Out">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities">
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e93ef76e-7af4-4a4b-8f29-ab92cb55e133&#xA;sourceString=*Cognos*&#xA;return=vTabTitle" DisplayName="Assign 4">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTabTitle]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["*Cognos*"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ui:CommentOut.Body>
+          </ui:CommentOut>
+          <ui:Comment DisplayName="Comment 6" Text="Inputs for testing" />
+          <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=d618d3d4-4bad-4976-8be3-ff3c1890f636&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$ [INFO]- Task Started&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 1" FileName="[vAuditLogPath]" Text="[vTaskName+&quot; [INFO]- Task Started &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+          <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=8fdde226-b08e-4e0b-b934-0c370eccba8e&#xA;condition=windowExists" DisplayName="Check App State 2" HealingAgentBehavior="Disabled" Timeout="[5]">
+            <uix:NCheckState.IfExists>
+              <Sequence>
+                <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=8693130c-3ec4-42aa-bdf4-c213bccc6345&#xA;window=$Window2$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 1" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="fad69fdd-acf5-4f92-af86-d9ba087442d7">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence>
+                        <ui:ShowWindow Window="{x:Null}" sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=8693130c-3ec4-42aa-bdf4-c213bccc6345&#xA;window=$Window2$" DisplayName="ShowWindow 1" />
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                    </ActivityFunc>
+                  </uix:NApplicationCard.OCREngine>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Microsoft​ Edge*' /&gt;" />
+                  </uix:NApplicationCard.TargetApp>
+                </uix:NApplicationCard>
+                <ui:Comment DisplayName="Migrated 1" Text="Set title - no additional activities needed" />
+                <ui:GetActiveWindow sap2010:Annotation.AnnotationText="command=activeWindowTitle&#xA;uid=1e15c930-164f-4c76-9731-9ec501598906&#xA;return=vFirstTabTitle" ApplicationWindow="[activeWindow]" DisplayName="GetActiveWindow 1">
+                  <ui:GetActiveWindow.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                      </ActivityAction.Argument>
+                      <Sequence>
+                        <Assign DisplayName="Assign 5">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vFirstTabTitle]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[CType(activeWindow,UiPath.Core.UiElement).Get("title").ToString()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:GetActiveWindow.Body>
+                </ui:GetActiveWindow>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d8f121fe-3703-4aba-8ac8-c5fe5d2301a0&#xA;return=vActiveWindow" DisplayName="Assign 6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vActiveWindow]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InterruptibleWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=4e1af6c9-09f6-44be-9ba2-3e02431243a6&#xA;loopType=WHILE&#xA;condition=stringVariable&#xA;checkConditionAtEnd=False" Condition="[vActiveWindow &lt;&gt; vFirstTabTitle and CInt(vLoopCounter) &lt; 20]" DisplayName="InterruptibleWhile 1">
+                  <ui:InterruptibleWhile.Body>
+                    <Sequence>
+                      <Assign sap2010:Annotation.AnnotationText="command=increment&#xA;uid=4059c895-6ab8-4f21-a02a-42b7426ed515&#xA;source=$vLoopCounter$&#xA;by=1&#xA;return=vLoopCounter" DisplayName="Assign 7">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Double">[vLoopCounter]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Double">[vLoopCounter + 1]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=cd11be15-29db-4985-8676-764cc73d3be8&#xA;condition=windowExists" DisplayName="Check App State 1" HealingAgentBehavior="Disabled" Timeout="[5]">
+                        <uix:NCheckState.IfExists>
+                          <Sequence>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=ee5c1acb-3edb-4e9a-a8cc-afad9298a35f&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$  [INFO]- Target Tab- $vTabTitle$ found&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 2" FileName="[vAuditLogPath]" Text="[vTaskName+&quot;  [INFO]- Target Tab- &quot;+vTabTitle+&quot; found &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+                            <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=e8d527e4-526d-401c-9606-071ecbd34496&#xA;delayType=REGULAR&#xA;delayTime=$vDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 1" Duration="[TimeSpan.FromSeconds(vDelay)]" />
+                            <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=62392c9a-477d-48a3-a82f-511cc78f0da2&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[CTRL DOWN]w[CTRL UP]&#xA;delay=150" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 2" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="35052e7b-8306-47d3-bc44-c6f3c44603cb">
+                              <uix:NApplicationCard.Body>
+                                <ActivityAction x:TypeArguments="x:Object">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                  </ActivityAction.Argument>
+                                  <Sequence>
+                                    <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=62392c9a-477d-48a3-a82f-511cc78f0da2&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[CTRL DOWN]w[CTRL UP]&#xA;delay=150" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.15]" DisplayName="NTypeInto 1" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(ctrl)]w[u(ctrl)]" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </uix:NApplicationCard.Body>
+                              <uix:NApplicationCard.OCREngine>
+                                <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                  <ActivityFunc.Argument>
+                                    <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                  </ActivityFunc.Argument>
+                                </ActivityFunc>
+                              </uix:NApplicationCard.OCREngine>
+                              <uix:NApplicationCard.TargetApp>
+                                <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='{{vTabTitle}}' /&gt;" />
+                              </uix:NApplicationCard.TargetApp>
+                            </uix:NApplicationCard>
+                            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=4d4a5cb8-b31f-4e85-b413-30d4dcec0603&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$  [INFO]- Target Tab closed&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 3" FileName="[vAuditLogPath]" Text="[vTaskName+&quot;  [INFO]- Target Tab closed &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=911a050f-3386-45d7-bef2-2e017d783767&#xA;sourceString=True&#xA;return=vTabFlag" DisplayName="Assign 8">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[vTabFlag]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">["True"]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:Break sap2010:Annotation.AnnotationText="command=loop.commands.break&#xA;uid=2164e9f6-65e3-4731-88d4-1f212ca4066f" DisplayName="Break 1" />
+                          </Sequence>
+                        </uix:NCheckState.IfExists>
+                        <uix:NCheckState.IfNotExists>
+                          <Sequence>
+                            <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=fbaf1121-8544-4616-a9a6-3be1ab0334c3&#xA;delayType=REGULAR&#xA;delayTime=$vDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 2" Duration="[TimeSpan.FromSeconds(vDelay)]" />
+                            <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=6363ea83-ebf1-4e3c-9ec9-b2f665ab092f&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[CTRL DOWN][TAB][CTRL UP]&#xA;delay=150" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 3" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="2dfa2a5a-c833-43b2-8a01-7217bc939914">
+                              <uix:NApplicationCard.Body>
+                                <ActivityAction x:TypeArguments="x:Object">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                  </ActivityAction.Argument>
+                                  <Sequence>
+                                    <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=6363ea83-ebf1-4e3c-9ec9-b2f665ab092f&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[CTRL DOWN][TAB][CTRL UP]&#xA;delay=150" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.15]" DisplayName="NTypeInto 2" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(ctrl)][k(Tab)][u(ctrl)]" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </uix:NApplicationCard.Body>
+                              <uix:NApplicationCard.OCREngine>
+                                <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                  <ActivityFunc.Argument>
+                                    <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                  </ActivityFunc.Argument>
+                                </ActivityFunc>
+                              </uix:NApplicationCard.OCREngine>
+                              <uix:NApplicationCard.TargetApp>
+                                <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='{{vTabTitle}}' /&gt;" />
+                              </uix:NApplicationCard.TargetApp>
+                            </uix:NApplicationCard>
+                          </Sequence>
+                        </uix:NCheckState.IfNotExists>
+                        <uix:NCheckState.Target>
+                          <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='{{vTabTitle}}' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='{{vTabTitle}}' /&gt;" Guid="f6f0a382-f164-4beb-a765-d01133da1a05" SearchSteps="Selector" />
+                        </uix:NCheckState.Target>
+                      </uix:NCheckState>
+                      <ui:GetActiveWindow sap2010:Annotation.AnnotationText="command=activeWindowTitle&#xA;uid=6bb69757-b094-4743-be69-a4ffbc70f183&#xA;return=vActiveWindow" ApplicationWindow="[activeWindow]" DisplayName="GetActiveWindow 2">
+                        <ui:GetActiveWindow.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                            </ActivityAction.Argument>
+                            <Sequence>
+                              <Assign DisplayName="Assign 9">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vActiveWindow]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[CType(activeWindow,UiPath.Core.UiElement).Get("title").ToString()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:GetActiveWindow.Body>
+                      </ui:GetActiveWindow>
+                    </Sequence>
+                  </ui:InterruptibleWhile.Body>
+                </ui:InterruptibleWhile>
+                <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=6335b28a-b341-4836-977c-4b954745a9bd&#xA;condition=stringVariable" Condition="[vTabFlag = &quot;False&quot;]" DisplayName="If 1">
+                  <If.Then>
+                    <Sequence>
+                      <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=1e1ce0a7-2ae4-4eca-9298-d8a365a0a85a&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$  [INFO]- $vTabTitle$ tab does not exist&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 4" FileName="[vAuditLogPath]" Text="[vTaskName+&quot;  [INFO]- &quot;+vTabTitle+&quot; tab does not exist &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </uix:NCheckState.IfExists>
+            <uix:NCheckState.IfNotExists>
+              <Sequence>
+                <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=2963b130-150d-40ba-bdca-b5a559380a76&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$  [INFO]- Edge Window does not exist&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 5" FileName="[vAuditLogPath]" Text="[vTaskName+&quot;  [INFO]- Edge Window does not exist &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+              </Sequence>
+            </uix:NCheckState.IfNotExists>
+            <uix:NCheckState.Target>
+              <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*Microsoft​ Edge*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*Microsoft​ Edge*' /&gt;" Guid="13384adc-48bf-4690-88b6-7e0c9b4a3516" SearchSteps="Selector" />
+            </uix:NCheckState.Target>
+          </uix:NCheckState>
+          <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=62c4e1df-a5b0-43ec-8a50-e72dc2ca13c1&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$  [INFO]- Task Completed&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 6" FileName="[vAuditLogPath]" Text="[vTaskName+&quot;  [INFO]- Task Completed &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=224c13fe-91f5-432c-8899-9311b228f245" DisplayName="Assign 10">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[ErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=d66cdfbe-6907-4709-8b2c-d4ab4ad89608&#xA;filePath=file://$vAuditLogPath$&#xA;logContent=$vTaskName$  [ERROR] - $ErrorMessage$ || $ErrorLineNumber.Number:toString$&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 7" FileName="[vAuditLogPath]" Text="[vTaskName+&quot;  [ERROR] - &quot;+ErrorMessage+&quot; || &quot;+ErrorLineNumber.ToString()+&quot; &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

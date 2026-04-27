@@ -1,0 +1,223 @@
+﻿<Activity mc:Ignorable="sap2010" x:Class="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="vProcess" Type="InArgument(x:String)" />
+    <x:Property Name="vStrFromDate" Type="InArgument(x:String)" />
+    <x:Property Name="vStrTODate" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+    
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+    
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Error_Description" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="Error_LineNumber" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:String))" Default="[new Dictionary(of String,  Dictionary(of String, String))]" Name="ExcelSession" />
+      <Variable x:TypeArguments="x:String" Name="defaultSheet" />
+    </Sequence.Variables>
+    <ui:Comment DisplayName="Comment 1" Text="Filter CMA and HPG report for processing &#xA;##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=de4ad7af-4cd0-458c-b5df-9f85b1709a1a" DisplayName="TryCatch 1">
+      <TryCatch.Try>
+        <Sequence>
+          <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=3d8e9e18-a8c9-4dfb-a265-d5aef246c5a9&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.CSV&#xA;logContent=****************************************************************************************************************&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 1" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;.CSV&quot;]" Text="[&quot;**************************************************************************************************************** &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+          <ui:IfElseIf sap2010:Annotation.AnnotationText="command=if&#xA;uid=c1610645-08c6-419d-a54a-d87eea449b23&#xA;condition=stringVariable" DisplayName="IfElseIf 1">
+            <ui:IfElseIf.ConditionBlocks>
+              <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                <ui:IfElseIfBlock BlockType="If" Condition="[vProcess.Contains(&quot;Filter&quot;)]">
+                  <ui:IfElseIfBlock.Then>
+                    <Sequence>
+                      <ui:Comment DisplayName="TODO 1" Text="_TODO:_ Copy File - Check destination file" />
+                      <ui:CopyFile ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="command=copyFiles&#xA;uid=184cd086-c02f-4ad7-9876-b413333bcf82&#xA;sourceFilePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Templates/DGLVR/LVR_InputTemplate.xlsx&#xA;destinationPath=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Template\&#xA;isOverwrite=True&#xA;isParallel=False&#xA;isSize=False&#xA;isDate=False" Destination="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Template\&quot;]" DisplayName="CopyFile 1" Overwrite="True" Path="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Templates/DGLVR/LVR_InputTemplate.xlsx&quot;]" />
+                      <ui:Comment DisplayName="Excel operation block 1" Text="_TODO:_ Excel operation block, optimisations may be necessary" />
+                      <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bcd6c0ee-dc7a-4c12-a437-aa18e69541e1&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="Assign 1">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[ExcelSession("Filter")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(of String, String)]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bcd6c0ee-dc7a-4c12-a437-aa18e69541e1&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="Assign 2">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[ExcelSession("Filter")("FileName")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:ExcelApplicationScope Password="{x:Null}" SensitivityLabel="{x:Null}" sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bcd6c0ee-dc7a-4c12-a437-aa18e69541e1&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="ExcelApplicationScope 1" InstanceCachePeriod="3000" SensitivityOperation="None" WorkbookPath="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&quot;]">
+                        <ui:ExcelApplicationScope.Body>
+                          <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ContextTarget" />
+                            </ActivityAction.Argument>
+                            <Sequence>
+                              <ui:ExcelGetWorkbookSheet sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bcd6c0ee-dc7a-4c12-a437-aa18e69541e1&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="ExcelGetWorkbookSheet 1" Index="[0]" Sheet="[defaultSheet]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:ExcelApplicationScope.Body>
+                      </ui:ExcelApplicationScope>
+                      <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=bcd6c0ee-dc7a-4c12-a437-aa18e69541e1&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="Assign 3">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[ExcelSession("Filter")("Sheet")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[defaultSheet]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=df9b7bbf-0126-4356-ba14-d9e7a1c3245e&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B34&#xA;value=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Qlik\MSK.xlsx" Cell="[&quot;B34&quot;]" DisplayName="WriteCell 1" SheetName="[ExcelSession(&quot;Filter&quot;)(&quot;Sheet&quot;)]" Text="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Qlik\MSK.xlsx&quot;]" WorkbookPath="[ExcelSession(&quot;Filter&quot;)(&quot;FileName&quot;)]" />
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=e2115161-f92c-4cff-8ac1-ff19be6fc7d5&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B35&#xA;value=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Qlik\HPG.xlsx" Cell="[&quot;B35&quot;]" DisplayName="WriteCell 2" SheetName="[ExcelSession(&quot;Filter&quot;)(&quot;Sheet&quot;)]" Text="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Qlik\HPG.xlsx&quot;]" WorkbookPath="[ExcelSession(&quot;Filter&quot;)(&quot;FileName&quot;)]" />
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=68c71071-019d-456c-b4a4-ff17323ef906&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B36&#xA;value=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Template\LVR_InputTemplate.xlsx" Cell="[&quot;B36&quot;]" DisplayName="WriteCell 3" SheetName="[ExcelSession(&quot;Filter&quot;)(&quot;Sheet&quot;)]" Text="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Template\LVR_InputTemplate.xlsx&quot;]" WorkbookPath="[ExcelSession(&quot;Filter&quot;)(&quot;FileName&quot;)]" />
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=3415453a-7d50-4f9e-9e1b-e52d28338d81&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B37&#xA;value=$vStrFromDate$" Cell="[&quot;B37&quot;]" DisplayName="WriteCell 4" SheetName="[ExcelSession(&quot;Filter&quot;)(&quot;Sheet&quot;)]" Text="[vStrFromDate]" WorkbookPath="[ExcelSession(&quot;Filter&quot;)(&quot;FileName&quot;)]" />
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=f82d5e9b-d7ba-4588-9699-02356f288424&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B38&#xA;value=$vStrTODate$" Cell="[&quot;B38&quot;]" DisplayName="WriteCell 5" SheetName="[ExcelSession(&quot;Filter&quot;)(&quot;Sheet&quot;)]" Text="[vStrTODate]" WorkbookPath="[ExcelSession(&quot;Filter&quot;)(&quot;FileName&quot;)]" />
+                      <ui:Comment sap2010:Annotation.AnnotationText="command=RunMacro&#xA;uid=ad63b20b-d19b-4e09-9eae-cbacc4433c7e&#xA;macroName=DGLVR_Filter" DisplayName="Not Migrated 1" Text="_TODO:_ RunMacro" />
+                    </Sequence>
+                  </ui:IfElseIfBlock.Then>
+                </ui:IfElseIfBlock>
+                <ui:IfElseIfBlock BlockType="ElseIf" Condition="[vProcess.Contains(&quot;AlreadyUpdatedCheck&quot;)]">
+                  <ui:IfElseIfBlock.Then>
+                    <Sequence>
+                      <ui:Comment DisplayName="Excel operation block 2" Text="_TODO:_ Excel operation block, optimisations may be necessary" />
+                      <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=01396b63-524d-440a-bc36-af27c2523b42&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="Assign 4">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[ExcelSession("AlreadyUpdate")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(of String, String)]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=01396b63-524d-440a-bc36-af27c2523b42&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="Assign 5">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[ExcelSession("AlreadyUpdate")("FileName")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:ExcelApplicationScope Password="{x:Null}" SensitivityLabel="{x:Null}" sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=01396b63-524d-440a-bc36-af27c2523b42&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="ExcelApplicationScope 2" InstanceCachePeriod="3000" SensitivityOperation="None" WorkbookPath="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&quot;]">
+                        <ui:ExcelApplicationScope.Body>
+                          <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ContextTarget" />
+                            </ActivityAction.Argument>
+                            <Sequence>
+                              <ui:ExcelGetWorkbookSheet sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=01396b63-524d-440a-bc36-af27c2523b42&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="ExcelGetWorkbookSheet 2" Index="[0]" Sheet="[defaultSheet]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:ExcelApplicationScope.Body>
+                      </ui:ExcelApplicationScope>
+                      <Assign sap2010:Annotation.AnnotationText="command=OpenSpreadsheet&#xA;uid=01396b63-524d-440a-bc36-af27c2523b42&#xA;excelSourceOption=desktopfilepath&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Macro/LVR_Input_Preparation.xlsm&#xA;containsHeader=False&#xA;isSpecificSheet=False&#xA;fileAccessMode=EDIT&#xA;isSecure=False&#xA;loadAddIns=False&#xA;excludeHiddenSheets=False&#xA;containsChart=False" DisplayName="Assign 6">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[ExcelSession("AlreadyUpdate")("Sheet")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[defaultSheet]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=3d9fe606-a976-40bf-b417-02ffc1fb4cba&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B34&#xA;value=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\CReport\DGLVR_CReport.xlsx" Cell="[&quot;B34&quot;]" DisplayName="WriteCell 6" SheetName="[ExcelSession(&quot;AlreadyUpdate&quot;)(&quot;Sheet&quot;)]" Text="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\CReport\DGLVR_CReport.xlsx&quot;]" WorkbookPath="[ExcelSession(&quot;AlreadyUpdate&quot;)(&quot;FileName&quot;)]" />
+                      <ui:WriteCell WorkbookPathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=SetCell&#xA;uid=8d942000-bb6c-474f-bcf2-aaf140556ec2&#xA;cellOption=SPECIFIC_CELL&#xA;cell=B36&#xA;value=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Template\LVR_InputTemplate.xlsx" Cell="[&quot;B36&quot;]" DisplayName="WriteCell 7" SheetName="[ExcelSession(&quot;AlreadyUpdate&quot;)(&quot;Sheet&quot;)]" Text="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Input\DGLVR\Template\LVR_InputTemplate.xlsx&quot;]" WorkbookPath="[ExcelSession(&quot;AlreadyUpdate&quot;)(&quot;FileName&quot;)]" />
+                      <ui:Comment sap2010:Annotation.AnnotationText="command=RunMacro&#xA;uid=28963e6e-fb94-4250-8e40-c0e1aed551d0&#xA;macroName=DG_AlreadyUpdatedCheck" DisplayName="Not Migrated 2" Text="_TODO:_ RunMacro" />
+                    </Sequence>
+                  </ui:IfElseIfBlock.Then>
+                </ui:IfElseIfBlock>
+              </sc:BindingList>
+            </ui:IfElseIf.ConditionBlocks>
+          </ui:IfElseIf>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=de4ad7af-4cd0-458c-b5df-9f85b1709a1a" DisplayName="Assign 7">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=88693927-2bb9-4758-a2ad-60b98d59515a&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$Error-LineNumber.Number:toString$  &#xA;$Error-Description$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 1" Text="[Error_LineNumber.ToString()+&quot;  &quot;+Environment.NewLine+Error_Description]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

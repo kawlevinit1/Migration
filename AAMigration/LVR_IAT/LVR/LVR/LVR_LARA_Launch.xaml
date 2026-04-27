@@ -1,0 +1,1172 @@
+﻿<Activity mc:Ignorable="sap2010" x:Class="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="vLARAUrl" Type="InOutArgument(x:String)" />
+    <x:Property Name="vBrowser_Type" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorStatus" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorMessage" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorLine" Type="InOutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+    
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="SampleString" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vLocal_errorMessage" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vLocal_errorLineNumber" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vMinDelay" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vMedDelay" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vLongDelay" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vWindowDelay" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="vShortDelay" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="ErrorLineNumber" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="ErrorMessage" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;TASKKILL&quot;]" Name="vTaskKill" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="Counter" />
+    </Sequence.Variables>
+    <ui:Comment DisplayName="Comment 1" Text="##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=4438a68d-5a9d-4e90-8c9a-0f3e1adc0f9d" DisplayName="TryCatch 4">
+      <TryCatch.Try>
+        <Sequence>
+          <Sequence sap2010:Annotation.AnnotationText="command=step&#xA;uid=ed572e2c-0174-4f36-95b7-728051085fd9&#xA;title=Assging the value for Debugging the Task Starts" DisplayName="Assging the value for Debugging the Task Starts 1">
+            <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=cea11f01-7d93-4703-8b73-0f4f079969eb&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.CSV&#xA;logContent=****************************************************************************************************************&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 1" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;.CSV&quot;]" Text="[&quot;**************************************************************************************************************** &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+            <ui:Comment DisplayName="Comment 5" Text="************************Assging the value for Debugging the Task Starts*****************" />
+            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5c4c4b34-54b7-4d57-94b5-2ed94a691591&#xA;return=vErrorMessage" DisplayName="Assign 1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=a0721305-402e-4495-98c9-2d563d34f56f&#xA;return=vErrorLine" DisplayName="Assign 2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[vErrorLine]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[""]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:Comment DisplayName="Comment 6" Text="************************Assging the value for Debugging the Task Starts*****************" />
+            <Sequence sap2010:Annotation.AnnotationText="command=step&#xA;uid=389577e7-5a16-4b7b-9dfa-3e2d6feb8aad&#xA;title=Writing the mai logic (Launching the Application)" DisplayName="Writing the mai logic (Launching the Application) 1">
+              <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=a0249348-5502-4b00-9c66-0b425005916b" DisplayName="TryCatch 3">
+                <TryCatch.Try>
+                  <Sequence>
+                    <ui:Comment DisplayName="Comment 7" Text="***********************Its for fixed  values delays for he LAra launch Starts" />
+                    <Assign sap2010:Annotation.AnnotationText="command=assignToNumber&#xA;uid=51e723f9-4b02-42db-b636-816220afdfe7&#xA;input=1&#xA;return=vShortDelay" DisplayName="Assign 3">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Double">[vShortDelay]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Double">[1]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap2010:Annotation.AnnotationText="command=assignToNumber&#xA;uid=79061f7a-1cce-4913-9a62-54c6086c1d9e&#xA;input=2&#xA;return=vMinDelay" DisplayName="Assign 4">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Double">[vMinDelay]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Double">[2]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap2010:Annotation.AnnotationText="command=assignToNumber&#xA;uid=b71a3821-ab45-44b2-bc88-d57cbd141d74&#xA;input=4&#xA;return=vMedDelay" DisplayName="Assign 5">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Double">[vMedDelay]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Double">[4]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap2010:Annotation.AnnotationText="command=assignToNumber&#xA;uid=7a5da237-9a62-4c6e-9431-6e22b0c271ba&#xA;input=8&#xA;return=vLongDelay" DisplayName="Assign 6">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Double">[vLongDelay]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Double">[8]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap2010:Annotation.AnnotationText="command=assignToNumber&#xA;uid=38a6fef1-e6be-4d79-9159-0dd5c6980400&#xA;input=10&#xA;return=vWindowDelay" DisplayName="Assign 7">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Double">[vWindowDelay]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Double">[10]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:Comment DisplayName="Comment 8" Text="***********************Its for fixed values delays for he LAra launch Ends" />
+                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=beb1e375-70f4-4ac2-9994-d6dd6b6b38cd&#xA;sourceString=FASLE&#xA;return=vErrorStatus" DisplayName="Assign 8">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">["FASLE"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=87b3b777-49a1-4995-b068-1cc8324a8e4f&#xA;return=vErrorMessage" DisplayName="Assign 9">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=08346ca9-3a4c-43dd-b5c2-fe9eea51cc6e&#xA;return=vErrorLine" DisplayName="Assign 10">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[vErrorLine]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Sequence sap2010:Annotation.AnnotationText="command=step&#xA;uid=b8205707-024d-4c11-b673-75cec992872b&#xA;title=CHECKING THE BROWER TPYE VALUES " DisplayName="CHECKING THE BROWER TPYE VALUES  1">
+                      <ui:IfElseIf sap2010:Annotation.AnnotationText="command=if&#xA;uid=827f9e8f-e83b-4aa4-a28c-2149d5fcf3d4&#xA;condition=stringVariable" DisplayName="IfElseIf 1">
+                        <ui:IfElseIf.ConditionBlocks>
+                          <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                            <ui:IfElseIfBlock BlockType="ElseIf" Condition="[vBrowser_Type.ToUpper = &quot;EDGE&quot;]">
+                              <ui:IfElseIfBlock.Then>
+                                <Sequence>
+                                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=f0a72276-caf4-4633-86f5-e5ec906ee845&#xA;sourceString=FASLE&#xA;return=vErrorStatus" DisplayName="Assign 11">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">["FASLE"]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <ui:CommentOut DisplayName="Commented Out">
+                                    <ui:CommentOut.Body>
+                                      <Sequence DisplayName="Ignored Activities">
+                                        <ui:StartProcess WorkingDirectory="{x:Null}" sap2010:Annotation.AnnotationText="command=runApp&#xA;uid=ca13122d-f96c-4f77-978b-741b02e76eb2&#xA;filePath=file://taskkill.exe&#xA;parameters=/f /im iexplore.exe" Arguments="/f /im iexplore.exe" DisplayName="StartProcess 1" FileName="taskkill.exe" />
+                                      </Sequence>
+                                    </ui:CommentOut.Body>
+                                  </ui:CommentOut>
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=362330a4-b50a-4f13-b36b-ee4352a2019b&#xA;condition=windowTitleExists" DisplayName="Check App State 1" HealingAgentBehavior="Disabled" Timeout="[vMinDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=5fc18319-f600-491f-847e-c23bed623917&#xA;window=$window-8$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 1" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="6374fff4-58e9-440c-ae92-11b2a79717e4">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" />
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Internet Explorer*' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*Internet Explorer*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*Internet Explorer*' /&gt;" Guid="61c096b1-b64b-4b52-8845-2cf6dc880817" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=700f23c1-a196-43d3-baa3-ad7c89101c67&#xA;condition=windowTitleExists" DisplayName="Check App State 2" HealingAgentBehavior="Disabled" Timeout="[vMinDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=f1f59397-3f8e-4ec7-b793-fa3e9e4bb164&#xA;window=$window-7$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 2" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="951a9240-d496-45df-a107-b8367dbd3f3f">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" />
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*LARA_PRD*' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*LARA_PRD*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*LARA_PRD*' /&gt;" Guid="793797a7-8ca6-422b-a21a-57c4a895e4dd" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=d2b834de-df20-428d-b52a-15d707f2c2c2&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 1" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                  <ui:Comment DisplayName="Comment 9" Text="Launching the Given LARA Url" />
+                                  <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=eaf7819c-6d0c-4f4b-857f-a8c7be721b10&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[WIN DOWN]r[WIN UP]&#xA;delay=10" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 3" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="76c514f6-1a43-4b7c-923b-95be43d7437c">
+                                    <uix:NApplicationCard.Body>
+                                      <ActivityAction x:TypeArguments="x:Object">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                        </ActivityAction.Argument>
+                                        <Sequence>
+                                          <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=eaf7819c-6d0c-4f4b-857f-a8c7be721b10&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[WIN DOWN]r[WIN UP]&#xA;delay=10" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.01]" DisplayName="NTypeInto 1" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(win)]r[u(win)]" />
+                                          <ui:ShowWindow Window="{x:Null}" sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=b74a1b28-3b16-423a-9c02-588f450b4f65&#xA;window=$window-6$" DisplayName="ShowWindow 1" />
+                                        </Sequence>
+                                      </ActivityAction>
+                                    </uix:NApplicationCard.Body>
+                                    <uix:NApplicationCard.OCREngine>
+                                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                        <ActivityFunc.Argument>
+                                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                        </ActivityFunc.Argument>
+                                      </ActivityFunc>
+                                    </uix:NApplicationCard.OCREngine>
+                                    <uix:NApplicationCard.TargetApp>
+                                      <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='' /&gt;" />
+                                    </uix:NApplicationCard.TargetApp>
+                                  </uix:NApplicationCard>
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=9a87cb2e-feb7-4b60-97cc-a4cbc9d9c3af&#xA;condition=windowExists" DisplayName="Check App State 3" HealingAgentBehavior="Disabled" Timeout="[vMedDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=d53e5466-eb84-4228-b141-0bcdb5043336&#xA;textboxAction=SETTEXT&#xA;runInBackground=False&#xA;typeOfInput=VALUE&#xA;value=msedge.exe -inprivate  $vLARAUrl$[ENTER]&#xA;delay=10&#xA;wait=$vMedDelay$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 5" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="4cc37228-a287-41f7-834b-da21c50ce332">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence>
+                                                <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=d53e5466-eb84-4228-b141-0bcdb5043336&#xA;textboxAction=SETTEXT&#xA;runInBackground=False&#xA;typeOfInput=VALUE&#xA;value=msedge.exe -inprivate  $vLARAUrl$[ENTER]&#xA;delay=10&#xA;wait=$vMedDelay$" ClickBeforeMode="[NClickMode.None]" DelayAfter="[0.01]" DisplayName="NTypeInto 2" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="[&quot;msedge.exe -inprivate  &quot;+vLARAUrl+&quot;[k(enter)]&quot;]" Timeout="[vMedDelay]">
+                                                  <uix:NTypeInto.Target>
+                                                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='#32770' title='Run' /&gt;&lt;ctrl idx='4' name='Open:'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='#32770' title='Run' /&gt;&lt;ctrl idx='4' name='Open:'/&gt;" Guid="d4af154a-7626-42a8-8796-ece31341ebec" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiM2U3ZGM2ZmItMjVkMi00ZTllLTgzN2YtYTdhNDE3Yjg5MDI1IiwiaWQiOiIiLCJuYW1lIjoiT3BlbjoiLCJ2YWx1ZSI6Im1zZWRnZS5leGUgLWlucHJpdmF0ZSAgaHR0cDovL2xhcmEtMTFnLmNtYS1jZ20uY29tL2Zvcm1zL2ZybXNlcnZsZXQ/Y29uZmlnPWxhcmFfcHJkIiwiY2xhc3MiOiJFZGl0IiwicGFyZW50IjoiT3BlbjoiLCJ3aW5kb3dUaXRsZSI6IiIsInBhdGgiOnsib2JqUGF0aCI6W3siaW5kZXgiOjR9LHsiaW5kZXgiOjR9LHsiaW5kZXgiOjR9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjR9XX0sInJvbGUiOjUsImluZGV4Ijo0LCJsZWZ0Ijo3NCwidG9wIjoxMDMsIndpZHRoIjoyOTcsImhlaWdodCI6MTcsImNsaWNrWCI6MjA4LCJjbGlja1kiOjUsImRlc2NyaXB0aW9uIjoiIiwic3RhdGVzIjoiRm9jdXNhYmxlLEZvY3VzZWQiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6MSwicGxhdGZvcm1UeXBlIjowLCJhcHBsaWNhdGlvblR5cGUiOjAsInByb2Nlc3NJRCI6IiIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6WzI0LDUsOSwwLDEsMiwzXSwicHJvcGVydGllcyI6W10sImF0dHJpYnV0ZXMiOltdLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzgsN10sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="9d2144b9-36cc-4c10-a2b9-d8eaab8ae2af.png" SearchSteps="Selector" />
+                                                  </uix:NTypeInto.Target>
+                                                </uix:NTypeInto>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='Run' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='Run' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='Run' /&gt;" Guid="4900a1af-31a6-4502-9885-670900d2343b" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=191c4177-49d3-4880-81a1-018dc7b3c4cf&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 2" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                  <ui:Comment DisplayName="Comment 10" Text="cehecking for the Java version update starts" />
+                                  <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=3a83e294-b09d-4cb1-af74-38497ea5ca99" DisplayName="TryCatch 1">
+                                    <TryCatch.Try>
+                                      <Sequence>
+                                        <ui:InterruptibleWhile sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=4f8ee6c7-5387-4347-8cf2-c54eb5043453&#xA;loopType=ITERATOR&#xA;iterator=loop.iterators.times" Condition="[Counter &lt; 1]" CurrentIndex="[Counter]" DisplayName="InterruptibleWhile 1">
+                                          <ui:InterruptibleWhile.Body>
+                                            <Sequence>
+                                              <ui:CommentOut DisplayName="Commented Out">
+                                                <ui:CommentOut.Body>
+                                                  <Sequence DisplayName="Ignored Activities">
+                                                    <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=8ee15bde-5068-4b0c-baeb-fff3ecb5eb47&#xA;window=$window-JavaUpdate$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 6" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="e8c61cb0-8106-41b9-8077-6deabf07e029">
+                                                      <uix:NApplicationCard.Body>
+                                                        <ActivityAction x:TypeArguments="x:Object">
+                                                          <ActivityAction.Argument>
+                                                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                          </ActivityAction.Argument>
+                                                          <Sequence>
+                                                            <ui:CommentOut DisplayName="Commented Out">
+                                                              <ui:CommentOut.Body>
+                                                                <Sequence DisplayName="Ignored Activities">
+                                                                  <ui:ShowWindow Window="{x:Null}" sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=8ee15bde-5068-4b0c-baeb-fff3ecb5eb47&#xA;window=$window-JavaUpdate$" DisplayName="ShowWindow 2" />
+                                                                </Sequence>
+                                                              </ui:CommentOut.Body>
+                                                            </ui:CommentOut>
+                                                          </Sequence>
+                                                        </ActivityAction>
+                                                      </uix:NApplicationCard.Body>
+                                                      <uix:NApplicationCard.OCREngine>
+                                                        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                          <ActivityFunc.Argument>
+                                                            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                          </ActivityFunc.Argument>
+                                                        </ActivityFunc>
+                                                      </uix:NApplicationCard.OCREngine>
+                                                      <uix:NApplicationCard.TargetApp>
+                                                        <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='Java Update Needed' /&gt;" />
+                                                      </uix:NApplicationCard.TargetApp>
+                                                    </uix:NApplicationCard>
+                                                  </Sequence>
+                                                </ui:CommentOut.Body>
+                                              </ui:CommentOut>
+                                              <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=a08bc909-8420-4d93-8cd1-d4472cc2dd99&#xA;condition=windowExists" DisplayName="Check App State 4" HealingAgentBehavior="Disabled" Timeout="[3]">
+                                                <uix:NCheckState.IfExists>
+                                                  <Sequence>
+                                                    <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=d102285b-0bfa-48bd-822d-445819b4b05c&#xA;buttonAction=LEFTCLICK&#xA;wait=15" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 7" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="a89f08c8-5f71-44d8-8dc9-25cfc340cc80">
+                                                      <uix:NApplicationCard.Body>
+                                                        <ActivityAction x:TypeArguments="x:Object">
+                                                          <ActivityAction.Argument>
+                                                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                          </ActivityAction.Argument>
+                                                          <Sequence>
+                                                            <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=d102285b-0bfa-48bd-822d-445819b4b05c&#xA;buttonAction=LEFTCLICK&#xA;wait=15" ClickType="[NClickType.Single]" DisplayName="NClick 1" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="[NMouseButton.Left]" Timeout="[15]">
+                                                              <uix:NClick.Target>
+                                                                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='#32770' title='Java Update Needed' /&gt;&lt;ctrl idx='4' name='Later'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='#32770' title='Java Update Needed' /&gt;&lt;ctrl idx='4' name='Later'/&gt;" Guid="4daff0ab-bcdb-44e9-8cf4-74406299a8dd" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiYWIzZGRlYzMtZGE1OS00MmY2LWExZDUtMzk5ZmQzZGQ0YWRlIiwiaWQiOiIiLCJuYW1lIjoiTGF0ZXIiLCJ2YWx1ZSI6IiIsImNsYXNzIjoiQnV0dG9uIiwicGFyZW50IjoiTGF0ZXIiLCJ3aW5kb3dUaXRsZSI6IiIsInBhdGgiOnsib2JqUGF0aCI6W3siaW5kZXgiOjR9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjR9LHsiaW5kZXgiOi0yfSx7ImluZGV4Ijo0fV19LCJyb2xlIjoxLCJpbmRleCI6NCwibGVmdCI6NjAsInRvcCI6MjA2LCJ3aWR0aCI6NDM4LCJoZWlnaHQiOjU3LCJjbGlja1giOjUyLCJjbGlja1kiOjI0LCJkZXNjcmlwdGlvbiI6IkNvbnRpbnVlIGFuZCB5b3Ugd2lsbCBiZSByZW1pbmRlZCB0byB1cGRhdGUgYWdhaW4gbGF0ZXIuIiwic3RhdGVzIjoiRm9jdXNhYmxlLEhvdHRyYWNrZWQiLCJkZWZhdWx0QWN0aW9uIjoiUHJlc3MiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjoxLCJwbGF0Zm9ybVR5cGUiOjAsImFwcGxpY2F0aW9uVHlwZSI6MCwicHJvY2Vzc0lEIjoiIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc1NpbHZlcmxpZ2h0VGVjaG5vbG9neSI6ZmFsc2V9LCJhY3Rpb25zIjpbMjQsMCwxLDIsM10sInByb3BlcnRpZXMiOltdLCJhdHRyaWJ1dGVzIjpbXSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls4LDcsMl0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="3b134b76-3a2c-476a-a8d3-3590fa83f3d2.png" SearchSteps="Selector" />
+                                                              </uix:NClick.Target>
+                                                            </uix:NClick>
+                                                          </Sequence>
+                                                        </ActivityAction>
+                                                      </uix:NApplicationCard.Body>
+                                                      <uix:NApplicationCard.OCREngine>
+                                                        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                          <ActivityFunc.Argument>
+                                                            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                          </ActivityFunc.Argument>
+                                                        </ActivityFunc>
+                                                      </uix:NApplicationCard.OCREngine>
+                                                      <uix:NApplicationCard.TargetApp>
+                                                        <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='Java Update Needed' /&gt;" />
+                                                      </uix:NApplicationCard.TargetApp>
+                                                    </uix:NApplicationCard>
+                                                  </Sequence>
+                                                </uix:NCheckState.IfExists>
+                                                <uix:NCheckState.IfNotExists>
+                                                  <Sequence />
+                                                </uix:NCheckState.IfNotExists>
+                                                <uix:NCheckState.Target>
+                                                  <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='Java Update Needed' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='Java Update Needed' /&gt;" Guid="02e9eae3-1cda-4943-93d4-a438da928ed3" SearchSteps="Selector" />
+                                                </uix:NCheckState.Target>
+                                              </uix:NCheckState>
+                                            </Sequence>
+                                          </ui:InterruptibleWhile.Body>
+                                        </ui:InterruptibleWhile>
+                                      </Sequence>
+                                    </TryCatch.Try>
+                                    <TryCatch.Catches>
+                                      <Catch x:TypeArguments="s:Exception">
+                                        <ActivityAction x:TypeArguments="s:Exception">
+                                          <ActivityAction.Argument>
+                                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                          </ActivityAction.Argument>
+                                          <Sequence>
+                                            <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=3a83e294-b09d-4cb1-af74-38497ea5ca99" DisplayName="Assign 12">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[ErrorMessage]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=2a09e93c-59eb-466d-a09b-aeac6dfac0a6&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$ErrorLineNumber.Number:toString$&#xA;$ErrorMessage$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=1" AutoCloseAfter="[TimeSpan.FromSeconds(1)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 1" Text="[ErrorLineNumber.ToString()+Environment.NewLine+ErrorMessage]" />
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </Catch>
+                                    </TryCatch.Catches>
+                                  </TryCatch>
+                                  <ui:Comment DisplayName="Comment 11" Text="cehecking for the Java version update starts" />
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=waitForWindow&#xA;uid=2ba4098a-df1a-484f-b877-4cdafdfb4e19&#xA;waitType=OPEN&#xA;window=$window-1$&#xA;waitTimeout=$vWindowDelay$&#xA;isThrowException=False" DisplayName="Check App State 5" HealingAgentBehavior="Disabled" Timeout="[vWindowDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*Security Warning*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*Security Warning*' /&gt;" Guid="1fb5de29-9e5f-4e2e-b625-ba741538ee89" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=83cddee4-1bd7-4e2d-8154-939b809ae2fc&#xA;condition=windowExists" DisplayName="Check App State 6" HealingAgentBehavior="Disabled" Timeout="[vLongDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=6879824f-6f5a-45cb-b603-f5b9284f8102" DisplayName="TryCatch 2">
+                                          <TryCatch.Try>
+                                            <Sequence>
+                                              <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=9c68c484-5324-4081-986b-d5405226d416&#xA;window=$window-2$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 8" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="262814c8-74e6-4c97-a772-2e6311ae15a6">
+                                                <uix:NApplicationCard.Body>
+                                                  <ActivityAction x:TypeArguments="x:Object">
+                                                    <ActivityAction.Argument>
+                                                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                    </ActivityAction.Argument>
+                                                    <Sequence>
+                                                      <ui:ShowWindow Window="{x:Null}" sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=9c68c484-5324-4081-986b-d5405226d416&#xA;window=$window-2$" DisplayName="ShowWindow 3" />
+                                                      <ui:CommentOut DisplayName="Commented Out">
+                                                        <ui:CommentOut.Body>
+                                                          <Sequence DisplayName="Ignored Activities">
+                                                            <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=188680fa-eb7e-48cc-acfe-5f70196b8350&#xA;buttonAction=LEFTCLICK&#xA;wait=$vMedDelay$" ClickType="[NClickType.Single]" DisplayName="NClick 2" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="[NMouseButton.Left]" Timeout="[vMedDelay]">
+                                                              <uix:NClick.Target>
+                                                                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*'  title='' /&gt;&lt;ctrl name='Run' role='button' javastate='enabled,focusable,visible,showing,focused' idx='1'/&gt;" FuzzySelectorArgument="&lt;wnd app='*'  title='' /&gt;&lt;ctrl name='Run' role='button' javastate='enabled,focusable,visible,showing,focused' idx='1'/&gt;" Guid="02dd3cff-c926-4cb7-9ce2-5e84ffe76802" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiOWZmY2Q0ZWUtYTIzMC00ZjllLTk3MzAtZDFiMWY4ZmNiNmNmIiwiaWQiOiIiLCJuYW1lIjoiUnVuIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6M30seyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6MSwiaW5kZXgiOjEsImxlZnQiOjM3NCwidG9wIjoyOTIsIndpZHRoIjo2NywiaGVpZ2h0IjoyMywiY2xpY2tYIjoyMywiY2xpY2tZIjoxMCwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiJlbmFibGVkLGZvY3VzYWJsZSx2aXNpYmxlLHNob3dpbmcsZm9jdXNlZCIsImRlZmF1bHRBY3Rpb24iOiJjbGljayIsInRlY2hub2xvZ3kiOnsidGVjaFR5cGUiOjMsInBsYXRmb3JtVHlwZSI6MTEsImFwcGxpY2F0aW9uVHlwZSI6MCwicHJvY2Vzc0lEIjoiIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc1NpbHZlcmxpZ2h0VGVjaG5vbG9neSI6ZmFsc2V9LCJhY3Rpb25zIjpbMjQsMCwxLDIsM10sInByb3BlcnRpZXMiOltdLCJhdHRyaWJ1dGVzIjpbXSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls4LDcsMl0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="c3b4d96c-35d7-4c63-a293-6b9eb654108a.png" SearchSteps="Selector" />
+                                                              </uix:NClick.Target>
+                                                            </uix:NClick>
+                                                          </Sequence>
+                                                        </ui:CommentOut.Body>
+                                                      </ui:CommentOut>
+                                                      <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=49e36bee-51d1-4ce3-9870-18ea613d7830&#xA;windowValue=$window-2$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[ALT DOWN]i[ALT UP]&#xA;delay=10" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.01]" DisplayName="NTypeInto 3" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(alt)]i[u(alt)]" />
+                                                    </Sequence>
+                                                  </ActivityAction>
+                                                </uix:NApplicationCard.Body>
+                                                <uix:NApplicationCard.OCREngine>
+                                                  <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                    <ActivityFunc.Argument>
+                                                      <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                    </ActivityFunc.Argument>
+                                                  </ActivityFunc>
+                                                </uix:NApplicationCard.OCREngine>
+                                                <uix:NApplicationCard.TargetApp>
+                                                  <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Security Warning*' /&gt;" />
+                                                </uix:NApplicationCard.TargetApp>
+                                              </uix:NApplicationCard>
+                                              <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=d374530f-e95f-4b4a-9d49-d347b9be7a3c&#xA;delayType=REGULAR&#xA;delayTime=$vShortDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 3" Duration="[TimeSpan.FromSeconds(vShortDelay)]" />
+                                              <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=2688fe7b-bc3e-4a5c-a38e-a7c7988c4140&#xA;windowValue=$window-2$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[ALT DOWN]r[ALT UP]&#xA;delay=10" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 11" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="61972045-93a9-4653-9b23-0d36e955f30b">
+                                                <uix:NApplicationCard.Body>
+                                                  <ActivityAction x:TypeArguments="x:Object">
+                                                    <ActivityAction.Argument>
+                                                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                    </ActivityAction.Argument>
+                                                    <Sequence>
+                                                      <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=2688fe7b-bc3e-4a5c-a38e-a7c7988c4140&#xA;windowValue=$window-2$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[ALT DOWN]r[ALT UP]&#xA;delay=10" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.01]" DisplayName="NTypeInto 4" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(alt)]r[u(alt)]" />
+                                                    </Sequence>
+                                                  </ActivityAction>
+                                                </uix:NApplicationCard.Body>
+                                                <uix:NApplicationCard.OCREngine>
+                                                  <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                    <ActivityFunc.Argument>
+                                                      <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                    </ActivityFunc.Argument>
+                                                  </ActivityFunc>
+                                                </uix:NApplicationCard.OCREngine>
+                                                <uix:NApplicationCard.TargetApp>
+                                                  <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Security Warning*' /&gt;" />
+                                                </uix:NApplicationCard.TargetApp>
+                                              </uix:NApplicationCard>
+                                            </Sequence>
+                                          </TryCatch.Try>
+                                          <TryCatch.Catches>
+                                            <Catch x:TypeArguments="s:Exception">
+                                              <ActivityAction x:TypeArguments="s:Exception">
+                                                <ActivityAction.Argument>
+                                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                                </ActivityAction.Argument>
+                                                <Sequence>
+                                                  <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=6879824f-6f5a-45cb-b603-f5b9284f8102" DisplayName="Assign 13">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:String">[ErrorMessage]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
+                                                  <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=f73ef68c-b41b-450f-b3cf-3c0a8a4af2cd&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$ErrorLineNumber.Number:toString$&#xA;$ErrorMessage$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=1" AutoCloseAfter="[TimeSpan.FromSeconds(1)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 2" Text="[ErrorLineNumber.ToString()+Environment.NewLine+ErrorMessage]" />
+                                                  <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=5c60818f-3fce-44c4-a392-aac7276e0c42&#xA;windowValue=$window-2$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[ALT DOWN]i[ALT UP]&#xA;delay=10" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 12" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="17f742e4-f796-4bc7-86e4-0c1b7323de47">
+                                                    <uix:NApplicationCard.Body>
+                                                      <ActivityAction x:TypeArguments="x:Object">
+                                                        <ActivityAction.Argument>
+                                                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                        </ActivityAction.Argument>
+                                                        <Sequence>
+                                                          <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=5c60818f-3fce-44c4-a392-aac7276e0c42&#xA;windowValue=$window-2$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[ALT DOWN]i[ALT UP]&#xA;delay=10" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.01]" DisplayName="NTypeInto 5" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(alt)]i[u(alt)]" />
+                                                        </Sequence>
+                                                      </ActivityAction>
+                                                    </uix:NApplicationCard.Body>
+                                                    <uix:NApplicationCard.OCREngine>
+                                                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                        <ActivityFunc.Argument>
+                                                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                        </ActivityFunc.Argument>
+                                                      </ActivityFunc>
+                                                    </uix:NApplicationCard.OCREngine>
+                                                    <uix:NApplicationCard.TargetApp>
+                                                      <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Security Warning*' /&gt;" />
+                                                    </uix:NApplicationCard.TargetApp>
+                                                  </uix:NApplicationCard>
+                                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=a268cbbc-716b-44ed-b596-da7480ce6aa5&#xA;delayType=REGULAR&#xA;delayTime=$vShortDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 4" Duration="[TimeSpan.FromSeconds(vShortDelay)]" />
+                                                  <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=a17a4d5d-dd11-4253-b986-4aaad648f479&#xA;buttonAction=LEFTCLICK&#xA;wait=$vMedDelay$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 13" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="9b88e3b1-3785-4352-9378-e406ac4838da">
+                                                    <uix:NApplicationCard.Body>
+                                                      <ActivityAction x:TypeArguments="x:Object">
+                                                        <ActivityAction.Argument>
+                                                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                        </ActivityAction.Argument>
+                                                        <Sequence>
+                                                          <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=a17a4d5d-dd11-4253-b986-4aaad648f479&#xA;buttonAction=LEFTCLICK&#xA;wait=$vMedDelay$" ClickType="[NClickType.Single]" DisplayName="NClick 3" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="[NMouseButton.Left]" Timeout="[vMedDelay]">
+                                                            <uix:NClick.Target>
+                                                              <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='SunAwtDialog' title='*Security Warning*' /&gt;&lt;ctrl name='Run' role='button' javastate='enabled,focusable,visible,showing,focused' idx='1'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='SunAwtDialog' title='*Security Warning*' /&gt;&lt;ctrl name='Run' role='button' javastate='enabled,focusable,visible,showing,focused' idx='1'/&gt;" Guid="65c5e95f-ba1b-4fd8-9a10-35dc503f3824" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiOWZmY2Q0ZWUtYTIzMC00ZjllLTk3MzAtZDFiMWY4ZmNiNmNmIiwiaWQiOiIiLCJuYW1lIjoiUnVuIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6M30seyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6MSwiaW5kZXgiOjEsImxlZnQiOjM3NCwidG9wIjoyOTIsIndpZHRoIjo2NywiaGVpZ2h0IjoyMywiY2xpY2tYIjoyMywiY2xpY2tZIjoxMCwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiJlbmFibGVkLGZvY3VzYWJsZSx2aXNpYmxlLHNob3dpbmcsZm9jdXNlZCIsImRlZmF1bHRBY3Rpb24iOiJjbGljayIsInRlY2hub2xvZ3kiOnsidGVjaFR5cGUiOjMsInBsYXRmb3JtVHlwZSI6MTEsImFwcGxpY2F0aW9uVHlwZSI6MCwicHJvY2Vzc0lEIjoiIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc1NpbHZlcmxpZ2h0VGVjaG5vbG9neSI6ZmFsc2V9LCJhY3Rpb25zIjpbMjQsMCwxLDIsM10sInByb3BlcnRpZXMiOltdLCJhdHRyaWJ1dGVzIjpbXSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls4LDcsMl0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="c3b4d96c-35d7-4c63-a293-6b9eb654108a.png" SearchSteps="Selector" />
+                                                            </uix:NClick.Target>
+                                                          </uix:NClick>
+                                                        </Sequence>
+                                                      </ActivityAction>
+                                                    </uix:NApplicationCard.Body>
+                                                    <uix:NApplicationCard.OCREngine>
+                                                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                        <ActivityFunc.Argument>
+                                                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                        </ActivityFunc.Argument>
+                                                      </ActivityFunc>
+                                                    </uix:NApplicationCard.OCREngine>
+                                                    <uix:NApplicationCard.TargetApp>
+                                                      <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Security Warning' /&gt;" />
+                                                    </uix:NApplicationCard.TargetApp>
+                                                  </uix:NApplicationCard>
+                                                </Sequence>
+                                              </ActivityAction>
+                                            </Catch>
+                                          </TryCatch.Catches>
+                                        </TryCatch>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*Security Warning*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*Security Warning*' /&gt;" Guid="8dd42e9c-9b3c-4f8d-bb70-603688647042" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=2554767d-87c9-466f-bfd3-b21f77200d47&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 5" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                  <ui:Comment DisplayName="Comment 12" Text="Validating the LARA Launched / NOT" />
+                                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7e0d1571-b45c-4a24-8669-0db5e03da3a2&#xA;return=SampleString" DisplayName="Assign 14">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[SampleString]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=c8ba6d3f-28b1-4f5e-be00-223e663a50e8&#xA;condition=windowExists" DisplayName="Check App State 7" HealingAgentBehavior="Disabled" Timeout="[vLongDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=b91d2554-c149-4347-9469-684932399fce&#xA;textboxAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=Name&#xA;wait=$vMedDelay$&#xA;return=SampleString" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 14" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="a62467de-b789-43cc-954e-b9f11f828155">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence>
+                                                <uix:NGetAttribute sap2010:Annotation.AnnotationText="command=capture&#xA;uid=b91d2554-c149-4347-9469-684932399fce&#xA;textboxAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=Name&#xA;wait=$vMedDelay$&#xA;return=SampleString" Attribute="name" DisplayName="NGetAttribute 1" HealingAgentBehavior="SameAsCard" Timeout="[vMedDelay]">
+                                                  <uix:NGetAttribute.Result>
+                                                    <OutArgument x:TypeArguments="x:String">[SampleString]</OutArgument>
+                                                  </uix:NGetAttribute.Result>
+                                                  <uix:NGetAttribute.Target>
+                                                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='SunAwtFrame' title='*fulfillmentSCE*' /&gt;&lt;ctrl name='Username:' role='textbox' javastate='enabled,focusable,visible,showing,focused,editable,single line' idx='1'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='SunAwtFrame' title='*fulfillmentSCE*' /&gt;&lt;ctrl name='Username:' role='textbox' javastate='enabled,focusable,visible,showing,focused,editable,single line' idx='1'/&gt;" Guid="e9aa99cd-733d-43fe-837b-a3d0d7b1e5fe" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiYTg0NjBmYzAtNzZlYy00YWRkLWJjOTUtMjhhYjk1Y2YxOGQ3IiwiaWQiOiIiLCJuYW1lIjoiVXNlcm5hbWU6IiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6M30seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6NSwiaW5kZXgiOjEsImxlZnQiOjkzNSwidG9wIjo0NTYsIndpZHRoIjoxNDQsImhlaWdodCI6MjMsImNsaWNrWCI6MzEsImNsaWNrWSI6OSwiZGVzY3JpcHRpb24iOiJVc2VybmFtZToiLCJzdGF0ZXMiOiJlbmFibGVkLGZvY3VzYWJsZSx2aXNpYmxlLHNob3dpbmcsZm9jdXNlZCxlZGl0YWJsZSxzaW5nbGUgbGluZSIsImRlZmF1bHRBY3Rpb24iOiIiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjozLCJwbGF0Zm9ybVR5cGUiOjExLCJhcHBsaWNhdGlvblR5cGUiOjAsInByb2Nlc3NJRCI6IiIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6WzI0LDUsOSwwLDEsMiwzXSwicHJvcGVydGllcyI6W3sibmFtZSI6IklzQm9sZCIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc0l0YWxpYyIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc1VuZGVybGluZSIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc1N0cmlrZXRocm91Z2giLCJ2YWx1ZSI6IkZhbHNlIn0seyJuYW1lIjoiSXNTdXBlcnNjcmlwdCIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc1N1YnNjcmlwdCIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJCYWNrZ3JvdW5kQ29sb3IiLCJ2YWx1ZSI6bnVsbH0seyJuYW1lIjoiRm9yZWdyb3VuZENvbG9yIiwidmFsdWUiOm51bGx9LHsibmFtZSI6IkZvbnRGYW1pbHkiLCJ2YWx1ZSI6bnVsbH0seyJuYW1lIjoiRm9udFNpemUiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJBbGlnbm1lbnQiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJCaWRpTGV2ZWwiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJGaXJzdExpbmVJbmRlbnQiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0SW5kZW50IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiUmlnaHRJbmRlbnQiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMaW5lU3BhY2luZyIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IlNwYWNlQWJvdmUiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJTcGFjZUJlbG93IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiU2VudGVuY2UiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkxldHRlciIsInZhbHVlIjoiIn0seyJuYW1lIjoiV29yZCIsInZhbHVlIjoiIn1dLCJhdHRyaWJ1dGVzIjpbXSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls4LDcsMl0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="d0f00f27-83fe-4a6d-a1ca-120bff218b9a.png" SearchSteps="Selector" />
+                                                  </uix:NGetAttribute.Target>
+                                                </uix:NGetAttribute>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*fulfillmentSCE' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                        <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=d247933e-2b74-4fd0-a65f-5b5a0fcb07a9&#xA;condition=stringVariable" Condition="[SampleString.Contains(&quot;Username&quot;)]" DisplayName="If 1">
+                                          <If.Then>
+                                            <Sequence>
+                                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e2a56f4e-e8ab-48df-a7e7-354b38bc1393&#xA;sourceString=LARA Launched Successfully&#xA;return=vErrorMessage" DisplayName="Assign 15">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">["LARA Launched Successfully"]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=9df47be1-3a9f-4111-b16a-39eb31386bd2&#xA;sourceString=FALSE&#xA;return=vErrorStatus" DisplayName="Assign 16">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">["FALSE"]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5d873b24-b812-4232-b5d1-4b646a6b5407&#xA;return=SampleString" DisplayName="Assign 17">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[SampleString]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </Sequence>
+                                          </If.Then>
+                                        </If>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=7998c9c0-efa4-4ba0-bcd9-71438a9da12f&#xA;clientAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=HTML InnerText&#xA;wait=$vMedDelay$&#xA;return=vErrorMessage" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 15" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="b23b7dcb-0b2a-4f99-a11b-1c6e20c74223">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence>
+                                                <uix:NGetAttribute sap2010:Annotation.AnnotationText="command=capture&#xA;uid=7998c9c0-efa4-4ba0-bcd9-71438a9da12f&#xA;clientAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=HTML InnerText&#xA;wait=$vMedDelay$&#xA;return=vErrorMessage" Attribute="innertext" DisplayName="NGetAttribute 2" HealingAgentBehavior="SameAsCard" Timeout="[vMedDelay]">
+                                                  <uix:NGetAttribute.Result>
+                                                    <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                                  </uix:NGetAttribute.Result>
+                                                  <uix:NGetAttribute.Target>
+                                                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='*Can’t reach this page*'/&gt;&lt;webctrl tag='DIV' id='mainTitle'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='*Can’t reach this page*'/&gt;&lt;webctrl tag='DIV' id='mainTitle'/&gt;" Guid="80409b23-63a5-4faf-aedd-f19fd1ad03a1" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiNDhhNDYzMDMtZDNmMC00MTU2LThmNjgtYjMxNWIzZDZmNjdkIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6MjUsImluZGV4IjowLCJsZWZ0IjoxMjgsInRvcCI6MTU4LCJ3aWR0aCI6NzAwLCJoZWlnaHQiOjQwLCJjbGlja1giOjk5LCJjbGlja1kiOjM2LCJkZXNjcmlwdGlvbiI6IiIsInN0YXRlcyI6IlVuY2hlY2tlZCIsImRlZmF1bHRBY3Rpb24iOiIiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjo2LCJwbGF0Zm9ybVR5cGUiOjEyLCJhcHBsaWNhdGlvblR5cGUiOjEsInByb2Nlc3NJRCI6IiIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6WzI0LDI1LDI2LDAsMSwyLDNdLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiRE9NWFBhdGgiLCJ2YWx1ZSI6Ii8vZGl2W0BpZD0nbWFpblRpdGxlJ10ifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiJtYWluVGl0bGUifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiRElWIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoidGl0bGUifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiQ2Fu4oCZdCByZWFjaCB0aGlzIHBhZ2UifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIxMiJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiI0MCJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjcwMCJ9LHsibmFtZSI6IkhUTUwgVGFnSW5kZXgiLCJ2YWx1ZSI6IjIifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiODAifSx7Im5hbWUiOiJIVE1MIExlZnQiLCJ2YWx1ZSI6IjEyMCJ9XSwiYXR0cmlidXRlcyI6W10sImlzTGlua2VkIjpmYWxzZX0sIm9ialBhcmVudCI6bnVsbCwib2JqSXRlbSI6bnVsbCwiY2hpbGRyZW4iOltdLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbNyw2MSw1OCw4MF0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="8eabbe91-ea7f-476c-8fdd-82e54864912a.png" SearchSteps="Selector" />
+                                                  </uix:NGetAttribute.Target>
+                                                </uix:NGetAttribute>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Can’t reach this page' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=614e4646-f5ab-4217-a028-9d47a3de54e0&#xA;sourceString=URL : $vLARAUrl$  $vErrorMessage$&#xA;return=vErrorMessage" DisplayName="Assign 18">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String" xml:space="preserve">["URL : "+vLARAUrl+"  "+vErrorMessage]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=968c87d8-b128-4923-a372-4d93fce40df4&#xA;sourceString=TRUE&#xA;return=vErrorStatus" DisplayName="Assign 19">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">["TRUE"]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" Guid="89530a2e-dd78-431c-8228-1ddecc19a85f" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                </Sequence>
+                              </ui:IfElseIfBlock.Then>
+                            </ui:IfElseIfBlock>
+                            <ui:IfElseIfBlock BlockType="ElseIf" Condition="[vBrowser_Type.ToUpper = &quot;DESKTOP&quot; or vBrowser_Type.ToUpper = &quot;WINAPP&quot;]">
+                              <ui:IfElseIfBlock.Then>
+                                <Sequence>
+                                  <ui:Comment DisplayName="Comment 13" Text="checking for the already login / not " />
+                                  <ui:CommentOut DisplayName="Commented Out">
+                                    <ui:CommentOut.Body>
+                                      <Sequence DisplayName="Ignored Activities">
+                                        <ui:StartProcess sap2010:Annotation.AnnotationText="command=runApp&#xA;uid=5f5d4dc7-e54d-4c43-a2ef-90f1b7996ba9&#xA;filePath=file://taskkill.exe&#xA;startInPath=C:\Program Files\Java\jre1.8.0_331\bin&#xA;parameters=/f /IM java.exe" Arguments="/f /IM java.exe" DisplayName="StartProcess 2" FileName="taskkill.exe" WorkingDirectory="C:\Program Files\Java\jre1.8.0_331\bin" />
+                                      </Sequence>
+                                    </ui:CommentOut.Body>
+                                  </ui:CommentOut>
+                                  <ui:StartProcess WorkingDirectory="{x:Null}" sap2010:Annotation.AnnotationText="command=runApp&#xA;uid=01e305d8-3030-4918-852b-e03bd173a688&#xA;filePath=file://$vTaskKill$&#xA;parameters=/f /IM java.exe" Arguments="/f /IM java.exe" DisplayName="StartProcess 3" FileName="[vTaskKill]" />
+                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=d424e228-c7db-40d8-9ca7-a5b1506ae167&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 6" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=c61ab6c4-e0f3-4f2a-8a6e-4f1e87b44169&#xA;condition=windowExists" DisplayName="Check App State 8" HealingAgentBehavior="Disabled" Timeout="[vMedDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=d931f5d9-8dc4-4107-88f9-70c69ff88fdb&#xA;window=$window-5$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 16" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="22009e6a-f4de-41a4-ba68-9efd0c7549e9">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" />
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" Guid="bcde65b8-172d-49c9-9ff9-9e190a45750f" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <ui:Comment DisplayName="Comment 14" Text="checking for the already login / not " />
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=c6e795f8-58de-4832-9112-0a0d8bbd37b3&#xA;condition=windowTitleExists" DisplayName="Check App State 10" HealingAgentBehavior="Disabled" Timeout="[vMinDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=4b84046a-6b86-4436-9b9c-b1ea0880c056&#xA;window=$window-10$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 17" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="7a4cccc6-ff22-4d61-aeac-07a6c8a9cf7c">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" />
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*LARA1*' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                        <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=12494f2c-8eeb-4963-99f3-75e4d31c16de&#xA;condition=windowTitleExists" DisplayName="Check App State 9" HealingAgentBehavior="Disabled" Timeout="[vMinDelay]">
+                                          <uix:NCheckState.IfExists>
+                                            <Sequence>
+                                              <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=a02554d4-b06e-40b5-a584-3c590e857ad5&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 7" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                              <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=a313b43e-a72b-4f59-ac0a-2e80c76981fd&#xA;window=$window-10$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 18" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="355ed86b-6e61-439a-9598-fefc8570f491">
+                                                <uix:NApplicationCard.Body>
+                                                  <ActivityAction x:TypeArguments="x:Object">
+                                                    <ActivityAction.Argument>
+                                                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                    </ActivityAction.Argument>
+                                                    <Sequence>
+                                                      <ui:ShowWindow Window="{x:Null}" sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=a313b43e-a72b-4f59-ac0a-2e80c76981fd&#xA;window=$window-10$" DisplayName="ShowWindow 4" />
+                                                    </Sequence>
+                                                  </ActivityAction>
+                                                </uix:NApplicationCard.Body>
+                                                <uix:NApplicationCard.OCREngine>
+                                                  <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                    <ActivityFunc.Argument>
+                                                      <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                    </ActivityFunc.Argument>
+                                                  </ActivityFunc>
+                                                </uix:NApplicationCard.OCREngine>
+                                                <uix:NApplicationCard.TargetApp>
+                                                  <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*LARA1*' /&gt;" />
+                                                </uix:NApplicationCard.TargetApp>
+                                              </uix:NApplicationCard>
+                                              <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=233c33a1-f0d6-4fae-ad5d-be6c37e70c49&#xA;delayType=REGULAR&#xA;delayTime=$vShortDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 8" Duration="[TimeSpan.FromSeconds(vShortDelay)]" />
+                                              <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=bff9d9a1-50da-4f4c-843b-4fb3b8fe6a74&#xA;buttonAction=LEFTCLICK&#xA;wait=$vMinDelay$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 19" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="c0f2fc94-2868-4d7c-a503-c39bfe3035f6">
+                                                <uix:NApplicationCard.Body>
+                                                  <ActivityAction x:TypeArguments="x:Object">
+                                                    <ActivityAction.Argument>
+                                                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                                    </ActivityAction.Argument>
+                                                    <Sequence>
+                                                      <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=bff9d9a1-50da-4f4c-843b-4fb3b8fe6a74&#xA;buttonAction=LEFTCLICK&#xA;wait=$vMinDelay$" ClickType="[NClickType.Single]" DisplayName="NClick 4" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="[NMouseButton.Left]" Timeout="[vMinDelay]">
+                                                        <uix:NClick.Target>
+                                                          <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='SunAwtFrame' title='*LARA1*' /&gt;&lt;ctrl name='Yes ALT Y' role='button' javastate='enabled,focusable,visible,showing,focused' idx='1'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='SunAwtFrame' title='*LARA1*' /&gt;&lt;ctrl name='Yes ALT Y' role='button' javastate='enabled,focusable,visible,showing,focused' idx='1'/&gt;" Guid="5614b029-73d1-4a4a-8d50-256a58a19695" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiMGJiNTUyM2UtZGEyMC00ZmY0LTllYzUtNjEzYzcyZWMzZDZiIiwiaWQiOiIiLCJuYW1lIjoiWWVzIEFMVCBZIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6M30seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6MSwiaW5kZXgiOjEsImxlZnQiOjkxNSwidG9wIjo1NTUsIndpZHRoIjo0OSwiaGVpZ2h0IjoyOCwiY2xpY2tYIjoyMCwiY2xpY2tZIjoxMywiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiJlbmFibGVkLGZvY3VzYWJsZSx2aXNpYmxlLHNob3dpbmcsZm9jdXNlZCIsImRlZmF1bHRBY3Rpb24iOiJDbGljayIsInRlY2hub2xvZ3kiOnsidGVjaFR5cGUiOjMsInBsYXRmb3JtVHlwZSI6MTEsImFwcGxpY2F0aW9uVHlwZSI6MCwicHJvY2Vzc0lEIjoiIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc1NpbHZlcmxpZ2h0VGVjaG5vbG9neSI6ZmFsc2V9LCJhY3Rpb25zIjpbMjQsMCwxLDIsM10sInByb3BlcnRpZXMiOltdLCJhdHRyaWJ1dGVzIjpbXSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls4LDcsMl0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="c01f265d-5f4c-4538-82ce-aeb6f134a65f.png" SearchSteps="Selector" />
+                                                        </uix:NClick.Target>
+                                                      </uix:NClick>
+                                                    </Sequence>
+                                                  </ActivityAction>
+                                                </uix:NApplicationCard.Body>
+                                                <uix:NApplicationCard.OCREngine>
+                                                  <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                                    <ActivityFunc.Argument>
+                                                      <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                                    </ActivityFunc.Argument>
+                                                  </ActivityFunc>
+                                                </uix:NApplicationCard.OCREngine>
+                                                <uix:NApplicationCard.TargetApp>
+                                                  <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*LARA1' /&gt;" />
+                                                </uix:NApplicationCard.TargetApp>
+                                              </uix:NApplicationCard>
+                                            </Sequence>
+                                          </uix:NCheckState.IfExists>
+                                          <uix:NCheckState.IfNotExists>
+                                            <Sequence />
+                                          </uix:NCheckState.IfNotExists>
+                                          <uix:NCheckState.Target>
+                                            <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*LARA1*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*LARA1*' /&gt;" Guid="4ccbcf03-7d59-462c-9e42-f9d598a82507" SearchSteps="Selector" />
+                                          </uix:NCheckState.Target>
+                                        </uix:NCheckState>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*LARA1*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*LARA1*' /&gt;" Guid="4391c0f4-b7cb-46bf-9298-018e62632ff8" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <ui:Comment DisplayName="Comment 15" Text="Launching the Given LARA Url" />
+                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=24b75ede-6fc7-458e-ac0c-0960f0802a10&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 9" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                  <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=5352f7e5-38bc-419c-ad05-5ad518600bc6&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[WIN DOWN]r[WIN UP]&#xA;delay=10" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 20" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="29f00599-476a-49b1-80a0-d6238c999f97">
+                                    <uix:NApplicationCard.Body>
+                                      <ActivityAction x:TypeArguments="x:Object">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                        </ActivityAction.Argument>
+                                        <Sequence>
+                                          <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=5352f7e5-38bc-419c-ad05-5ad518600bc6&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=[WIN DOWN]r[WIN UP]&#xA;delay=10" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.01]" DisplayName="NTypeInto 6" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="%[d(win)]r[u(win)]" />
+                                          <ui:ShowWindow Window="{x:Null}" sap2010:Annotation.AnnotationText="command=activateWindow&#xA;uid=3324a939-0e67-4772-89df-32864efb0a40&#xA;window=$window-6$" DisplayName="ShowWindow 5" />
+                                        </Sequence>
+                                      </ActivityAction>
+                                    </uix:NApplicationCard.Body>
+                                    <uix:NApplicationCard.OCREngine>
+                                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                        <ActivityFunc.Argument>
+                                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                        </ActivityFunc.Argument>
+                                      </ActivityFunc>
+                                    </uix:NApplicationCard.OCREngine>
+                                    <uix:NApplicationCard.TargetApp>
+                                      <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='' /&gt;" />
+                                    </uix:NApplicationCard.TargetApp>
+                                  </uix:NApplicationCard>
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=9427cf4c-082c-4082-8c1b-ce1e185e44a0&#xA;condition=windowExists" DisplayName="Check App State 11" HealingAgentBehavior="Disabled" Timeout="[vMedDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=8599f8dc-bcc1-4b77-aa28-d5bae8b32498&#xA;textboxAction=SETTEXT&#xA;runInBackground=False&#xA;typeOfInput=VALUE&#xA;value=$vLARAUrl$[ENTER]&#xA;delay=10&#xA;wait=$vMedDelay$" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 22" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="5290a631-3417-453f-af5e-9bc3a3d12cd2">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence>
+                                                <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=8599f8dc-bcc1-4b77-aa28-d5bae8b32498&#xA;textboxAction=SETTEXT&#xA;runInBackground=False&#xA;typeOfInput=VALUE&#xA;value=$vLARAUrl$[ENTER]&#xA;delay=10&#xA;wait=$vMedDelay$" ClickBeforeMode="[NClickMode.None]" DelayAfter="[0.01]" DisplayName="NTypeInto 7" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="[vLARAUrl+&quot;[k(enter)]&quot;]" Timeout="[vMedDelay]">
+                                                  <uix:NTypeInto.Target>
+                                                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='#32770' title='Run' /&gt;&lt;ctrl idx='4' name='Open:'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='#32770' title='Run' /&gt;&lt;ctrl idx='4' name='Open:'/&gt;" Guid="4a7de5ea-9da9-45ea-be8c-526bd2352546" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiM2U3ZGM2ZmItMjVkMi00ZTllLTgzN2YtYTdhNDE3Yjg5MDI1IiwiaWQiOiIiLCJuYW1lIjoiT3BlbjoiLCJ2YWx1ZSI6Im1zZWRnZS5leGUgLWlucHJpdmF0ZSAgaHR0cDovL2xhcmEtMTFnLmNtYS1jZ20uY29tL2Zvcm1zL2ZybXNlcnZsZXQ/Y29uZmlnPWxhcmFfcHJkIiwiY2xhc3MiOiJFZGl0IiwicGFyZW50IjoiT3BlbjoiLCJ3aW5kb3dUaXRsZSI6IiIsInBhdGgiOnsib2JqUGF0aCI6W3siaW5kZXgiOjR9LHsiaW5kZXgiOjR9LHsiaW5kZXgiOjR9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjR9XX0sInJvbGUiOjUsImluZGV4Ijo0LCJsZWZ0Ijo3NCwidG9wIjoxMDMsIndpZHRoIjoyOTcsImhlaWdodCI6MTcsImNsaWNrWCI6MjA4LCJjbGlja1kiOjUsImRlc2NyaXB0aW9uIjoiIiwic3RhdGVzIjoiRm9jdXNhYmxlLEZvY3VzZWQiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6MSwicGxhdGZvcm1UeXBlIjowLCJhcHBsaWNhdGlvblR5cGUiOjAsInByb2Nlc3NJRCI6IiIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6WzI0LDUsOSwwLDEsMiwzXSwicHJvcGVydGllcyI6W10sImF0dHJpYnV0ZXMiOltdLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzgsN10sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="9d2144b9-36cc-4c10-a2b9-d8eaab8ae2af.png" SearchSteps="Selector" />
+                                                  </uix:NTypeInto.Target>
+                                                </uix:NTypeInto>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='Run' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence />
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='Run' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='Run' /&gt;" Guid="33eccbf7-c435-4c8b-a998-ab07dd8748a1" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                  <Delay sap2010:Annotation.AnnotationText="command=delay&#xA;uid=d600be29-256f-4184-a216-de87161e2ae2&#xA;delayType=REGULAR&#xA;delayTime=$vMinDelay$&#xA;timeUnit=SECONDS" DisplayName="Delay 10" Duration="[TimeSpan.FromSeconds(vMinDelay)]" />
+                                  <ui:Comment DisplayName="Comment 16" Text="checking for the already login / not " />
+                                  <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=f9a665b3-8860-4b95-bc30-891a0bb21289&#xA;condition=windowExists" DisplayName="Check App State 12" HealingAgentBehavior="Disabled" Timeout="[vLongDelay]">
+                                    <uix:NCheckState.IfExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=8957b129-d937-4c0e-b9eb-49f6d2462238&#xA;textboxAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=Name&#xA;wait=$vMedDelay$&#xA;return=SampleString" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 23" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="d21ec345-6e14-4d88-8f2d-954b9bddfdf7">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence>
+                                                <uix:NGetAttribute sap2010:Annotation.AnnotationText="command=capture&#xA;uid=8957b129-d937-4c0e-b9eb-49f6d2462238&#xA;textboxAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=Name&#xA;wait=$vMedDelay$&#xA;return=SampleString" Attribute="name" DisplayName="NGetAttribute 3" HealingAgentBehavior="SameAsCard" Timeout="[vMedDelay]">
+                                                  <uix:NGetAttribute.Result>
+                                                    <OutArgument x:TypeArguments="x:String">[SampleString]</OutArgument>
+                                                  </uix:NGetAttribute.Result>
+                                                  <uix:NGetAttribute.Target>
+                                                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' cls='SunAwtFrame' title='*fulfillmentSCE*' /&gt;&lt;ctrl name='Username:' role='textbox' javastate='enabled,focusable,visible,showing,focused,editable,single line' idx='1'/&gt;" FuzzySelectorArgument="&lt;wnd app='*' cls='SunAwtFrame' title='*fulfillmentSCE*' /&gt;&lt;ctrl name='Username:' role='textbox' javastate='enabled,focusable,visible,showing,focused,editable,single line' idx='1'/&gt;" Guid="cddd83f0-2634-41f6-8e4e-3b69c6c9bf92" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiYTg0NjBmYzAtNzZlYy00YWRkLWJjOTUtMjhhYjk1Y2YxOGQ3IiwiaWQiOiIiLCJuYW1lIjoiVXNlcm5hbWU6IiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6M30seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6NSwiaW5kZXgiOjEsImxlZnQiOjkzNSwidG9wIjo0NTYsIndpZHRoIjoxNDQsImhlaWdodCI6MjMsImNsaWNrWCI6MzEsImNsaWNrWSI6OSwiZGVzY3JpcHRpb24iOiJVc2VybmFtZToiLCJzdGF0ZXMiOiJlbmFibGVkLGZvY3VzYWJsZSx2aXNpYmxlLHNob3dpbmcsZm9jdXNlZCxlZGl0YWJsZSxzaW5nbGUgbGluZSIsImRlZmF1bHRBY3Rpb24iOiIiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjozLCJwbGF0Zm9ybVR5cGUiOjExLCJhcHBsaWNhdGlvblR5cGUiOjAsInByb2Nlc3NJRCI6IiIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6WzI0LDUsOSwwLDEsMiwzXSwicHJvcGVydGllcyI6W3sibmFtZSI6IklzQm9sZCIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc0l0YWxpYyIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc1VuZGVybGluZSIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc1N0cmlrZXRocm91Z2giLCJ2YWx1ZSI6IkZhbHNlIn0seyJuYW1lIjoiSXNTdXBlcnNjcmlwdCIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJJc1N1YnNjcmlwdCIsInZhbHVlIjoiRmFsc2UifSx7Im5hbWUiOiJCYWNrZ3JvdW5kQ29sb3IiLCJ2YWx1ZSI6bnVsbH0seyJuYW1lIjoiRm9yZWdyb3VuZENvbG9yIiwidmFsdWUiOm51bGx9LHsibmFtZSI6IkZvbnRGYW1pbHkiLCJ2YWx1ZSI6bnVsbH0seyJuYW1lIjoiRm9udFNpemUiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJBbGlnbm1lbnQiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJCaWRpTGV2ZWwiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJGaXJzdExpbmVJbmRlbnQiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0SW5kZW50IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiUmlnaHRJbmRlbnQiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMaW5lU3BhY2luZyIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IlNwYWNlQWJvdmUiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJTcGFjZUJlbG93IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiU2VudGVuY2UiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkxldHRlciIsInZhbHVlIjoiIn0seyJuYW1lIjoiV29yZCIsInZhbHVlIjoiIn1dLCJhdHRyaWJ1dGVzIjpbXSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls4LDcsMl0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="d0f00f27-83fe-4a6d-a1ca-120bff218b9a.png" SearchSteps="Selector" />
+                                                  </uix:NGetAttribute.Target>
+                                                </uix:NGetAttribute>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*fulfillmentSCE' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                        <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=41929b11-1c53-47d5-80ff-54de7e063949&#xA;condition=stringVariable" Condition="[SampleString.Contains(&quot;Username&quot;)]" DisplayName="If 2">
+                                          <If.Then>
+                                            <Sequence>
+                                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=691265b8-8891-4cc7-89ed-c71b4f91052c&#xA;sourceString=LARA Launched Successfully&#xA;return=vErrorMessage" DisplayName="Assign 20">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">["LARA Launched Successfully"]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=0f3265f0-cb2f-4237-9422-cc62b460624c&#xA;sourceString=FALSE&#xA;return=vErrorStatus" DisplayName="Assign 21">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">["FALSE"]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=10c63d59-51bf-4b86-8a7d-c8d9b96f2a8e&#xA;return=SampleString" DisplayName="Assign 22">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:String">[SampleString]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </Sequence>
+                                          </If.Then>
+                                        </If>
+                                      </Sequence>
+                                    </uix:NCheckState.IfExists>
+                                    <uix:NCheckState.IfNotExists>
+                                      <Sequence>
+                                        <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=98ab0ec8-3210-4ae6-a1de-c6d9d8e5a08d&#xA;clientAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=HTML InnerText&#xA;wait=$vMedDelay$&#xA;return=vErrorMessage" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 24" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="7e83db6d-2740-459d-a05a-99113ab9cecb">
+                                          <uix:NApplicationCard.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                                              </ActivityAction.Argument>
+                                              <Sequence>
+                                                <uix:NGetAttribute sap2010:Annotation.AnnotationText="command=capture&#xA;uid=98ab0ec8-3210-4ae6-a1de-c6d9d8e5a08d&#xA;clientAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=HTML InnerText&#xA;wait=$vMedDelay$&#xA;return=vErrorMessage" Attribute="innertext" DisplayName="NGetAttribute 4" HealingAgentBehavior="SameAsCard" Timeout="[vMedDelay]">
+                                                  <uix:NGetAttribute.Result>
+                                                    <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                                  </uix:NGetAttribute.Result>
+                                                  <uix:NGetAttribute.Target>
+                                                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='*Can’t reach this page*'/&gt;&lt;webctrl tag='DIV' id='mainTitle'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='*Can’t reach this page*'/&gt;&lt;webctrl tag='DIV' id='mainTitle'/&gt;" Guid="8d03cc09-115c-4487-a8d4-9519f7fa44b8" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiNDhhNDYzMDMtZDNmMC00MTU2LThmNjgtYjMxNWIzZDZmNjdkIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6MX1dfSwicm9sZSI6MjUsImluZGV4IjowLCJsZWZ0IjoxMjgsInRvcCI6MTU4LCJ3aWR0aCI6NzAwLCJoZWlnaHQiOjQwLCJjbGlja1giOjk5LCJjbGlja1kiOjM2LCJkZXNjcmlwdGlvbiI6IiIsInN0YXRlcyI6IlVuY2hlY2tlZCIsImRlZmF1bHRBY3Rpb24iOiIiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjo2LCJwbGF0Zm9ybVR5cGUiOjEyLCJhcHBsaWNhdGlvblR5cGUiOjEsInByb2Nlc3NJRCI6IiIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6WzI0LDI1LDI2LDAsMSwyLDNdLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiRE9NWFBhdGgiLCJ2YWx1ZSI6Ii8vZGl2W0BpZD0nbWFpblRpdGxlJ10ifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiJtYWluVGl0bGUifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiRElWIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoidGl0bGUifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiQ2Fu4oCZdCByZWFjaCB0aGlzIHBhZ2UifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIxMiJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiI0MCJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjcwMCJ9LHsibmFtZSI6IkhUTUwgVGFnSW5kZXgiLCJ2YWx1ZSI6IjIifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiODAifSx7Im5hbWUiOiJIVE1MIExlZnQiLCJ2YWx1ZSI6IjEyMCJ9XSwiYXR0cmlidXRlcyI6W10sImlzTGlua2VkIjpmYWxzZX0sIm9ialBhcmVudCI6bnVsbCwib2JqSXRlbSI6bnVsbCwiY2hpbGRyZW4iOltdLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbNyw2MSw1OCw4MF0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjpudWxsLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="8eabbe91-ea7f-476c-8fdd-82e54864912a.png" SearchSteps="Selector" />
+                                                  </uix:NGetAttribute.Target>
+                                                </uix:NGetAttribute>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </uix:NApplicationCard.Body>
+                                          <uix:NApplicationCard.OCREngine>
+                                            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                                              <ActivityFunc.Argument>
+                                                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                                              </ActivityFunc.Argument>
+                                            </ActivityFunc>
+                                          </uix:NApplicationCard.OCREngine>
+                                          <uix:NApplicationCard.TargetApp>
+                                            <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='*Can’t reach this page' /&gt;" />
+                                          </uix:NApplicationCard.TargetApp>
+                                        </uix:NApplicationCard>
+                                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=864e2278-72fd-44e5-887d-0bff64b48a71&#xA;sourceString=URL : $vLARAUrl$  $vErrorMessage$&#xA;return=vErrorMessage" DisplayName="Assign 23">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String" xml:space="preserve">["URL : "+vLARAUrl+"  "+vErrorMessage]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=17883fb5-fbde-474c-958b-866d1467e15c&#xA;sourceString=TRUE&#xA;return=vErrorStatus" DisplayName="Assign 24">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">["TRUE"]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </uix:NCheckState.IfNotExists>
+                                    <uix:NCheckState.Target>
+                                      <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='*fulfillmentSCE*' /&gt;" Guid="55abd7ae-8c00-4fae-9c65-e03f77f796ed" SearchSteps="Selector" />
+                                    </uix:NCheckState.Target>
+                                  </uix:NCheckState>
+                                </Sequence>
+                              </ui:IfElseIfBlock.Then>
+                            </ui:IfElseIfBlock>
+                            <ui:IfElseIfBlock BlockType="Else" Condition="[True]">
+                              <ui:IfElseIfBlock.Then>
+                                <Sequence>
+                                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=29498a63-c82f-47a5-851c-00e65e6e8f65&#xA;sourceString=$vBrowser_Type$ - Browser Type is not mapped , $vLocal_errorMessage$&#xA;return=vErrorMessage" DisplayName="Assign 25">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[vBrowser_Type+" - Browser Type is not mapped , "+vLocal_errorMessage]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e615c567-f48c-4856-b6d2-f9ad590cdd07&#xA;sourceString=TRUE&#xA;return=vErrorStatus" DisplayName="Assign 26">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">["TRUE"]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=88916713-508c-4218-be11-5acbde2e7881&#xA;sourceString=$vLocal_errorLineNumber.Number:toString$&#xA;return=vErrorLine" DisplayName="Assign 27">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vErrorLine]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[vLocal_errorLineNumber.ToString()]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </ui:IfElseIfBlock.Then>
+                            </ui:IfElseIfBlock>
+                          </sc:BindingList>
+                        </ui:IfElseIf.ConditionBlocks>
+                      </ui:IfElseIf>
+                    </Sequence>
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence>
+                        <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=a0249348-5502-4b00-9c66-0b425005916b" DisplayName="Assign 28">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[ErrorMessage]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=3c27af38-419d-4ec4-a08e-0d8772ea885a&#xA;sourceString=$ErrorMessage$&#xA;return=vErrorMessage" DisplayName="Assign 29">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vErrorMessage]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[ErrorMessage]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d8773603-1bdf-421a-9ba7-7ededf82b7a3&#xA;sourceString=TRUE&#xA;return=vErrorStatus" DisplayName="Assign 30">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vErrorStatus]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">["TRUE"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=2996fc3a-1439-4508-b3c2-e12b705997e1&#xA;sourceString=$ErrorLineNumber.Number:toString$&#xA;return=vErrorLine" DisplayName="Assign 31">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vErrorLine]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[ErrorLineNumber.ToString()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <ui:Comment DisplayName="Comment 17" Text="Showing message box " />
+              <Sequence sap2010:Annotation.AnnotationText="command=step&#xA;uid=1209507e-6a36-4b9a-9022-c6d467d7e9ad&#xA;title=Showing Message Box for validation" DisplayName="Showing Message Box for validation 1">
+                <ui:Comment DisplayName="Comment 18" Text="Showing message box " />
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=d5ccba5d-76d3-4283-8f49-17a21c51d177&#xA;title=Automation Anywhere Enterprise Client&#xA;content=LARA URL : $vLARAUrl$&#xA;Brower Type : $vBrowser_Type$&#xA;ErrorMessage : $vErrorMessage$&#xA;Error Status : $vErrorStatus$&#xA;Error Line : $vErrorLine$&#xA;&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=2" AutoCloseAfter="[TimeSpan.FromSeconds(2)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 3" Text="[&quot;LARA URL : &quot;+vLARAUrl+Environment.NewLine+&quot;Brower Type : &quot;+vBrowser_Type+Environment.NewLine+&quot;ErrorMessage : &quot;+vErrorMessage+Environment.NewLine+&quot;Error Status : &quot;+vErrorStatus+Environment.NewLine+&quot;Error Line : &quot;+vErrorLine+Environment.NewLine]" />
+              </Sequence>
+            </Sequence>
+          </Sequence>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=4438a68d-5a9d-4e90-8c9a-0f3e1adc0f9d" DisplayName="Assign 32">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[ErrorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=577b3ccc-703c-4f50-afe6-4500b6780e0b&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$ErrorLineNumber.Number:toString$&#xA;$ErrorMessage$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=1" AutoCloseAfter="[TimeSpan.FromSeconds(1)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 4" Text="[ErrorLineNumber.ToString()+Environment.NewLine+ErrorMessage]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

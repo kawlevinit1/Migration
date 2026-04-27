@@ -1,0 +1,1671 @@
+﻿<Activity mc:Ignorable="sap2010" x:Class="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="vAlreadyUpdated" Type="InOutArgument(x:String)" />
+    <x:Property Name="vVoyageRefNo" Type="InOutArgument(x:String)" />
+    <x:Property Name="vDepartmentCode" Type="InOutArgument(x:String)" />
+    <x:Property Name="Prompt_Assignment" Type="InOutArgument(x:String)" />
+    <x:Property Name="vConfigPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vBUCCode" Type="InOutArgument(x:String)" />
+    <x:Property Name="vLVR" Type="InOutArgument(x:String)" />
+    <x:Property Name="vDBConnectionString" Type="InOutArgument(x:String)" />
+    <x:Property Name="vCountryCode" Type="InOutArgument(x:String)" />
+    <x:Property Name="vProcessDate" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorSnapShotPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorDescription" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorLineNo" Type="InOutArgument(x:String)" />
+    <x:Property Name="vLogType" Type="InOutArgument(x:String)" />
+    <x:Property Name="vPartnerCodes" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="vUID" Type="InOutArgument(x:String)" />
+    <x:Property Name="vActivityName" Type="InOutArgument(x:String)" />
+    <x:Property Name="vProcessedBy" Type="InOutArgument(x:String)" />
+    <x:Property Name="vPort" Type="InOutArgument(x:String)" />
+    <x:Property Name="vPoolLocation" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTerminal" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskStatus" Type="InOutArgument(x:String)" />
+    <x:Property Name="vRemarks" Type="InOutArgument(x:String)" />
+    <x:Property Name="vLocation" Type="InOutArgument(x:String)" />
+    <x:Property Name="vStatus" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskDetails" Type="InOutArgument(x:String)" />
+    <x:Property Name="m_string_start_in_path" Type="InOutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+    
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[&quot;LVR_MY_LARA_Review.xaml&quot;]" Name="WorkflowName" />
+      <Variable x:TypeArguments="x:Boolean" Default="[true]" Name="M_IsBotExecutedSuccessfully" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Filedata_Column" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Filedata_Column_1" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Dataset_Column" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Dataset_Column_2" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Dataset_Column_1" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Loop_Counter_1" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Loop_Counter_2" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Error_Description" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="Error_LineNumber" />
+      <Variable x:TypeArguments="sd:DataTable" Name="CSV_TXT_ReadConfig_DATA" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="M_TableCellValue" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_1" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_2" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_3" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="m_string_1" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="m_stored_proc_return_dictinary" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_4" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_5" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_6" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_7" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_8" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_9" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_10" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_11" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_12" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_13" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_14" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_15" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" Default="[new Dictionary(of String,  UiPath.Core.GenericValue)]" Name="M_Logic_Return_Dict_16" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;TASKKILL&quot;]" Name="vTaskKill" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vOutVoyage" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="wLARA_WindowTitle" />
+      <Variable x:TypeArguments="ui:DatabaseConnection" Name="ConfigConnection" />
+      <Variable x:TypeArguments="sd:DataTable" Name="ConfigSQLDataSet" />
+      <Variable x:TypeArguments="ui:DatabaseConnection" Name="DBConnection" />
+      <Variable x:TypeArguments="sd:DataTable" Name="DBSQLDataSet" />
+      <Variable x:TypeArguments="sd:DataTable" Name="m_stored_proc_return_dictinarySQLDataSet" />
+    </Sequence.Variables>
+    <ui:Comment DisplayName="Undefined Variables" Text="_TODO:_ Definitions were added for the following undefined variables:&#xA;&#xA;wLARA_WindowTitle  &#xA;&#xA;&#xA;&#xA;Check definitions and occurences" />
+    <ui:Comment DisplayName="Comment 1" Text="LVR MY LARA Review&#xA;##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=ac9ea6cb-39b7-4573-9a2d-db5f0afb97a6" DisplayName="TryCatch 1">
+      <TryCatch.Try>
+        <Sequence>
+          <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=1efc6d14-2944-4f1f-be73-b14ec8636bb8&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.CSV&#xA;logContent=****************************************************************************************************************&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 1" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;.CSV&quot;]" Text="[&quot;**************************************************************************************************************** &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+          <ui:CommentOut DisplayName="Commented Out">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities">
+                <ui:Comment DisplayName="Comment 6" Text="Read Data From DB" />
+              </Sequence>
+            </ui:CommentOut.Body>
+          </ui:CommentOut>
+          <ui:Comment DisplayName="Comment 7" Text="##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+          <ui:AppendLine File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=827f52f5-d3bd-4d6d-9a25-3e491dec3b97&#xA;filePath=file://$@AAApplicationPath$/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$.CSV&#xA;logContent=****************************************************************************************************************&#xA;appendTimestamp=True&#xA;logOption=APPEND_FILE&#xA;encodingValue=ANSI" DisplayName="LogToFile 2" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_InputOutput/LVR_Log/AuditLog/LVR_AuditLog_&quot;+Date.Now.Day.ToString()+&quot;_&quot;+Date.Now.Month.ToString()+&quot;_&quot;+Date.Now.Year.ToString()+&quot;.CSV&quot;]" Text="[&quot;**************************************************************************************************************** &quot;+Date.Now.ToString()]" UseDefaultEncoding="[true]" />
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=6d222a91-9999-4b22-a232-0d64c9342ef9&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\&#xA;return=vErrorSnapShotPath" DisplayName="Assign 1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=94cc7948-530c-4b35-a7a5-9f1c77629e15&#xA;sourceString=$vErrorSnapShotPath$&#xA;return=vErrorSnapShotPath" DisplayName="Assign 2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:Comment DisplayName="OpenCSVTXT 1" Text="CSV: OpenCSVTXT - No migration necesary" />
+          <ui:ReadCsvFile PathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=ReadFromCsvTxt&#xA;uid=8228b381-22c1-44b8-bb98-d2e1e8e27f73&#xA;session=ReadConfig&#xA;return=CSV-TXT-ReadConfig-DATA" DataTable="[CSV_TXT_ReadConfig_DATA]" Delimitator="Comma" DelimitatorForViewModel="Comma" DisplayName="ReadCsvFile 1" FilePath="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Config/LVR_Config.csv&quot;]" />
+          <ui:Comment DisplayName="CloseCsvTxt 1" Text="CSV: CloseCsvTxt - No migration necessary" />
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4a029058-c4fc-41dd-8221-5a89e2eca0b9&#xA;sourceString=0&#xA;return=Loop-Counter-1" DisplayName="Assign 3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=c99d6457-6c3a-486c-884d-49cb41613f7b&#xA;attributes.return=Loop-Filedata-Column-1&#xA;loopType=ITERATOR" DataTable="[CSV_TXT_ReadConfig_DATA]" DisplayName="ForEachRow 1">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Loop_Filedata_Column_1" />
+                </ActivityAction.Argument>
+                <Sequence>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7c942f38-b480-4a6b-bbb3-f497564c7f49&#xA;sourceString=$Loop-Counter-1.LegacyAutomation:getIncrementedNumber.Number:toString$&#xA;return=Loop-Counter-1" DisplayName="Assign 4">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[(Integer.Parse(Loop_Counter_1) + 1).ToString()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4f19dd76-c82a-4ad7-bf8c-459a109c761f&#xA;sourceRecord=Loop-Filedata-Column-1&#xA;return=Loop-Filedata-Column" DisplayName="Assign 5">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[Loop_Filedata_Column]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[Loop_Filedata_Column_1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=a1830667-f1f0-41ef-b2f2-7a21d445b705&#xA;condition=stringVariable" Condition="[Loop_Filedata_Column_1(0).ToString().Contains(&quot;DBConnectionString&quot;)]" DisplayName="If 1">
+                    <If.Then>
+                      <Sequence>
+                        <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bd970414-6d8b-4d23-a155-c99e06b8c186&#xA;sourceString=$Loop-Filedata-Column-1[1]$&#xA;return=vDBConnectionString" DisplayName="Assign 6">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[vDBConnectionString]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[Loop_Filedata_Column_1(1).ToString()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=04b0b40d-ecb9-4007-87af-85e6ff0c4ce4&#xA;sourceString=MY&#xA;return=vCountryCode" DisplayName="Assign 7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vCountryCode]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["MY"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:StartProcess WorkingDirectory="{x:Null}" sap2010:Annotation.AnnotationText="command=runApp&#xA;uid=f14c6bd3-3172-4d3b-9873-7b26b34ef9ef&#xA;filePath=file://$vTaskKill$&#xA;parameters=/f /im java.exe" Arguments="/f /im java.exe" DisplayName="StartProcess 1" FileName="[vTaskKill]" />
+          <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=279fd5d8-ece7-4410-a038-11b8a7f100f5&#xA;title=Automation Anywhere Enterprise Client&#xA;content=Wait&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=10" AutoCloseAfter="[TimeSpan.FromSeconds(10)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 1" Text="[&quot;Wait&quot;]" />
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/Reusable_Components/LARA/LARA_Version_Window_Title&#xA;uid=441a6078-3ba5-4884-a1b9-4ba3d24cfc11&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: [&#xA;    {&#xA;      &quot;key&quot;: &quot;vLARA_Version&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$@LARA_Title$&quot;&#xA;      }&#xA;    }&#xA;  ]&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=False&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vWindow_LARA_Window_Title&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;wLARA_WindowTitle&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 1" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\Reusable_Components\LARA\LARA_Version_Window_Title.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="vLARA_Version">[CStr(in_Config("LARA_Title"))]</InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="vWindow_LARA_Window_Title">[wLARA_WindowTitle]</OutArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=317debe7-f893-46c0-865c-a3463c4abc31&#xA;sourceString=$vCountryCode$&#xA;return=vCountryCode" DisplayName="Assign 8">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vCountryCode]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vCountryCode]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=65adec46-e11f-4c47-ac26-0e3307153de3&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_Config\LVR_PartnerCode.xlsx&#xA;return=vConfigPath" DisplayName="Assign 9">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vConfigPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_Config\LVR_PartnerCode.xlsx"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=cde2d659-766f-45ae-a416-ebd0e5e5e986&#xA;sourceString=$vConfigPath$&#xA;return=vConfigPath" DisplayName="Assign 10">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vConfigPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vConfigPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:DatabaseConnect sap2010:Annotation.AnnotationText="command=connect&#xA;uid=f3bf1c20-974f-4b8e-ad50-4cde5d0aa21a&#xA;connectionMode=DEFAULT&#xA;connectionOption=text&#xA;connectionURL=Provider=Microsoft.ACE.OLEDB.12.0;Data Source=$vConfigPath$;Extended Properties=EXCEL 12.0 XML;Persist Security Info=False&#xA;use64BitDriver=True&#xA;isUserDefinedDriver=False" DisplayName="DatabaseConnect 1" ProviderName="System.Data.OleDb" ConnectionString="[&quot;Data Source=&quot;+vConfigPath+&quot;;Extended Properties=EXCEL 12.0 XML;Persist Security Info=False&quot;]" DatabaseConnection="[ConfigConnection]" />
+          <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=sqlQuery&#xA;uid=f545c675-3f29-4fb3-8671-003451cd7267&#xA;query=select * from [DeptCode$] where [Country]='MY'&#xA;doExport=False&#xA;withHeader=False" DataTable="[ConfigSQLDataSet]" DisplayName="ExecuteQuery 1" ExistingDbConnection="[ConfigConnection]" Sql="select * from [DeptCode$] where [Country]='MY'">
+            <ui:ExecuteQuery.Parameters>
+              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+            </ui:ExecuteQuery.Parameters>
+          </ui:ExecuteQuery>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5105590a-c394-4702-af18-8ca890ae121d&#xA;sourceString=0&#xA;return=Loop-Counter-1" DisplayName="Assign 11">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=e4b7f16c-c76d-496f-9902-942ac7f7976b&#xA;attributes.return=Loop-Dataset-Column-1&#xA;loopType=ITERATOR" DataTable="[ConfigSQLDataSet]" DisplayName="ForEachRow 2">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Loop_Dataset_Column_1" />
+                </ActivityAction.Argument>
+                <Sequence>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=45628127-fa37-42f7-80d3-cefb0043ed32&#xA;sourceString=$Loop-Counter-1.LegacyAutomation:getIncrementedNumber.Number:toString$&#xA;return=Loop-Counter-1" DisplayName="Assign 12">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[(Integer.Parse(Loop_Counter_1) + 1).ToString()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=97427e6b-d130-41c9-b717-3d8f617d8628&#xA;sourceRecord=Loop-Dataset-Column-1&#xA;return=Loop-Dataset-Column" DisplayName="Assign 13">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[Loop_Dataset_Column]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[Loop_Dataset_Column_1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=a2829d50-a3cd-4d35-9a6b-e8746dfa544f&#xA;sourceString=$Loop-Dataset-Column-1[1]$&#xA;return=vDepartmentCode" DisplayName="Assign 14">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[vDepartmentCode]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_1(1).ToString()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5a1402a6-6253-4cc6-84ae-1daf4b06ec6b&#xA;sourceString=$Loop-Dataset-Column-1[2]$&#xA;return=vBUCCode" DisplayName="Assign 15">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[vBUCCode]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_1(2).ToString()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=ee827c43-b394-4864-b07c-eba68950d6f3&#xA;condition=windowTitleDoesNotExists" DisplayName="Check App State 1" HealingAgentBehavior="Disabled" Timeout="[10]">
+            <uix:NCheckState.IfExists>
+              <Sequence />
+            </uix:NCheckState.IfExists>
+            <uix:NCheckState.IfNotExists>
+              <Sequence>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8688a036-a3d3-4c8f-8cfb-0a524f38fdaf&#xA;sourceString=CHENNAI&#xA;return=vLocation" DisplayName="Assign 16">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLocation]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["CHENNAI"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e6390e3e-50a2-4d37-a9f7-cfe1c9c84987&#xA;sourceString=$vLocation$&#xA;return=vLocation" DisplayName="Assign 17">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLocation]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vLocation]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LARA_Login&#xA;uid=578a51f3-802c-4a08-8167-111a6b5d512d&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: [&#xA;    {&#xA;      &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$vTaskStatus$&quot;&#xA;      }&#xA;    }&#xA;  ]&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskStatus&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 2" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LARA_Login.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InOutArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </uix:NCheckState.IfNotExists>
+            <uix:NCheckState.Target>
+              <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='' /&gt;" Guid="66e13b55-41ea-4aeb-a974-f89a3296d154" SearchSteps="Selector" />
+            </uix:NCheckState.Target>
+          </uix:NCheckState>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&#xA;uid=ae5a5224-02a8-4098-b4cf-3c24ab804bc7&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-1" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 3" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeDepartmentCode.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="vDepartmentCode">[vDepartmentCode]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+              <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_1">[M_Logic_Return_Dict_1]</OutArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=fc43f766-6956-46cd-9043-5e974acceed2&#xA;sourceString=$M-Logic-Return-Dict-1{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 18">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_1("vTaskStatus"))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e1ad02c7-89e7-4635-854d-751f1885fa79&#xA;sourceString=$M-Logic-Return-Dict-1{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 19">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_1("vRemarks"))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=c0dd6abb-4408-4b0d-8fe7-5309f61f55f6&#xA;condition=stringVariable" Condition="[Not vTaskStatus.Contains(&quot;Fail&quot;)]" DisplayName="If 13">
+            <If.Then>
+              <Sequence>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&#xA;uid=d6402666-2d40-47cf-b368-ea5b2696fa96&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-2" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 4" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeBusinessActivity.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="vBUCode">[vBUCCode]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_2">[M_Logic_Return_Dict_2]</OutArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=59071e61-7795-475c-b3a2-52e2e0601993&#xA;sourceString=$M-Logic-Return-Dict-2{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 20">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_2("vRemarks"))]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=cd6197d3-3941-4bb5-abcf-228a2d766f63&#xA;sourceString=$M-Logic-Return-Dict-2{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 21">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_2("vTaskStatus"))]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=58fa033d-0e5f-491c-8bb6-8273cc6174c6&#xA;condition=stringVariable" Condition="[Not vTaskStatus.Contains(&quot;Fail&quot;)]" DisplayName="If 12">
+                  <If.Then>
+                    <Sequence>
+                      <ui:DatabaseConnect sap2010:Annotation.AnnotationText="command=connect&#xA;uid=a8ebce0c-1708-4f58-8479-f885df409c44&#xA;session=DB&#xA;connectionURL=$vDBConnectionString$&#xA;connectionOption=text&#xA;connectionMode=DEFAULT&#xA;isUserDefinedDriver=False&#xA;use64BitDriver=BOOLEAN" DisplayName="DatabaseConnect 2">
+                        <ui:DatabaseConnect.ProviderName>
+                          <InArgument x:TypeArguments="x:String">
+                            <Literal x:TypeArguments="x:String" Value="" />
+                          </InArgument>
+                        </ui:DatabaseConnect.ProviderName>
+                        <ui:DatabaseConnect.DatabaseConnection>[DBConnection]</ui:DatabaseConnect.DatabaseConnection>
+                        <ui:DatabaseConnect.ConnectionString>
+                          <InArgument x:TypeArguments="x:String">
+                            <Literal x:TypeArguments="x:String" Value="" />
+                          </InArgument>
+                        </ui:DatabaseConnect.ConnectionString>
+                      </ui:DatabaseConnect>
+                      <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=bcf345f0-bb23-4052-aa92-5b791e0629e9&#xA;condition=stringVariable" Condition="[vTerminal.Contains(&quot;MYTPP&quot;)]" DisplayName="If 2">
+                        <If.Then>
+                          <Sequence>
+                            <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=sqlQuery&#xA;uid=97b23d09-c292-4f89-9541-5ad3b0529d4b&#xA;query=Select [UID],[Voyage],[LVR],[Out_Voy] from [LVR_VoyageDetails] where [CountryCode]='$vCountryCode$'  AND [ProcessingDate] = '$vProcessDate$' AND [Status] ='' AND [Terminal] = '$vTerminal$'&#xA;doExport=False" DataTable="[DBSQLDataSet]" DisplayName="ExecuteQuery 2" ExistingDbConnection="[DBConnection]" Sql="[&quot;Select [UID],[Voyage],[LVR],[Out_Voy] from [LVR_VoyageDetails] where [CountryCode]='&quot;+vCountryCode+&quot;'  AND [ProcessingDate] = '&quot;+vProcessDate+&quot;' AND [Status] ='' AND [Terminal] = '&quot;+vTerminal+&quot;'&quot;]">
+                              <ui:ExecuteQuery.Parameters>
+                                <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                              </ui:ExecuteQuery.Parameters>
+                            </ui:ExecuteQuery>
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence>
+                            <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=sqlQuery&#xA;uid=8f46db5d-b92c-40fd-a961-1a9d406ff46e&#xA;query=Select [UID],[Voyage],[SCN],[Out_Voy] from [LVR_VoyageDetails] where [CountryCode]='$vCountryCode$'  AND [ProcessingDate] = '$vProcessDate$' AND [Status] ='' AND [Terminal] = '$vTerminal$'&#xA;doExport=False" DataTable="[DBSQLDataSet]" DisplayName="ExecuteQuery 3" ExistingDbConnection="[DBConnection]" Sql="[&quot;Select [UID],[Voyage],[SCN],[Out_Voy] from [LVR_VoyageDetails] where [CountryCode]='&quot;+vCountryCode+&quot;'  AND [ProcessingDate] = '&quot;+vProcessDate+&quot;' AND [Status] ='' AND [Terminal] = '&quot;+vTerminal+&quot;'&quot;]">
+                              <ui:ExecuteQuery.Parameters>
+                                <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                              </ui:ExecuteQuery.Parameters>
+                            </ui:ExecuteQuery>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&#xA;uid=52dac56d-0d01-4241-b3ce-bf287a8f8e37&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-3" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 5" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR Screen.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                          <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_3">[M_Logic_Return_Dict_3]</OutArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                          <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8b9535a7-f017-4af2-bba3-9c7ec6a93162&#xA;sourceString=$M-Logic-Return-Dict-3{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 22">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_3("vTaskStatus"))]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=f0d12f08-951f-4674-b56d-f09e607bee0f&#xA;sourceString=$M-Logic-Return-Dict-3{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 23">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_3("vRemarks"))]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=56545d78-b2c2-4fc4-9c8b-21889036cff0&#xA;sourceString=0&#xA;return=Loop-Counter-1" DisplayName="Assign 24">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=e593ce40-c8be-4bdd-9b4f-a43ed151774f&#xA;attributes.return=Loop-Dataset-Column-1&#xA;loopType=ITERATOR" DataTable="[DBSQLDataSet]" DisplayName="ForEachRow 4">
+                        <ui:ForEachRow.Body>
+                          <ActivityAction x:TypeArguments="sd:DataRow">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Loop_Dataset_Column_1" />
+                            </ActivityAction.Argument>
+                            <Sequence>
+                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=6838cff4-dec1-4806-852f-3036251f6eab&#xA;sourceString=$Loop-Counter-1.LegacyAutomation:getIncrementedNumber.Number:toString$&#xA;return=Loop-Counter-1" DisplayName="Assign 25">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[(Integer.Parse(Loop_Counter_1) + 1).ToString()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=313e8cb4-6d73-46b0-b132-cccfb8d89a35&#xA;sourceRecord=Loop-Dataset-Column-1&#xA;return=Loop-Dataset-Column" DisplayName="Assign 26">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="sd:DataRow">[Loop_Dataset_Column]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="sd:DataRow">[Loop_Dataset_Column_1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=45673f7a-80bc-47c8-851a-d8095eba13e1&#xA;condition=legacyConditionVariable" Condition="[Loop_Dataset_Column_1(0).ToString() &lt;&gt; &quot;1&quot;]" DisplayName="If 11">
+                                <If.Then>
+                                  <Sequence>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d672fdde-2a42-4493-88e1-5f69b13e1f6c&#xA;return=vVoyageRefNo" DisplayName="Assign 27">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vVoyageRefNo]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=64f8754e-79b4-4cb9-bb00-152919d0c833&#xA;sourceString=$vVoyageRefNo$&#xA;return=vVoyageRefNo" DisplayName="Assign 28">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vVoyageRefNo]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vVoyageRefNo]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=6dd49fc9-d859-436b-9b14-e71e385165d9&#xA;return=vLVR" DisplayName="Assign 29">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vLVR]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=731bd211-67c9-42f0-8447-d5b935657b5b&#xA;return=vOutVoyage" DisplayName="Assign 30">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vOutVoyage]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=05d09af9-e0b1-4969-b59e-e7801a35cf97&#xA;sourceString=$vLVR$&#xA;return=vLVR" DisplayName="Assign 31">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vLVR]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vLVR]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5fc51b0f-7424-4652-b1ee-da40fea8107c&#xA;sourceString=$Loop-Dataset-Column-1[0]$&#xA;return=vUID" DisplayName="Assign 32">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vUID]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_1(0).ToString()]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d00315e0-9d26-4697-a27d-6f06d8c216b2&#xA;sourceString=$Loop-Dataset-Column-1[1]$&#xA;return=vVoyageRefNo" DisplayName="Assign 33">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vVoyageRefNo]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_1(1).ToString()]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=39105929-a811-4c29-a4a8-fbc0a5b09aff&#xA;sourceString=$Loop-Dataset-Column-1[2]$&#xA;return=vLVR" DisplayName="Assign 34">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vLVR]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_1(2).ToString()]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=70c8896c-aa8e-4050-9a42-ebaf68a5922f&#xA;sourceString=$Loop-Dataset-Column-1[3]$&#xA;return=vOutVoyage" DisplayName="Assign 35">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vOutVoyage]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_1(3).ToString()]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=systemInformation&#xA;uid=509d1b11-08d2-4392-8662-8aed27a80202&#xA;systemNameBySelection=USERNAME&#xA;variableOption=BY_SELECTION&#xA;return=m-string-1" DisplayName="Assign 36">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[m_string_1]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Environment.UserName]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4eef9a07-d7e6-4929-8ae6-222a38cbce7c&#xA;sourceString=$m-string-1$&#xA;return=vProcessedBy" DisplayName="Assign 37">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vProcessedBy]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[m_string_1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e6ed63ff-ea20-44de-9a72-ce74f62cb698&#xA;sourceString=Start&#xA;return=vActivityName" DisplayName="Assign 38">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vActivityName]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">["Start"]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=78f61a63-aafd-4c57-a306-6ca00e8203a2&#xA;sourceString=$vActivityName$&#xA;return=vActivityName" DisplayName="Assign 39">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vActivityName]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vActivityName]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=f074e3dc-a613-4631-8750-61d506778d44&#xA;return=vStatus" DisplayName="Assign 40">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d381a828-86de-4464-a122-772e82afb5df&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 41">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=1b7145db-c460-48f8-a5ad-e8ca9a972b2f&#xA;return=vRemarks" DisplayName="Assign 42">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7de84966-2d5a-47fe-a053-debfba577567&#xA;sourceString=$vRemarks$&#xA;return=vRemarks" DisplayName="Assign 43">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vRemarks]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:Comment sap2010:Annotation.AnnotationText="command=assign&#xA;uid=46786875-9728-498c-bad1-30b3721f2143&#xA;option=table&#xA;return=vPartnerCodes" DisplayName="Not Migrated 1" Text="_TODO:_ assign" />
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e426fb28-8c09-4120-8d95-c1f6ba31fe11&#xA;sourceString=0&#xA;return=vAlreadyUpdated" DisplayName="Assign 44">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vAlreadyUpdated]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5d224f22-98b7-46eb-90e3-2b3842d790b7&#xA;sourceString=$vAlreadyUpdated$&#xA;return=vAlreadyUpdated" DisplayName="Assign 45">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vAlreadyUpdated]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vAlreadyUpdated]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:Comment DisplayName="Partially Migrated - Check following activities 1" Text="_TODO:_ For the next Stored Procedure choose query/non query and map output to dictionary" />
+                                    <ui:ExecuteNonQuery AffectedRecords="{x:Null}" ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=store&#xA;uid=747f7893-3a96-4846-9d3d-aa874d57b455&#xA;query=usp_Update_LVR_VoyageDetails&#xA;doExport=False&#xA;return=m-stored-proc-return-dictinary" CommandType="StoredProcedure" DisplayName="ExecuteNonQuery 1" ExistingDbConnection="[DBConnection]" Sql="usp_Update_LVR_VoyageDetails">
+                                      <ui:ExecuteNonQuery.Parameters>
+                                        <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                      </ui:ExecuteNonQuery.Parameters>
+                                    </ui:ExecuteNonQuery>
+                                    <ui:CommentOut DisplayName="Commented Out">
+                                      <ui:CommentOut.Body>
+                                        <Sequence DisplayName="Ignored Activities">
+                                          <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=store&#xA;uid=747f7893-3a96-4846-9d3d-aa874d57b455&#xA;query=usp_Update_LVR_VoyageDetails&#xA;doExport=False&#xA;return=m-stored-proc-return-dictinary" CommandType="StoredProcedure" DataTable="[m_stored_proc_return_dictinarySQLDataSet]" DisplayName="ExecuteQuery 4" ExistingDbConnection="[DBConnection]" Sql="usp_Update_LVR_VoyageDetails">
+                                            <ui:ExecuteQuery.Parameters>
+                                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                            </ui:ExecuteQuery.Parameters>
+                                          </ui:ExecuteQuery>
+                                        </Sequence>
+                                      </ui:CommentOut.Body>
+                                    </ui:CommentOut>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bf9596f1-9887-4385-8f82-f12ff50682d8&#xA;sourceString=$m-stored-proc-return-dictinary{Output6}$&#xA;return=Prompt-Assignment" DisplayName="Assign 46">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[m_stored_proc_return_dictinary("Output6")]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=b987f135-6572-42b7-ba20-77ebd4ac3dc6&#xA;condition=windowTitleDoesNotExists" DisplayName="Check App State 2" HealingAgentBehavior="Disabled" Timeout="[2]">
+                                      <uix:NCheckState.IfExists>
+                                        <Sequence />
+                                      </uix:NCheckState.IfExists>
+                                      <uix:NCheckState.IfNotExists>
+                                        <Sequence>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LARA_Login&#xA;uid=af8ae4dc-e761-47c6-bc9c-1406d1a112c0&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: [&#xA;    {&#xA;      &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$vTaskStatus$&quot;&#xA;      }&#xA;    }&#xA;  ]&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskStatus&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 6" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LARA_Login.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InOutArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InOutArgument>
+                                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&#xA;uid=959bbab3-ddc8-4d8b-bda5-f91dca00e38f&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-4" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 7" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeDepartmentCode.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vDepartmentCode">[vDepartmentCode]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                              <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_4">[M_Logic_Return_Dict_4]</OutArgument>
+                                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=3f21bec2-20dd-426a-9c8f-157281d169c2&#xA;sourceString=$M-Logic-Return-Dict-4{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 47">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_4("vTaskStatus"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=3f1bdae3-9acb-446f-94ca-3244393e803a&#xA;sourceString=$M-Logic-Return-Dict-4{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 48">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_4("vRemarks"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&#xA;uid=177a83ef-8374-43c1-a7eb-579c6648b741&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-5" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 8" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeBusinessActivity.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vBUCode">[vBUCCode]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                              <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_5">[M_Logic_Return_Dict_5]</OutArgument>
+                                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=01f86861-2c8f-457e-a6ff-a12bf5370949&#xA;sourceString=$M-Logic-Return-Dict-5{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 49">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_5("vRemarks"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=eb72f880-f9bd-4f48-9312-cefc18a9c9c5&#xA;sourceString=$M-Logic-Return-Dict-5{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 50">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_5("vTaskStatus"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&#xA;uid=ebbdfcd2-2af2-4035-ab26-cbfd711edbb2&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-6" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 9" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR Screen.xaml">
+                                            <ui:InvokeWorkflowFile.Arguments>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                              <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                              <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_6">[M_Logic_Return_Dict_6]</OutArgument>
+                                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                            </ui:InvokeWorkflowFile.Arguments>
+                                          </ui:InvokeWorkflowFile>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7bef0fa7-c64c-4a9c-80e9-f5c122f3659e&#xA;sourceString=$M-Logic-Return-Dict-6{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 51">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_6("vTaskStatus"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=80c4966b-3243-4902-a280-8e440421435d&#xA;sourceString=$M-Logic-Return-Dict-6{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 52">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_6("vRemarks"))]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                        </Sequence>
+                                      </uix:NCheckState.IfNotExists>
+                                      <uix:NCheckState.Target>
+                                        <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='' /&gt;" Guid="76305f56-93c8-4811-ae65-99c9c86b294c" SearchSteps="Selector" />
+                                      </uix:NCheckState.Target>
+                                    </uix:NCheckState>
+                                    <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=8c660af9-295b-47fa-95bc-47603f15a25d&#xA;condition=stringVariable" Condition="[vPort.Contains(&quot;MYTPP&quot;) and vOutVoyage &lt;&gt; &quot;&quot;]" DisplayName="If 3">
+                                      <If.Then>
+                                        <Sequence>
+                                          <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=sqlQuery&#xA;uid=d3b14da6-e6cd-4c56-bfb4-0eeb3c3e8457&#xA;query=select * from [Malaysia$$] where [Port]='$vPort$' and [Terminal]='$vTerminal$' and [Outvoyage] = 'Yes'&#xA;doExport=False" DataTable="[ConfigSQLDataSet]" DisplayName="ExecuteQuery 5" ExistingDbConnection="[ConfigConnection]" Sql="[&quot;select * from [Malaysia$] where [Port]='&quot;+vPort+&quot;' and [Terminal]='&quot;+vTerminal+&quot;' and [Outvoyage] = 'Yes'&quot;]">
+                                            <ui:ExecuteQuery.Parameters>
+                                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                            </ui:ExecuteQuery.Parameters>
+                                          </ui:ExecuteQuery>
+                                        </Sequence>
+                                      </If.Then>
+                                      <If.Else>
+                                        <Sequence>
+                                          <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=sqlQuery&#xA;uid=11ff2646-dd8f-403f-b3a5-263f71b20a54&#xA;query=select * from [Malaysia$$] where [Port]='$vPort$' and [Terminal]='$vTerminal$' and [Outvoyage] = 'No'&#xA;doExport=False" DataTable="[ConfigSQLDataSet]" DisplayName="ExecuteQuery 6" ExistingDbConnection="[ConfigConnection]" Sql="[&quot;select * from [Malaysia$] where [Port]='&quot;+vPort+&quot;' and [Terminal]='&quot;+vTerminal+&quot;' and [Outvoyage] = 'No'&quot;]">
+                                            <ui:ExecuteQuery.Parameters>
+                                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                            </ui:ExecuteQuery.Parameters>
+                                          </ui:ExecuteQuery>
+                                        </Sequence>
+                                      </If.Else>
+                                    </If>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=9bf35d22-0b77-4190-813f-5565f3b149eb&#xA;sourceString=0&#xA;return=Loop-Counter-2" DisplayName="Assign 53">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[Loop_Counter_2]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:CommentOut DisplayName="Commented Out">
+                                      <ui:CommentOut.Body>
+                                        <Sequence DisplayName="Ignored Activities">
+                                          <ui:ClearDataTable sap2010:Annotation.AnnotationText="command=clearContent&#xA;uid=c7a7e684-822c-48b1-9263-cf1b5c9f0912&#xA;table=vPartnerCodes" DataTable="[vPartnerCodes]" DisplayName="ClearDataTable 1" />
+                                        </Sequence>
+                                      </ui:CommentOut.Body>
+                                    </ui:CommentOut>
+                                    <ui:Comment sap2010:Annotation.AnnotationText="command=assign&#xA;uid=f032be77-c2b0-4aa6-af4b-e60df2edb16c&#xA;option=table&#xA;return=vPartnerCodes" DisplayName="Not Migrated 2" Text="_TODO:_ assign" />
+                                    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=454ce3ec-39fd-40ff-bb58-ffe6fdd776a0&#xA;attributes.return=Loop-Dataset-Column-2&#xA;loopType=ITERATOR" DataTable="[ConfigSQLDataSet]" DisplayName="ForEachRow 3">
+                                      <ui:ForEachRow.Body>
+                                        <ActivityAction x:TypeArguments="sd:DataRow">
+                                          <ActivityAction.Argument>
+                                            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Loop_Dataset_Column_2" />
+                                          </ActivityAction.Argument>
+                                          <Sequence>
+                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bdb40ab1-c7d6-43d1-8097-4c74d7e5314a&#xA;sourceString=$Loop-Counter-2.LegacyAutomation:getIncrementedNumber.Number:toString$&#xA;return=Loop-Counter-2" DisplayName="Assign 54">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[Loop_Counter_2]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[(Integer.Parse(Loop_Counter_2) + 1).ToString()]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=182dd5f2-6463-4d26-ad5f-76926c3ed008&#xA;sourceRecord=Loop-Dataset-Column-2&#xA;return=Loop-Dataset-Column" DisplayName="Assign 55">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="sd:DataRow">[Loop_Dataset_Column]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="sd:DataRow">[Loop_Dataset_Column_2]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=de8e6919-a702-474e-bcae-e118f7cbe73c&#xA;sourceString=$Loop-Dataset-Column-2[0]$&#xA;return=M-TableCellValue" DisplayName="Assign 56">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[M_TableCellValue]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_2(0).ToString()]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=setCellValue&#xA;uid=a6f93f73-7665-4d8a-adc5-9509518d3e75&#xA;table=vPartnerCodes&#xA;value=$M-TableCellValue$&#xA;rowPosition=$Loop-Counter-2.String:toNumber$- 1&#xA;columnType=colIndex&#xA;columnIndex=0" DisplayName="Assign 57">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Object">[vPartnerCodes.Rows(CInt(Loop_Counter_2) - 1)(0)]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Object">[M_TableCellValue]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=eaa14687-412e-4d9a-8e58-a90bef82beb6&#xA;sourceString=$Loop-Dataset-Column-2[2]$&#xA;return=M-TableCellValue" DisplayName="Assign 58">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[M_TableCellValue]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[Loop_Dataset_Column_2(2).ToString()]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=setCellValue&#xA;uid=c742c1f3-bc29-4ceb-90b0-d5433c8ccc74&#xA;table=vPartnerCodes&#xA;value=$M-TableCellValue$&#xA;rowPosition=$Loop-Counter-2.String:toNumber$- 1&#xA;columnType=colIndex&#xA;columnIndex=1" DisplayName="Assign 59">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Object">[vPartnerCodes.Rows(CInt(Loop_Counter_2) - 1)(1)]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Object">[M_TableCellValue]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=26a659b8-24fd-40bb-8c2b-8f9602d90f6c&#xA;sourceString=$vLVR$&#xA;return=M-TableCellValue" DisplayName="Assign 60">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[M_TableCellValue]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[vLVR]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap2010:Annotation.AnnotationText="command=setCellValue&#xA;uid=0b79724f-7ad4-4a34-990a-ddf50f0594d3&#xA;table=vPartnerCodes&#xA;value=$M-TableCellValue$&#xA;rowPosition=$Loop-Counter-2.String:toNumber$- 1&#xA;columnType=colIndex&#xA;columnIndex=2" DisplayName="Assign 61">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Object">[vPartnerCodes.Rows(CInt(Loop_Counter_2) - 1)(2)]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Object">[M_TableCellValue]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </ui:ForEachRow.Body>
+                                    </ui:ForEachRow>
+                                    <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=03116c30-49df-4c79-b874-2863f2988d14&#xA;condition=stringVariable" Condition="[vPort.Contains(&quot;MYTPP&quot;) and vOutVoyage &lt;&gt; &quot;&quot;]" DisplayName="If 4">
+                                      <If.Then>
+                                        <Sequence>
+                                          <Assign sap2010:Annotation.AnnotationText="command=setCellValue&#xA;uid=fecd3d3e-d0e8-4b71-8509-215f444f2945&#xA;table=vPartnerCodes&#xA;rowPosition=2&#xA;columnType=colIndex&#xA;columnIndex=2&#xA;value=$vOutVoyage$" DisplayName="Assign 62">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:Object">[vPartnerCodes.Rows(2)(2)]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:Object">[vOutVoyage]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign sap2010:Annotation.AnnotationText="command=setCellValue&#xA;uid=625a3d8a-d188-492f-ba12-346795d30691&#xA;table=vPartnerCodes&#xA;rowPosition=3&#xA;columnType=colIndex&#xA;columnIndex=2&#xA;value=$vOutVoyage$" DisplayName="Assign 63">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:Object">[vPartnerCodes.Rows(3)(2)]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:Object">[vOutVoyage]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                        </Sequence>
+                                      </If.Then>
+                                    </If>
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_MY_FreshLoad&#xA;uid=4403990a-8118-4aa3-a4d6-cc4f2fca2b45&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_MY_FreshLoad&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-7" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 10" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR_MY_FreshLoad.xaml">
+                                      <ui:InvokeWorkflowFile.Arguments>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vVoyageRefNumber">[vVoyageRefNo]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vPortCode">[vPort]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vAlreadyUpdated">[vAlreadyUpdated]</InArgument>
+                                        <InArgument x:TypeArguments="sd:DataTable" x:Key="vPartnerCodes">[vPartnerCodes]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vPoolLocation">[vPoolLocation]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="vErrorSnapShotPath">[vErrorSnapShotPath]</InArgument>
+                                        <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_7">[M_Logic_Return_Dict_7]</OutArgument>
+                                        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                        <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                      </ui:InvokeWorkflowFile.Arguments>
+                                    </ui:InvokeWorkflowFile>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5f5364ae-bce5-4a9e-acff-bf4198044f22&#xA;sourceString=$M-Logic-Return-Dict-7{&quot;vAlreadyUpdated&quot;}$&#xA;return=vAlreadyUpdated" DisplayName="Assign 64">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vAlreadyUpdated]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_7("vAlreadyUpdated"))]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e9b1a58a-359d-465c-b340-6c79e91379a3&#xA;sourceString=$M-Logic-Return-Dict-7{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 65">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_7("vTaskStatus"))]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=08f9e8a4-3e68-4cef-85c0-1b84c5404ecc&#xA;sourceString=$M-Logic-Return-Dict-7{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 66">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_7("vRemarks"))]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=98be7bca-5c9f-4cd9-b383-a54e1d3dbdbe&#xA;condition=stringVariable" Condition="[Not vRemarks.Contains(&quot;Invalid&quot;)]" DisplayName="If 10">
+                                      <If.Then>
+                                        <Sequence>
+                                          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=61b9e3c8-8383-4214-9c59-ee6d3b5e2be3&#xA;condition=legacyConditionVariable" Condition="[vAlreadyUpdated = &quot;1&quot;]" DisplayName="If 9">
+                                            <If.Then>
+                                              <Sequence>
+                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_MY_AlreadyUpdated&#xA;uid=3673f283-c0e2-4c5d-af5c-e562f5226649&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_MY_AlreadyUpdated&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-8" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 11" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR_MY_AlreadyUpdated.xaml">
+                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                    <InArgument x:TypeArguments="sd:DataTable" x:Key="vPartnerCodes">[vPartnerCodes]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vPortCode">[vPort]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vVoyageRefNumber">[vVoyageRefNo]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vAlreadyUpdated">[vAlreadyUpdated]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vPoolLocation">[vPoolLocation]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vErrorSnapShotPath">[vErrorSnapShotPath]</InArgument>
+                                                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_8">[M_Logic_Return_Dict_8]</OutArgument>
+                                                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                </ui:InvokeWorkflowFile>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=266ea010-aa15-43bb-9ead-dd63d1e04c78&#xA;sourceString=$M-Logic-Return-Dict-8{&quot;vAlreadyUpdated&quot;}$&#xA;return=vAlreadyUpdated" DisplayName="Assign 67">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[vAlreadyUpdated]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_8("vAlreadyUpdated"))]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bfe7759d-dc67-4d09-b638-a1113409960e&#xA;sourceString=$M-Logic-Return-Dict-8{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 68">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_8("vTaskStatus"))]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=03b522f9-28f2-4472-86b5-8f0f4447d8d8&#xA;sourceString=$M-Logic-Return-Dict-8{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 69">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_8("vRemarks"))]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_Save&#xA;uid=9a5687b2-319a-435b-a22c-d2037abcd96e&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_Save&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-9" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 12" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR_Save.xaml">
+                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vErrorSnapShotPath">[vErrorSnapShotPath]</InArgument>
+                                                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_9">[M_Logic_Return_Dict_9]</OutArgument>
+                                                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                </ui:InvokeWorkflowFile>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=77c19cb7-0b9f-4b35-ab36-19873d8e3411&#xA;sourceString=$M-Logic-Return-Dict-9{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 70">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[CStr(M_Logic_Return_Dict_9("vTaskStatus"))]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=231307fa-6628-44cf-bf23-3b4af1d11e97&#xA;condition=legacyConditionVariable" Condition="[vTaskStatus = &quot;Fail&quot;]" DisplayName="If 6">
+                                                  <If.Then>
+                                                    <Sequence>
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=af1e97d5-e46e-490a-811a-09b566ce2cc6&#xA;return=vTaskStatus" DisplayName="Assign 71">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <ui:StartProcess WorkingDirectory="{x:Null}" sap2010:Annotation.AnnotationText="command=runApp&#xA;uid=3a3b1f60-fc8d-49de-aed0-e8c497446e34&#xA;filePath=file://$vTaskKill$&#xA;parameters=/f /im java.exe" Arguments="/f /im java.exe" DisplayName="StartProcess 2" FileName="[vTaskKill]" />
+                                                      <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=57029aba-b17c-4480-9883-5693bf355c12&#xA;title=Automation Anywhere Enterprise Client&#xA;content=Delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=10" AutoCloseAfter="[TimeSpan.FromSeconds(10)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 2" Text="[&quot;Delay&quot;]" />
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=b75caa21-7f04-4289-ab08-fd652f0184ea&#xA;sourceString=$vTaskStatus$&#xA;return=vTaskStatus" DisplayName="Assign 72">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[vTaskStatus]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LARA_Login&#xA;uid=dc6a0255-fe39-485d-8f46-e949908bb420&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: [&#xA;    {&#xA;      &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$vTaskStatus$&quot;&#xA;      }&#xA;    }&#xA;  ]&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskStatus&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 13" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LARA_Login.xaml">
+                                                        <ui:InvokeWorkflowFile.Arguments>
+                                                          <InOutArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InOutArgument>
+                                                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                          <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                        </ui:InvokeWorkflowFile.Arguments>
+                                                      </ui:InvokeWorkflowFile>
+                                                      <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=62cb1ba4-9e31-4dff-8781-4d1f11bb0645&#xA;condition=legacyConditionVariable" Condition="[vTaskStatus &lt;&gt; &quot;Fail&quot;]" DisplayName="If 5">
+                                                        <If.Then>
+                                                          <Sequence>
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&#xA;uid=bff5e020-d3d8-4189-8f41-40634a3b8ab8&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-10" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 14" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeDepartmentCode.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vDepartmentCode">[vDepartmentCode]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_10">[M_Logic_Return_Dict_10]</OutArgument>
+                                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                                <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=82595162-0843-48de-9d31-c294c7f0cd81&#xA;sourceString=$M-Logic-Return-Dict-10{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 73">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_10("vTaskStatus")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=29455c06-76d2-4e34-88ec-72fee479b8b9&#xA;sourceString=$M-Logic-Return-Dict-10{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 74">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_10("vRemarks")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&#xA;uid=e1634cab-a901-4056-8b7e-d7017bfdfda9&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-11" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 15" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeBusinessActivity.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vBUCode">[vBUCCode]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_11">[M_Logic_Return_Dict_11]</OutArgument>
+                                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                                <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4260b704-1404-42e4-ad62-2b47560a4fc3&#xA;sourceString=$M-Logic-Return-Dict-11{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 75">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_11("vRemarks")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=06cf0499-8851-4108-9464-f1df2f2ba6c8&#xA;sourceString=$M-Logic-Return-Dict-11{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 76">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_11("vTaskStatus")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&#xA;uid=cd34033a-688e-44e0-accd-6cd3b7177804&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-12" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 16" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR Screen.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_12">[M_Logic_Return_Dict_12]</OutArgument>
+                                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                                <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8cb9f8bc-1309-4bc4-9b67-b258b02dc61b&#xA;sourceString=$M-Logic-Return-Dict-12{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 77">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_12("vTaskStatus")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=9a17e5c4-85a6-4199-856c-c115c3498074&#xA;sourceString=$M-Logic-Return-Dict-12{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 78">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_12("vRemarks")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=1178fd36-7abc-4fd0-9888-8abcda7ed598&#xA;sourceString=Failed&#xA;return=vStatus" DisplayName="Assign 79">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d98caf2a-288b-487c-91a0-b5cbbf46275f&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 80">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </Sequence>
+                                                        </If.Then>
+                                                        <If.Else>
+                                                          <Sequence>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=ae94cf4d-05b8-4ca6-83ed-82a695bdea95&#xA;sourceString=Failed&#xA;return=vStatus" DisplayName="Assign 81">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e7975cb7-c25e-4d61-9ab4-f314f45f2ec8&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 82">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </Sequence>
+                                                        </If.Else>
+                                                      </If>
+                                                    </Sequence>
+                                                  </If.Then>
+                                                  <If.Else>
+                                                    <Sequence>
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4aeed219-437b-4e3c-a140-0f075afbe34f&#xA;sourceString=Reviewed&#xA;return=vStatus" DisplayName="Assign 83">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">["Reviewed"]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=eedc0905-5ab0-4a55-bb76-32bc24905823&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 84">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                    </Sequence>
+                                                  </If.Else>
+                                                </If>
+                                              </Sequence>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence>
+                                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_Save&#xA;uid=c81695f1-8919-4132-b706-be3adda12485&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR_Save&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-13" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 17" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR_Save.xaml">
+                                                  <ui:InvokeWorkflowFile.Arguments>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                    <InArgument x:TypeArguments="x:String" x:Key="vErrorSnapShotPath">[vErrorSnapShotPath]</InArgument>
+                                                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_13">[M_Logic_Return_Dict_13]</OutArgument>
+                                                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                  </ui:InvokeWorkflowFile.Arguments>
+                                                </ui:InvokeWorkflowFile>
+                                                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=ee0a2ed1-5f01-4038-a958-dd8da6b9cdef&#xA;sourceString=$M-Logic-Return-Dict-13{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 85">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_13("vTaskStatus")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=27276295-185f-40ba-8638-eedda34d5c8d&#xA;condition=legacyConditionVariable" Condition="[vTaskStatus = &quot;Fail&quot;]" DisplayName="If 8">
+                                                  <If.Then>
+                                                    <Sequence>
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=87421123-a496-4963-a6ba-04cd3d26fa61&#xA;return=vTaskStatus" DisplayName="Assign 86">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <ui:StartProcess WorkingDirectory="{x:Null}" sap2010:Annotation.AnnotationText="command=runApp&#xA;uid=4ea8189f-8c70-462f-a34c-83811203913d&#xA;filePath=file://$vTaskKill$&#xA;parameters=/f /im java.exe" Arguments="/f /im java.exe" DisplayName="StartProcess 3" FileName="[vTaskKill]" />
+                                                      <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=c05ef215-70e1-4f8c-8ebf-b62d635ad117&#xA;title=Automation Anywhere Enterprise Client&#xA;content=Delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=10" AutoCloseAfter="[TimeSpan.FromSeconds(10)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 3" Text="[&quot;Delay&quot;]" />
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=4058b22f-6b91-488b-9b22-b30a9fa8fc75&#xA;sourceString=$vTaskStatus$&#xA;return=vTaskStatus" DisplayName="Assign 87">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[vTaskStatus]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LARA_Login&#xA;uid=b0188932-6c7d-4a02-a168-4d8db6de5b66&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: [&#xA;    {&#xA;      &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;      &quot;value&quot;: {&#xA;        &quot;type&quot;: &quot;STRING&quot;,&#xA;        &quot;expression&quot;: &quot;$vTaskStatus$&quot;&#xA;      }&#xA;    }&#xA;  ]&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskStatus&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskStatus&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 18" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LARA_Login.xaml">
+                                                        <ui:InvokeWorkflowFile.Arguments>
+                                                          <InOutArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InOutArgument>
+                                                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                          <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                        </ui:InvokeWorkflowFile.Arguments>
+                                                      </ui:InvokeWorkflowFile>
+                                                      <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=6e73d2fe-1868-4b36-9647-a0c8c6972d07&#xA;condition=legacyConditionVariable" Condition="[vTaskStatus &lt;&gt; &quot;Fail&quot;]" DisplayName="If 7">
+                                                        <If.Then>
+                                                          <Sequence>
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&#xA;uid=e2de4d20-579f-49ee-9a50-86f56d8b22c5&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeDepartmentCode&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-14" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 19" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeDepartmentCode.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vDepartmentCode">[vDepartmentCode]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_14">[M_Logic_Return_Dict_14]</OutArgument>
+                                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                                <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=6b520250-83d0-4b24-a03e-d94a2bc91a27&#xA;sourceString=$M-Logic-Return-Dict-14{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 88">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_14("vTaskStatus")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5c3ab756-a068-4a51-91d2-db015128830f&#xA;sourceString=$M-Logic-Return-Dict-14{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 89">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_14("vRemarks")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&#xA;uid=920297b7-73af-48fd-a565-cc9214ee44f8&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/ChangeBusinessActivity&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-15" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 20" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\ChangeBusinessActivity.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vBUCode">[vBUCCode]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_15">[M_Logic_Return_Dict_15]</OutArgument>
+                                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                                <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=c6cf23fc-1384-4799-932e-b28e4d25fd0c&#xA;sourceString=$M-Logic-Return-Dict-15{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 90">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_15("vRemarks")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8aa9a166-0d9c-41de-b71d-275f77cf3c2e&#xA;sourceString=$M-Logic-Return-Dict-15{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 91">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_15("vTaskStatus")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&#xA;uid=d961e62a-293b-4f8c-9c3c-38a109a5a7ed&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20MetaBots/LARA_Navigation/LVR%20Screen&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;continueOnError=False&#xA;delayNextRepetition=False&#xA;return=M-Logic-Return-Dict-16" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 21" UnSafe="False" WorkflowFileName="My MetaBots\LARA_Navigation\LVR Screen.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vTaskStatus">[vTaskStatus]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="vRemarks">[vRemarks]</InArgument>
+                                                                <OutArgument x:TypeArguments="scg:Dictionary(x:String, ui:GenericValue)" x:Key="M_Logic_Return_Dict_16">[M_Logic_Return_Dict_16]</OutArgument>
+                                                                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                                                                <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=be85030e-5bd1-4bcf-bbf3-968bce32ffaf&#xA;sourceString=$M-Logic-Return-Dict-16{&quot;vTaskStatus&quot;}$&#xA;return=vTaskStatus" DisplayName="Assign 92">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_16("vTaskStatus")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=6816b143-940d-4ae7-b26d-e90db8c8ebc8&#xA;sourceString=$M-Logic-Return-Dict-16{&quot;vRemarks&quot;}$&#xA;return=vRemarks" DisplayName="Assign 93">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vRemarks]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[M_Logic_Return_Dict_16("vRemarks")]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=a3212d59-bf12-4b6c-b691-c8f9a5b8e749&#xA;sourceString=Failed&#xA;return=vStatus" DisplayName="Assign 94">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bd982386-105c-4172-82fb-97ad4b63efc0&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 95">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </Sequence>
+                                                        </If.Then>
+                                                        <If.Else>
+                                                          <Sequence>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=3b0f983f-a750-416b-80d3-17c041b65274&#xA;sourceString=Failed&#xA;return=vStatus" DisplayName="Assign 96">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                            <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=ab7d0ae1-0397-4042-b2ab-f3a0bc126ca6&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 97">
+                                                              <Assign.To>
+                                                                <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                              </Assign.To>
+                                                              <Assign.Value>
+                                                                <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                                              </Assign.Value>
+                                                            </Assign>
+                                                          </Sequence>
+                                                        </If.Else>
+                                                      </If>
+                                                    </Sequence>
+                                                  </If.Then>
+                                                  <If.Else>
+                                                    <Sequence>
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=41412289-bb85-4a86-a3ee-330f8dc770f3&#xA;sourceString=Reviewed&#xA;return=vStatus" DisplayName="Assign 98">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">["Reviewed"]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=de273629-5ba7-4fee-ab66-5a4c2c79f122&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 99">
+                                                        <Assign.To>
+                                                          <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                                        </Assign.To>
+                                                        <Assign.Value>
+                                                          <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                                        </Assign.Value>
+                                                      </Assign>
+                                                    </Sequence>
+                                                  </If.Else>
+                                                </If>
+                                              </Sequence>
+                                            </If.Else>
+                                          </If>
+                                        </Sequence>
+                                      </If.Then>
+                                      <If.Else>
+                                        <Sequence>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=44678a3b-a915-4cc7-855f-0dd9cd61406a&#xA;sourceString=Failed&#xA;return=vStatus" DisplayName="Assign 100">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">["Failed"]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=0bd3efa0-b83b-4fbe-a880-ceeff397b550&#xA;sourceString=$vStatus$&#xA;return=vStatus" DisplayName="Assign 101">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[vStatus]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[vStatus]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                        </Sequence>
+                                      </If.Else>
+                                    </If>
+                                    <ui:CommentOut DisplayName="Commented Out">
+                                      <ui:CommentOut.Body>
+                                        <Sequence DisplayName="Ignored Activities">
+                                          <ui:Comment DisplayName="Comment 11" Text="Update Query" />
+                                        </Sequence>
+                                      </ui:CommentOut.Body>
+                                    </ui:CommentOut>
+                                    <Assign sap2010:Annotation.AnnotationText="command=systemInformation&#xA;uid=2572b96a-8db9-4c1b-8ff1-5c4c6b3f0040&#xA;systemNameBySelection=USERNAME&#xA;variableOption=BY_SELECTION&#xA;return=m-string-1" DisplayName="Assign 102">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[m_string_1]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Environment.UserName]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=31b75d2e-4a6e-484d-9b5f-30cbfb88b81d&#xA;sourceString=$m-string-1$&#xA;return=vProcessedBy" DisplayName="Assign 103">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vProcessedBy]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[m_string_1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=75ed8549-625d-45fc-9f0c-38beb551da63&#xA;sourceString=END&#xA;return=vActivityName" DisplayName="Assign 104">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vActivityName]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">["END"]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=76343cea-e383-48d7-9f66-660da2f6e419&#xA;sourceString=$vActivityName$&#xA;return=vActivityName" DisplayName="Assign 105">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[vActivityName]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[vActivityName]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:Comment DisplayName="Partially Migrated - Check following activities 2" Text="_TODO:_ For the next Stored Procedure choose query/non query and map output to dictionary" />
+                                    <ui:ExecuteNonQuery AffectedRecords="{x:Null}" ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=store&#xA;uid=5f7c26cb-37f2-4726-b90f-934731438e4a&#xA;query=usp_Update_LVR_VoyageDetails&#xA;doExport=False&#xA;return=m-stored-proc-return-dictinary" CommandType="StoredProcedure" DisplayName="ExecuteNonQuery 2" ExistingDbConnection="[DBConnection]" Sql="usp_Update_LVR_VoyageDetails">
+                                      <ui:ExecuteNonQuery.Parameters>
+                                        <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                      </ui:ExecuteNonQuery.Parameters>
+                                    </ui:ExecuteNonQuery>
+                                    <ui:CommentOut DisplayName="Commented Out">
+                                      <ui:CommentOut.Body>
+                                        <Sequence DisplayName="Ignored Activities">
+                                          <ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" sap2010:Annotation.AnnotationText="command=store&#xA;uid=5f7c26cb-37f2-4726-b90f-934731438e4a&#xA;query=usp_Update_LVR_VoyageDetails&#xA;doExport=False&#xA;return=m-stored-proc-return-dictinary" CommandType="StoredProcedure" DataTable="[m_stored_proc_return_dictinarySQLDataSet]" DisplayName="ExecuteQuery 7" ExistingDbConnection="[DBConnection]" Sql="usp_Update_LVR_VoyageDetails">
+                                            <ui:ExecuteQuery.Parameters>
+                                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+                                            </ui:ExecuteQuery.Parameters>
+                                          </ui:ExecuteQuery>
+                                        </Sequence>
+                                      </ui:CommentOut.Body>
+                                    </ui:CommentOut>
+                                    <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=d0dd31b0-f140-4564-b9f8-c8140b05f7e9&#xA;sourceString=$m-stored-proc-return-dictinary{Output6}$&#xA;return=Prompt-Assignment" DisplayName="Assign 106">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[Prompt_Assignment]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[m_stored_proc_return_dictinary("Output6")]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </Sequence>
+                                </If.Then>
+                              </If>
+                            </Sequence>
+                          </ActivityAction>
+                        </ui:ForEachRow.Body>
+                      </ui:ForEachRow>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:DatabaseDisconnect sap2010:Annotation.AnnotationText="command=disconnect&#xA;uid=1f8e71ce-1bf2-49bd-bfd7-ba07ce9893e4&#xA;dosaveData=False" DatabaseConnection="[ConfigConnection]" DisplayName="DatabaseDisconnect 1" />
+          <ui:DatabaseDisconnect sap2010:Annotation.AnnotationText="command=disconnect&#xA;uid=757163ed-9f42-4efa-998e-f72642818001&#xA;dosaveData=False" DatabaseConnection="[DBConnection]" DisplayName="DatabaseDisconnect 2" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=ac9ea6cb-39b7-4573-9a2d-db5f0afb97a6" DisplayName="Assign 107">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=541b0f29-05f3-4f78-88b8-41882a8d4072&#xA;source=constant&#xA;userDefined=false&#xA;return=M-IsBotExecutedSuccessfully" DisplayName="Assign 108">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[M_IsBotExecutedSuccessfully]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[false]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" sap2010:Annotation.AnnotationText="command=createFolder&#xA;uid=5ec73746-dc38-4178-8436-79c9a857904e&#xA;folderPath=$@AAApplicationPath$\Temp\Error Handling&#xA;isOverwrite=True" DisplayName="CreateDirectory 1" Path="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Temp\Error Handling&quot;]" />
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=c33f12c6-fd15-403c-bf50-a137ca339388&#xA;sourceString=$vErrorSnapShotPath$Error_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$_$System:Hour.Number:toString$_$System:Minute.Number:toString$_$System:Second.Number:toString$.png&#xA;return=m-string-start-in-path" DisplayName="Assign 109">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath+"Error_"+Date.Now.Day.ToString()+"_"+Date.Now.Month.ToString()+"_"+Date.Now.Year.ToString()+"_"+Date.Now.Hour.ToString()+"_"+Date.Now.Minute.ToString()+"_"+Date.Now.Second.ToString()+".png"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <uix:NTakeScreenshot sap2010:Annotation.AnnotationText="command=captureDesktop&#xA;uid=9ebea01f-0ecc-4de9-ab85-a2b5e6c70c6d&#xA;filePath=file://$m-string-start-in-path$&#xA;isOverwriteFile=True" DisplayName="NTakeScreenshot 1" FileName="[m_string_start_in_path]" FileNameMode="None" HealingAgentBehavior="SameAsCard" />
+              <ui:WriteTextFile File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=4466660d-c09f-4b70-b6b4-c658a6a2b9b7&#xA;filePath=file://$@AAApplicationPath$/Temp/Error%20Handling/Error%20Message.txt&#xA;logContent=$Error-LineNumber.Number:toString$&#xA;$Error-Description$&#xA;appendTimestamp=False&#xA;logOption=OVERWRITE_FILE&#xA;encodingValue=UTF8" DisplayName="LogToFile 3" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Temp/Error%20Handling/Error%20Message.txt&quot;]" Text="[Error_LineNumber.ToString()+Environment.NewLine+Error_Description]" />
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=eae09f11-df0a-430c-864f-e42b7650002e&#xA;sourceString=Fail&#xA;return=vTaskStatus" DisplayName="Assign 110">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Fail"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=abe5d02f-8cf2-47c4-a8e0-8a8241889b1c&#xA;sourceString=$vTaskStatus$&#xA;return=vTaskStatus" DisplayName="Assign 111">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[vTaskStatus]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=3ca7032d-6e02-4781-a4a9-83301e02fa3a" DisplayName="TryCatch 2">
+      <TryCatch.Try>
+        <Sequence>
+          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=d5031d66-0aff-4af9-846a-1ee3d986fa1f&#xA;condition=stringVariable" Condition="[vTaskStatus.Contains(&quot;Fail&quot;)]" DisplayName="If 14">
+            <If.Then>
+              <Sequence>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=b05bb893-ef8a-49d2-bd14-27add205666a&#xA;sourceString=Error&#xA;return=vLogType" DisplayName="Assign 112">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLogType]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Error"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=412f6c8a-4595-4ac7-9e53-34f76dc48075&#xA;sourceString=$vLogType$&#xA;return=vLogType" DisplayName="Assign 113">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLogType]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vLogType]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=826cc8d5-609f-424d-909e-9804eb37fb8c&#xA;sourceString=$System:AATaskName$&#xA;return=vTaskDetails" DisplayName="Assign 114">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskDetails]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[WorkflowName]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=2ab7d718-88c6-474b-aa91-b6a2232fe25b&#xA;sourceString=$vTaskDetails$&#xA;return=vTaskDetails" DisplayName="Assign 115">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskDetails]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vTaskDetails]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7efb5b28-61aa-4c4e-b0e3-50c21d60f727&#xA;sourceString=$Error-LineNumber.Number:toString$&#xA;return=vErrorLineNo" DisplayName="Assign 116">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorLineNo]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Error_LineNumber.ToString()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=bf8dec5f-baf7-4dec-914f-6b1327d7c198&#xA;sourceString=$vErrorLineNo$&#xA;return=vErrorLineNo" DisplayName="Assign 117">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorLineNo]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vErrorLineNo]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=435fa6c3-45d6-4429-83da-34e81180b42e&#xA;sourceString=$Error-Description$&#xA;return=vErrorDescription" DisplayName="Assign 118">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorDescription]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Error_Description]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=cd003dad-1030-4aa4-9cd5-6196fa80c783&#xA;sourceString=$vErrorDescription$&#xA;return=vErrorDescription" DisplayName="Assign 119">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorDescription]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vErrorDescription]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:CommentOut DisplayName="Commented Out">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities">
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/LVR/LVR_Logs&#xA;uid=104a899b-65b7-4e00-9934-0126961a357b&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20Tasks/LVR/LVR_Logs&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorDescription&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorDescription&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorLineNo&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorLineNo&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vLogType&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vLogType&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskDetails&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskDetails&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 22" UnSafe="False" WorkflowFileName="My Tasks\LVR\LVR_Logs.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InOutArgument x:TypeArguments="x:String" x:Key="vErrorDescription">[vErrorDescription]</InOutArgument>
+                          <InOutArgument x:TypeArguments="x:String" x:Key="vErrorLineNo">[vErrorLineNo]</InOutArgument>
+                          <InOutArgument x:TypeArguments="x:String" x:Key="vLogType">[vLogType]</InOutArgument>
+                          <InOutArgument x:TypeArguments="x:String" x:Key="vTaskDetails">[vTaskDetails]</InOutArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                          <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                </ui:CommentOut>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LVR_Logs&#xA;uid=a42fdacd-8cb2-4ace-a423-cb265833e980&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LVR_Logs&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorDescription&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorDescription&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorLineNo&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorLineNo&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vLogType&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vLogType&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskDetails&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskDetails&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 23" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LVR_Logs.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vErrorDescription">[vErrorDescription]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vErrorLineNo">[vErrorLineNo]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vLogType">[vLogType]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vTaskDetails">[vTaskDetails]</InOutArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </If.Then>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=3ca7032d-6e02-4781-a4a9-83301e02fa3a" DisplayName="Assign 120">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=0dd66954-44cc-4984-908f-e7595b83ab5b&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$Error-LineNumber.Number:toString$&#xA;$Error-Description$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 4" Text="[Error_LineNumber.ToString()+Environment.NewLine+Error_Description]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

@@ -1,0 +1,807 @@
+﻿<Activity mc:Ignorable="sap2010" x:Class="{x:Null}" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uit="http://schemas.uipath.com/workflow/activities/terminal" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="vErrorSnapShotPath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskStatus" Type="InOutArgument(x:String)" />
+    <x:Property Name="m_string_start_in_path" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorDescription" Type="InOutArgument(x:String)" />
+    <x:Property Name="vErrorLineNo" Type="InOutArgument(x:String)" />
+    <x:Property Name="vLogType" Type="InOutArgument(x:String)" />
+    <x:Property Name="vTaskDetails" Type="InOutArgument(x:String)" />
+    <x:Property Name="vMacroFilePath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vSharepath" Type="InOutArgument(x:String)" />
+    <x:Property Name="vVesselName" Type="InArgument(x:String)" />
+    <x:Property Name="vIN_Voyage" Type="InOutArgument(x:String)" />
+    <x:Property Name="vOUT_Voyage" Type="InOutArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="TerminalSessions" Type="InOutArgument(scg:Dictionary(x:String, uit:TerminalConnection))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+    
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+</sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Terminal</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+</sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="[&quot;LVR_AO_CoscoTerminal.xaml&quot;]" Name="WorkflowName" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="errorMessage" />
+      <Variable x:TypeArguments="x:Double" Default="[0]" Name="errorLineNumber" />
+      <Variable x:TypeArguments="x:Boolean" Default="[true]" Name="M_IsBotExecutedSuccessfully" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Error_Description" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="Loop_Counter_1" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vCosco_Url" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Filedata_Column" />
+      <Variable x:TypeArguments="sd:DataRow" Name="Loop_Filedata_Column_1" />
+      <Variable x:TypeArguments="sd:DataTable" Name="CSV_TXT_ReadConfig_DATA" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vDownloadPath" />
+      <Variable x:TypeArguments="x:String" Default="[&quot;&quot;]" Name="vLVR" />
+      <Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="matchCollection" />
+    </Sequence.Variables>
+    <ui:Comment DisplayName="Comment 1" Text="##############################################################&#xA;Project Name :      LVR Automation&#xA;Developed By   :    Mohamed Fareed&#xA;##############################################################" />
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=55573d8a-7528-48e3-ae7e-f8e88eaee690" DisplayName="TryCatch 1">
+      <TryCatch.Try>
+        <Sequence>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=acfb24d4-a3c1-4e3f-9ab2-4f341c4ff53e&#xA;sourceString=$@AAApplicationPath$\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\&#xA;return=vErrorSnapShotPath" DisplayName="Assign 1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("AAApplicationPath").ToString()+"\Automation Anywhere\My Docs\CMA-CGM\OpsSupport\LVR_Process\LVR_InputOutput\LVR_Log\ErroSnapShots\"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5900039f-b02c-4dc3-93cc-3dfa8ecde664&#xA;sourceString=$vErrorSnapShotPath$&#xA;return=vErrorSnapShotPath" DisplayName="Assign 2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:Comment DisplayName="OpenCSVTXT 1" Text="CSV: OpenCSVTXT - No migration necesary" />
+          <ui:ReadCsvFile PathResource="{x:Null}" sap2010:Annotation.AnnotationText="command=ReadFromCsvTxt&#xA;uid=5fff0792-1c6f-464d-8d8a-ac9b554d4514&#xA;session=ReadConfig&#xA;return=CSV-TXT-ReadConfig-DATA" DataTable="[CSV_TXT_ReadConfig_DATA]" Delimitator="Comma" DelimitatorForViewModel="Comma" DisplayName="ReadCsvFile 1" FilePath="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Automation%20Anywhere/My%20Docs/CMA-CGM/OpsSupport/LVR_Process/LVR_Config/LVR_Config.csv&quot;]" />
+          <ui:Comment DisplayName="CloseCsvTxt 1" Text="CSV: CloseCsvTxt - No migration necessary" />
+          <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=2c9a3633-f05d-4a01-a0c6-3de270ec3ed8&#xA;sourceString=0&#xA;return=Loop-Counter-1" DisplayName="Assign 3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["0"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="command=loop.commands.start&#xA;uid=eb26992c-8562-4169-805f-162c29a1fd07&#xA;attributes.return=Loop-Filedata-Column-1&#xA;loopType=ITERATOR" DataTable="[CSV_TXT_ReadConfig_DATA]" DisplayName="ForEachRow 1">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Loop_Filedata_Column_1" />
+                </ActivityAction.Argument>
+                <Sequence>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=65c4f6a4-4bcf-4cf2-8f11-5a1c27b4302d&#xA;sourceString=$Loop-Counter-1.LegacyAutomation:getIncrementedNumber.Number:toString$&#xA;return=Loop-Counter-1" DisplayName="Assign 4">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[Loop_Counter_1]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[(Integer.Parse(Loop_Counter_1) + 1).ToString()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8fd0b4a8-baad-494e-a725-41179cc4bfe3&#xA;sourceRecord=Loop-Filedata-Column-1&#xA;return=Loop-Filedata-Column" DisplayName="Assign 5">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow">[Loop_Filedata_Column]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow">[Loop_Filedata_Column_1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:IfElseIf sap2010:Annotation.AnnotationText="command=if&#xA;uid=c3b1b335-6c2c-47ce-b3cc-d182364d9d6a&#xA;condition=stringVariable" DisplayName="IfElseIf 1">
+                    <ui:IfElseIf.ConditionBlocks>
+                      <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True">
+                        <ui:IfElseIfBlock BlockType="If" Condition="[Loop_Filedata_Column_1(0).ToString().Contains(&quot;MacroFilePath&quot;)]">
+                          <ui:IfElseIfBlock.Then>
+                            <Sequence>
+                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=292f5340-472c-47ad-9ce1-a5aac060580f&#xA;sourceString=$Loop-Filedata-Column-1[1]$&#xA;return=vMacroFilePath" DisplayName="Assign 6">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vMacroFilePath]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Loop_Filedata_Column_1(1).ToString()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ui:IfElseIfBlock.Then>
+                        </ui:IfElseIfBlock>
+                        <ui:IfElseIfBlock BlockType="ElseIf" Condition="[Loop_Filedata_Column_1(0).ToString().Contains(&quot;Cosco&quot;)]">
+                          <ui:IfElseIfBlock.Then>
+                            <Sequence>
+                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=f13bd586-b40c-4ceb-8a24-7cb809bfd4ea&#xA;sourceString=$Loop-Filedata-Column-1[1]$&#xA;return=vCosco_Url" DisplayName="Assign 7">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vCosco_Url]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Loop_Filedata_Column_1(1).ToString()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ui:IfElseIfBlock.Then>
+                        </ui:IfElseIfBlock>
+                        <ui:IfElseIfBlock BlockType="ElseIf" Condition="[Loop_Filedata_Column_1(0).ToString().Contains(&quot;SharePiont&quot;)]">
+                          <ui:IfElseIfBlock.Then>
+                            <Sequence>
+                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=e82f23a9-f01c-4810-9388-dd96a20c1d91&#xA;sourceString=$Loop-Filedata-Column-1[1]$&#xA;return=vSharepath" DisplayName="Assign 8">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vSharepath]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Loop_Filedata_Column_1(1).ToString()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ui:IfElseIfBlock.Then>
+                        </ui:IfElseIfBlock>
+                        <ui:IfElseIfBlock BlockType="ElseIf" Condition="[Loop_Filedata_Column_1(0).ToString().Contains(&quot;DownloadPath&quot;)]">
+                          <ui:IfElseIfBlock.Then>
+                            <Sequence>
+                              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=a84c6959-1342-4553-963f-f8dc6e45de5b&#xA;sourceString=$Loop-Filedata-Column-1[1]$&#xA;return=vDownloadPath" DisplayName="Assign 9">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[vDownloadPath]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Loop_Filedata_Column_1(1).ToString()]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ui:IfElseIfBlock.Then>
+                        </ui:IfElseIfBlock>
+                      </sc:BindingList>
+                    </ui:IfElseIf.ConditionBlocks>
+                  </ui:IfElseIf>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=5ce93135-b1de-48fd-a375-e2caf6eb24a8&#xA;condition=windowExists" DisplayName="Check App State 1" HealingAgentBehavior="Disabled" Timeout="[0]">
+            <uix:NCheckState.IfExists>
+              <Sequence>
+                <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=f21464b3-d627-4620-8dad-628caceb0ef0&#xA;window=$window-3$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 1" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="8e1b9b64-50b9-4e26-9f3d-d63c903833d7">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" />
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                    </ActivityFunc>
+                  </uix:NApplicationCard.OCREngine>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" />
+                  </uix:NApplicationCard.TargetApp>
+                </uix:NApplicationCard>
+              </Sequence>
+            </uix:NCheckState.IfExists>
+            <uix:NCheckState.IfNotExists>
+              <Sequence />
+            </uix:NCheckState.IfNotExists>
+            <uix:NCheckState.Target>
+              <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" Guid="0cfa32b8-7a54-4463-80ce-4db4b7dae15e" SearchSteps="Selector" />
+            </uix:NCheckState.Target>
+          </uix:NCheckState>
+          <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=openbrowser&#xA;uid=8db2a908-7c05-4c72-96a4-729d249589a0&#xA;openOption=NEW_WIN&#xA;browser=CHROME&#xA;url=$vCosco_Url$&#xA;timeoutValue=240" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 2" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Always]" ScopeGuid="a624c0db-efb0-4471-84ea-2a5c98bca510" Timeout="[240]">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence />
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.OCREngine>
+              <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                <ActivityFunc.Argument>
+                  <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                </ActivityFunc.Argument>
+              </ActivityFunc>
+            </uix:NApplicationCard.OCREngine>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;html app='chrome.exe' title='*' /&gt;" Url="[vCosco_Url]" />
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+          <uix:NCheckState sap2010:Annotation.AnnotationText="command=waitForWindow&#xA;uid=3b766eaa-8f8a-4b6e-b284-ce6b3727c6be&#xA;waitType=OPEN&#xA;window=$window-3$&#xA;waitTimeout=120&#xA;isThrowException=False" DisplayName="Check App State 2" HealingAgentBehavior="Disabled" Timeout="[120]">
+            <uix:NCheckState.IfExists>
+              <Sequence />
+            </uix:NCheckState.IfExists>
+            <uix:NCheckState.IfNotExists>
+              <Sequence />
+            </uix:NCheckState.IfNotExists>
+            <uix:NCheckState.Target>
+              <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" Guid="5900b2f4-362e-4950-8138-5a4aeaae8fae" SearchSteps="Selector" />
+            </uix:NCheckState.Target>
+          </uix:NCheckState>
+          <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=0e00415d-750e-4cc9-a158-a207340fcb1c&#xA;condition=windowExists" DisplayName="Check App State 5" HealingAgentBehavior="Disabled" Timeout="[120]">
+            <uix:NCheckState.IfExists>
+              <Sequence>
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=c313632a-d2bb-4821-892b-612ce9953556&#xA;title=Automation Anywhere Enterprise Client&#xA;content=delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 1" Text="[&quot;delay&quot;]" />
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=993cf4fb-29f1-47ce-845f-5819c00f8c6a&#xA;title=Automation Anywhere Enterprise Client&#xA;content=delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 2" Text="[&quot;delay&quot;]" />
+                <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=dc6ef0d1-8af6-4e3f-909d-38f3a365055f&#xA;textboxAction=CLICK&#xA;runInBackground=False&#xA;wait=15" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 3" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="3942a5b5-a94d-443b-88bd-3db6af92bb85">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence>
+                        <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=dc6ef0d1-8af6-4e3f-909d-38f3a365055f&#xA;textboxAction=CLICK&#xA;runInBackground=False&#xA;wait=15" ClickType="[NClickType.Single]" DisplayName="NClick 1" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="[NMouseButton.Left]" Timeout="[15]">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='INPUT' type='text'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='INPUT' type='text'/&gt;" Guid="8eefd9d0-3dd2-4c22-b21f-eedc568f6528" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiMjFmYmQ4ZmEtMjJjZi00MmU5LTk1YzgtNDAzMmY5MTYwMjRkIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6LTN9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjJ9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjoxfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOi0yfV19LCJyb2xlIjo1LCJpbmRleCI6MCwibGVmdCI6MTg5LCJ0b3AiOjI5OCwid2lkdGgiOjUyNSwiaGVpZ2h0IjozMiwiY2xpY2tYIjozMzcsImNsaWNrWSI6MTMsImRlc2NyaXB0aW9uIjoiIiwic3RhdGVzIjoiIiwiZGVmYXVsdEFjdGlvbiI6IiIsInRlY2hub2xvZ3kiOnsidGVjaFR5cGUiOjYsInBsYXRmb3JtVHlwZSI6MTIsImFwcGxpY2F0aW9uVHlwZSI6MywicHJvY2Vzc0lEIjoiVEEtQ0JTLUNIUk9NRS1BR0VOVCIsIndpbkhhbmRsZSI6IiIsIm9jckVuZ2luZSI6bnVsbCwiaXNTaWx2ZXJsaWdodFRlY2hub2xvZ3kiOmZhbHNlfSwiYWN0aW9ucyI6bnVsbCwicHJvcGVydGllcyI6W3sibmFtZSI6IkRPTVhQYXRoIiwidmFsdWUiOiIvaHRtbC9ib2R5L2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMl0vZGl2WzJdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9mb3JtWzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2lucHV0WzFdIn0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEFsdCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUYWciLCJ2YWx1ZSI6IklOUFVUIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoiaXZ1LXNlbGVjdC1pbnB1dCJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6InRleHQifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIzMiJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjUyNSJ9LHsibmFtZSI6IkhUTUwgVGFnSW5kZXgiLCJ2YWx1ZSI6IjIifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMjE3In0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiIxODAifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vZWxpbmVzLmNvc2Nvc2hpcHBpbmcuY29tL2VidXNpbmVzcy9zYWlsaW5nU2NoZWR1bGUvc2VhcmNoQnlWZXNzZWxOYW1lIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJGcmFtZURPTVhQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiPGlucHV0IHR5cGU9XCJ0ZXh0XCIgcGxhY2Vob2xkZXI9XCJQbGVhc2UgaW5wdXQgdGhlIHZlc3NlbCBuYW1lXCIgY2xhc3M9XCJpdnUtc2VsZWN0LWlucHV0XCI+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn1dLCJhdHRyaWJ1dGVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IjIxZmJkOGZhLTIyY2YtNDJlOS05NWM4LTQwMzJmOTE2MDI0ZCJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlRleHRCb3gifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiItM3wxfDF8MXwyfC0xfDF8MXwxfC0xfDF8LTF8MXwxfDF8MXwxfDF8MXwxfC0yIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiIxODEifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6IjIxOCJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiI1MjUifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjMyIn0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn1dLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzcsNjEsNjcsODBdLCJlcnJvciI6bnVsbCwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsImNhcHR1cmVWZXJzaW9uIjoyNDAwfQ==" InformativeScreenshot="7a48f29b-8a72-4718-b60b-796b5641bd84.png" SearchSteps="Selector" />
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                    </ActivityFunc>
+                  </uix:NApplicationCard.OCREngine>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines' /&gt;" />
+                  </uix:NApplicationCard.TargetApp>
+                </uix:NApplicationCard>
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=0f2a88d6-cd47-4c14-9f17-f46ca5e8fab9&#xA;title=Automation Anywhere Enterprise Client&#xA;content=delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=1" AutoCloseAfter="[TimeSpan.FromSeconds(1)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 3" Text="[&quot;delay&quot;]" />
+                <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=ebcb7e17-83b7-4230-a721-a8bfffad2ec7&#xA;windowValue=$window-3$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=$vVesselName$&#xA;delay=10" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 4" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="bc22d8bd-27ab-4bb2-a57f-644ba6242aaf">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence>
+                        <uix:NTypeInto ActivateBefore="True" sap2010:Annotation.AnnotationText="command=Keystrokes&#xA;uid=ebcb7e17-83b7-4230-a721-a8bfffad2ec7&#xA;windowValue=$window-3$&#xA;typeOfInputStringToType=VALUE&#xA;stringToType=$vVesselName$&#xA;delay=10" ClickBeforeMode="[NClickMode.None]" DelayBefore="[0.01]" DisplayName="NTypeInto 1" EmptyFieldMode="[NEmptyFieldMode.MultiLine]" HealingAgentBehavior="SameAsCard" Text="[vVesselName]" />
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                    </ActivityFunc>
+                  </uix:NApplicationCard.OCREngine>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" />
+                  </uix:NApplicationCard.TargetApp>
+                </uix:NApplicationCard>
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=26fe13b2-03f4-42e4-b451-37c3e4af6c01&#xA;title=Automation Anywhere Enterprise Client&#xA;content=delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=1" AutoCloseAfter="[TimeSpan.FromSeconds(1)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 4" Text="[&quot;delay&quot;]" />
+                <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=30c39ee1-0906-4ce1-a869-9fea2e7fbbfc&#xA;listviewAction=SELECTITEMBYTEXT&#xA;runInBackground=False&#xA;value=$vVesselName$&#xA;wait=15" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 5" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="35c7da6b-a0fb-4cf6-bc23-5a00dc828be0">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence>
+                        <uix:NSelectItem sap2010:Annotation.AnnotationText="command=capture&#xA;uid=30c39ee1-0906-4ce1-a869-9fea2e7fbbfc&#xA;listviewAction=SELECTITEMBYTEXT&#xA;runInBackground=False&#xA;value=$vVesselName$&#xA;wait=15" DisplayName="NSelectItem 1" HealingAgentBehavior="SameAsCard" Item="vVesselName" Timeout="[15]">
+                          <uix:NSelectItem.Target>
+                            <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='UL' innertext='{{vVesselName}}'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='UL' innertext='{{vVesselName}}'/&gt;" Guid="f438d7ae-b676-4ba8-8e76-b95fdf1520b9" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiYmUxY2FhN2EtZGU2OC00ODdiLWI0ZDEtNDE1YmNlYjljYTRjIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjJ9XX0sInJvbGUiOjgsImluZGV4IjowLCJsZWZ0IjoxODgsInRvcCI6MzQzLCJ3aWR0aCI6NTI3LCJoZWlnaHQiOjI4LCJjbGlja1giOjE2NCwiY2xpY2tZIjoxMSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc1NpbHZlcmxpZ2h0VGVjaG5vbG9neSI6ZmFsc2V9LCJhY3Rpb25zIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiRE9NWFBhdGgiLCJ2YWx1ZSI6Ii9odG1sL2JvZHkvZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsyXS9kaXZbMl0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2Zvcm1bMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMl0vdWxbMl0ifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiVUwifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiJpdnUtc2VsZWN0LWRyb3Bkb3duLWxpc3QifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiQ09TQ08gS09SRUEifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjI4In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiNTI3In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMTUifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMjYzIn0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiIxODAifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vZWxpbmVzLmNvc2Nvc2hpcHBpbmcuY29tL2VidXNpbmVzcy9zYWlsaW5nU2NoZWR1bGUvc2VhcmNoQnlWZXNzZWxOYW1lIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJGcmFtZURPTVhQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJJdGVtQ29sbGVjdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiaW5uZXJIVE1MIiwidmFsdWUiOiI8ZGl2IGRhdGEtdi1mOWQ2ZmYzYT1cIlwiPjxsaSBjbGFzcz1cIml2dS1zZWxlY3QtaXRlbVwiPlxuICAgICAgICBDT1NDTyBLT1JFQVxuICAgIDwvbGk+PC9kaXY+In0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiI8dWwgY2xhc3M9XCJpdnUtc2VsZWN0LWRyb3Bkb3duLWxpc3RcIj48ZGl2IGRhdGEtdi1mOWQ2ZmYzYT1cIlwiPjxsaSBjbGFzcz1cIml2dS1zZWxlY3QtaXRlbVwiPlxuICAgICAgICBDT1NDTyBLT1JFQVxuICAgIDwvbGk+PC9kaXY+PC91bD4ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifV0sImF0dHJpYnV0ZXMiOlt7Im5hbWUiOiJVbmlxdWVJRCIsInZhbHVlIjoiYmUxY2FhN2EtZGU2OC00ODdiLWI0ZDEtNDE1YmNlYjljYTRjIn0seyJuYW1lIjoiSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Ik5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiTGlzdFZpZXcifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfDF8MXwxfDJ8LTF8MXwxfDF8LTF8MXwtMXwxfDF8MXwxfDF8MXwxfC0xfDIifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjE4MCJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiMjYzIn0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjUyNyJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiMjgifSx7Im5hbWUiOiJEZXNjcmlwdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiU3RhdGVzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifV0sImlzTGlua2VkIjpmYWxzZX0sIm9ialBhcmVudCI6bnVsbCwib2JqSXRlbSI6bnVsbCwiY2hpbGRyZW4iOltdLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbNyw2MSw4MF0sImVycm9yIjpudWxsLCJicm93c2VyRnJhbWV3b3JrIjoidW5kZWZpbmVkIiwiY2FwdHVyZVZlcnNpb24iOjI0MDB9" InformativeScreenshot="eb3e8531-67be-40b5-805b-002a7dd3bf86.png" SearchSteps="Selector" />
+                          </uix:NSelectItem.Target>
+                        </uix:NSelectItem>
+                        <uix:NClick ActivateBefore="True" sap2010:Annotation.AnnotationText="command=capture&#xA;uid=c283b562-3a0d-49e0-aa75-4bd10f0a5864&#xA;buttonAction=CLICK&#xA;runInBackground=False&#xA;wait=15" ClickType="[NClickType.Single]" DisplayName="NClick 2" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="[NMouseButton.Left]" Timeout="[15]">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='BUTTON' type='button'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='BUTTON' type='button'/&gt;" Guid="fb239cd3-3ff1-48b1-b9a0-2456308d858c" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiZWUyNzA3NzUtMzFlOC00NDA1LWExMDktNjNiOTczYWM4OTJjIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9XX0sInJvbGUiOjEsImluZGV4IjowLCJsZWZ0Ijo3NDYsInRvcCI6Mjk3LCJ3aWR0aCI6MTg2LCJoZWlnaHQiOjM2LCJjbGlja1giOjI0LCJjbGlja1kiOjE0LCJkZXNjcmlwdGlvbiI6IiIsInN0YXRlcyI6IiIsImRlZmF1bHRBY3Rpb24iOiIiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjo2LCJwbGF0Zm9ybVR5cGUiOjEyLCJhcHBsaWNhdGlvblR5cGUiOjMsInByb2Nlc3NJRCI6IlRBLUNCUy1DSFJPTUUtQUdFTlQiLCJ3aW5IYW5kbGUiOiIiLCJvY3JFbmdpbmUiOm51bGwsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiL2h0bWwvYm9keS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzJdL2RpdlsyXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZm9ybVsxXS9kaXZbMV0vZGl2WzJdL2J1dHRvblsxXSJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJCVVRUT04ifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiJidG5TZWFyY2ggaXZ1LWJ0biJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiJGaW5kIFNjaGVkdWxlIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJidXR0b24ifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIzNiJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjE4NiJ9LHsibmFtZSI6IkhUTUwgVGFnSW5kZXgiLCJ2YWx1ZSI6IjEifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMjE3In0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiI3MzgifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vZWxpbmVzLmNvc2Nvc2hpcHBpbmcuY29tL2VidXNpbmVzcy9zYWlsaW5nU2NoZWR1bGUvc2VhcmNoQnlWZXNzZWxOYW1lIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJGcmFtZURPTVhQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IjwhLS0tLT4gPCEtLS0tPiA8c3Bhbj5GaW5kIFNjaGVkdWxlPC9zcGFuPiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiPGJ1dHRvbiBkYXRhLXYtZjlkNmZmM2E9XCJcIiB0eXBlPVwiYnV0dG9uXCIgY2xhc3M9XCJidG5TZWFyY2ggaXZ1LWJ0blwiPjwhLS0tLT4gPCEtLS0tPiA8c3Bhbj5GaW5kIFNjaGVkdWxlPC9zcGFuPjwvYnV0dG9uPiJ9LHsibmFtZSI6IklzVmlzaWJsZSIsInZhbHVlIjoidHJ1ZSJ9XSwiYXR0cmlidXRlcyI6W3sibmFtZSI6IlVuaXF1ZUlEIiwidmFsdWUiOiJlZTI3MDc3NS0zMWU4LTQ0MDUtYTEwOS02M2I5NzNhYzg5MmMifSx7Im5hbWUiOiJJRCIsInZhbHVlIjoiIn0seyJuYW1lIjoiTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkNsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJQYXJlbnQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IldpbmRvd1RpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJSb2xlIiwidmFsdWUiOiJQdXNoQnV0dG9uIn0seyJuYW1lIjoiUGF0aCIsInZhbHVlIjoiMnwxfDF8MXwyfC0xfDF8MXwxfC0xfDF8LTF8MXwxfDF8LTF8MSJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiNzM4In0seyJuYW1lIjoiVG9wIiwidmFsdWUiOiIyMTcifSx7Im5hbWUiOiJXaWR0aCIsInZhbHVlIjoiMTg2In0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiIzNiJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9XSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls3LDYxLDY3LDgwXSwiZXJyb3IiOm51bGwsImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJjYXB0dXJlVmVyc2lvbiI6MjQwMH0=" InformativeScreenshot="4ac8e425-0395-450d-ac53-426c6a3b9287.png" SearchSteps="Selector" />
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                    </ActivityFunc>
+                  </uix:NApplicationCard.OCREngine>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines' /&gt;" />
+                  </uix:NApplicationCard.TargetApp>
+                </uix:NApplicationCard>
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=8a9d7499-9964-452c-b597-12da82ac247b&#xA;title=Automation Anywhere Enterprise Client&#xA;content=delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 5" Text="[&quot;delay&quot;]" />
+                <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=fdd7a959-b9b5-4875-9162-d0d04c3888e3&#xA;title=Automation Anywhere Enterprise Client&#xA;content=delay&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 6" Text="[&quot;delay&quot;]" />
+                <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=29bb5379-167a-48e3-838c-e97d64ef6591&#xA;condition=capture" DisplayName="Check App State 3" HealingAgentBehavior="Disabled" Timeout="[120]">
+                  <uix:NCheckState.IfExists>
+                    <Sequence>
+                      <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=b389b757-d41e-4a30-9c1d-59c1fb0568fe&#xA;return=vLVR" DisplayName="Assign 10">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">[vLVR]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=capture&#xA;uid=a99fce46-063b-43d8-9812-bf6d5216d5c8&#xA;clientAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=HTML InnerText&#xA;wait=15&#xA;return=vLVR" CloseMode="[NAppCloseMode.Never]" DisplayName="NApplicationCard 7" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="eb6e55a4-ea6c-492f-8ea8-ea5c6471665f">
+                        <uix:NApplicationCard.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                            </ActivityAction.Argument>
+                            <Sequence>
+                              <uix:NGetAttribute sap2010:Annotation.AnnotationText="command=capture&#xA;uid=a99fce46-063b-43d8-9812-bf6d5216d5c8&#xA;clientAction=GETPROPERTY&#xA;runInBackground=False&#xA;value=HTML InnerText&#xA;wait=15&#xA;return=vLVR" Attribute="innertext" DisplayName="NGetAttribute 1" HealingAgentBehavior="SameAsCard" Timeout="[15]">
+                                <uix:NGetAttribute.Result>
+                                  <OutArgument x:TypeArguments="x:String">[vLVR]</OutArgument>
+                                </uix:NGetAttribute.Result>
+                                <uix:NGetAttribute.Target>
+                                  <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='DIV' idx='107'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='DIV' idx='107'/&gt;" Guid="d343a367-4c52-4e53-96a6-887d97e1d9c2" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiZDUyYmQ5ZjgtMTNmZS00MTRiLTk1YTMtYmQyZWFmYjA4MzhkIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOi0xfV19LCJyb2xlIjoyNSwiaW5kZXgiOjAsImxlZnQiOjE0OCwidG9wIjoyMzcsIndpZHRoIjoyNDAsImhlaWdodCI6MTgsImNsaWNrWCI6NzgsImNsaWNrWSI6NiwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjo4LCJwcm9jZXNzSUQiOiJtc2VkZ2UiLCJ3aW5IYW5kbGUiOiIiLCJvY3JFbmdpbmUiOm51bGwsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiL2h0bWwvYm9keS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzJdL2RpdlsyXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL2RpdlsyXSJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJESVYifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiJmaWx0ZXItc3VidGl0bGUifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiVm95YWdlIDA3N1cvMDc3RSJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVHlwZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiMTgifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIyNDAifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxMDcifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMTU3In0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiIxNDAifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vZWxpbmVzLmNvc2Nvc2hpcHBpbmcuY29tL2VidXNpbmVzcy9zYWlsaW5nU2NoZWR1bGUvc2VhcmNoQnlWZXNzZWxOYW1lL3Jlc3VsdEJ5Vm95YWdlIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJGcmFtZURPTVhQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IlZveWFnZSAwNzdXLzA3N0UifSx7Im5hbWUiOiJvdXRlckhUTUwiLCJ2YWx1ZSI6IjxkaXYgZGF0YS12LTdhZmJlYzQzPVwiXCIgY2xhc3M9XCJmaWx0ZXItc3VidGl0bGVcIj5Wb3lhZ2UgMDc3Vy8wNzdFPC9kaXY+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn1dLCJhdHRyaWJ1dGVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6ImQ1MmJkOWY4LTEzZmUtNDE0Yi05NWEzLWJkMmVhZmIwODM4ZCJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlBhbmUifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfDF8MXwxfDJ8LTF8MXwxfDF8MXwxfDF8MXwxfC0xIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiIxNDAifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6IjE1NyJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiIyNDAifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjE4In0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn1dLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzcsNjEsODBdLCJlcnJvciI6bnVsbCwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsImNhcHR1cmVWZXJzaW9uIjoyNDAwfQ==" InformativeScreenshot="baf0ae68-3ec8-40b7-a6a9-95ae38cde855.png" SearchSteps="Selector" />
+                                </uix:NGetAttribute.Target>
+                              </uix:NGetAttribute>
+                            </Sequence>
+                          </ActivityAction>
+                        </uix:NApplicationCard.Body>
+                        <uix:NApplicationCard.OCREngine>
+                          <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                            <ActivityFunc.Argument>
+                              <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                            </ActivityFunc.Argument>
+                          </ActivityFunc>
+                        </uix:NApplicationCard.OCREngine>
+                        <uix:NApplicationCard.TargetApp>
+                          <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines' /&gt;" />
+                        </uix:NApplicationCard.TargetApp>
+                      </uix:NApplicationCard>
+                      <ui:Matches FirstMatch="{x:Null}" sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Matches 1" Input="[vLVR]" IsBuilderTabModified="False" Pattern="Voyage(.*?)/" RegexOption="IgnoreCase, Compiled" Result="[matchCollection]" />
+                      <If sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" Condition="[matchCollection.Count &gt; 0]" DisplayName="If 3">
+                        <If.Then>
+                          <Sequence>
+                            <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Assign 11">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[vIN_Voyage]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[matchCollection.FirstOrDefault().Groups(1).Value.Replace(Environment.NewLine, "").Trim()]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence>
+                            <ui:Matches FirstMatch="{x:Null}" sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Matches 2" Input="[vLVR]" IsBuilderTabModified="False" Pattern="Voyage(.*)" RegexOption="IgnoreCase, Compiled" Result="[matchCollection]" />
+                            <If sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" Condition="[matchCollection.Count &gt; 0]" DisplayName="If 2">
+                              <If.Then>
+                                <Sequence>
+                                  <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Assign 12">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vIN_Voyage]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[matchCollection.FirstOrDefault().Groups(1).Value.Replace(Environment.NewLine, "").Trim()]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence>
+                                  <ui:Matches FirstMatch="{x:Null}" sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Matches 3" Input="[vLVR]" IsBuilderTabModified="False" Pattern="(.*?)/" RegexOption="IgnoreCase, Compiled" Result="[matchCollection]" />
+                                  <If sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" Condition="[matchCollection.Count &gt; 0]" DisplayName="If 1">
+                                    <If.Then>
+                                      <Sequence>
+                                        <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Assign 13">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vIN_Voyage]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[matchCollection.FirstOrDefault().Groups(1).Value.Replace(Environment.NewLine, "").Trim()]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Then>
+                                    <If.Else>
+                                      <Sequence>
+                                        <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=deab480a-2dbc-4930-ac01-8518b08e1f72&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=Voyage&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterStringInBeforeAfter=/&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vIN_Voyage" DisplayName="Assign 14">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vIN_Voyage]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Else>
+                                  </If>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                      <ui:Matches FirstMatch="{x:Null}" sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Matches 4" Input="[vLVR]" IsBuilderTabModified="False" Pattern="/(.*?)" RegexOption="IgnoreCase, Compiled" Result="[matchCollection]" />
+                      <If sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" Condition="[matchCollection.Count &gt; 0]" DisplayName="If 6">
+                        <If.Then>
+                          <Sequence>
+                            <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Assign 15">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">[vOUT_Voyage]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">[matchCollection.FirstOrDefault().Groups(1).Value.Replace(Environment.NewLine, "").Trim()]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence>
+                            <ui:Matches FirstMatch="{x:Null}" sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Matches 5" Input="[vLVR]" IsBuilderTabModified="False" Pattern="/(.*)" RegexOption="IgnoreCase, Compiled" Result="[matchCollection]" />
+                            <If sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" Condition="[matchCollection.Count &gt; 0]" DisplayName="If 5">
+                              <If.Then>
+                                <Sequence>
+                                  <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Assign 16">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[vOUT_Voyage]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[matchCollection.FirstOrDefault().Groups(1).Value.Replace(Environment.NewLine, "").Trim()]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence>
+                                  <ui:Matches FirstMatch="{x:Null}" sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Matches 6" Input="[vLVR]" IsBuilderTabModified="False" Pattern="(.*?)" RegexOption="IgnoreCase, Compiled" Result="[matchCollection]" />
+                                  <If sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" Condition="[matchCollection.Count &gt; 0]" DisplayName="If 4">
+                                    <If.Then>
+                                      <Sequence>
+                                        <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Assign 17">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vOUT_Voyage]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[matchCollection.FirstOrDefault().Groups(1).Value.Replace(Environment.NewLine, "").Trim()]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Then>
+                                    <If.Else>
+                                      <Sequence>
+                                        <Assign sap2010:Annotation.AnnotationText="command=beforeAfter&#xA;uid=e11ec5d5-47bf-408b-b3d5-42f539078633&#xA;sourceString=$vLVR$&#xA;getCharacters=BEFOREAFTER&#xA;beforeStringInBeforeAfter=/&#xA;beforeOccurrenceInBeforeAfter=1&#xA;beforeAfterCondition=OR&#xA;afterOccurrenceInBeforeAfter=1&#xA;ifNoMatchFound=EMPTY&#xA;noOfCharsToGet=ALL&#xA;trimSpaces=True&#xA;removeEnter=True&#xA;return=vOUT_Voyage" DisplayName="Assign 18">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[vOUT_Voyage]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Else>
+                                  </If>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                      <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=2dc311a2-53dd-468e-955a-3b207c6421fd&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$vIN_Voyage$&#xA;$vOUT_Voyage$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=1" AutoCloseAfter="[TimeSpan.FromSeconds(1)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 7" Text="[vIN_Voyage+Environment.NewLine+vOUT_Voyage]" />
+                    </Sequence>
+                  </uix:NCheckState.IfExists>
+                  <uix:NCheckState.IfNotExists>
+                    <Sequence />
+                  </uix:NCheckState.IfNotExists>
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='TABLE' idx='1'/&gt;" FuzzySelectorArgument="&lt;html app='chrome.exe' title='COSCO SHIPPING Lines*'/&gt;&lt;webctrl tag='TABLE' idx='1'/&gt;" Guid="0b3b9f19-1a78-4481-9539-95f7297fdd74" ImageBase64="eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiY2Q2ZDdiYTgtMDY4MS00ZjNmLTgyMzEtNmQ2YWQzN2QzZDc4IiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6Mn0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6Mn0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjJ9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjotMX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9XX0sInJvbGUiOjE1LCJpbmRleCI6MCwibGVmdCI6MjQ5LCJ0b3AiOjQxNSwid2lkdGgiOjEzMDUsImhlaWdodCI6NTIwLCJjbGlja1giOjEyNDUsImNsaWNrWSI6MjAwLCJkZXNjcmlwdGlvbiI6IiIsInN0YXRlcyI6IiIsImRlZmF1bHRBY3Rpb24iOiIiLCJ0ZWNobm9sb2d5Ijp7InRlY2hUeXBlIjo2LCJwbGF0Zm9ybVR5cGUiOjEyLCJhcHBsaWNhdGlvblR5cGUiOjMsInByb2Nlc3NJRCI6IlRBLUNCUy1DSFJPTUUtQUdFTlQiLCJ3aW5IYW5kbGUiOiIiLCJvY3JFbmdpbmUiOm51bGwsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9kaXZbQGlkPSdjYXB0dXJlJ10vZGl2WzJdL2RpdlsyXS9kaXZbMV0vZGl2WzFdL2RpdlsxXS9kaXZbMl0vZGl2WzFdL2RpdlsxXS9kaXZbMV0vZGl2WzFdL3RhYmxlWzFdIn0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEFsdCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUYWciLCJ2YWx1ZSI6IlRBQkxFIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBJbm5lclRleHQiLCJ2YWx1ZSI6IlFpbmdkYW9cblx0XG5cdFxuMjAyMi0wOS0yNFxuMDY6MDRcblx0XG5cdFxuMjAyMi0wOS0yNVxuMTY6MTBcblx0XG5cblxuU2hhbmdoYWlcblx0XG5cdFxuMjAyMi0wOS0yN1xuMDA6MzBcblx0XG5cdFxuMjAyMi0wOS0yN1xuMTM6NTdcblx0XG5cblxuTmluZ2JvXG5cdFxuXHRcbjIwMjItMDktMzBcbjE5OjA4XG5cdFxuXHRcbjIwMjItMTAtMDFcbjE0OjI4XG5cdFxuXG5cbk5hbnNoYVxuXHRcblx0XG4yMDIyLTEwLTAzXG4xNzoxMlxuXHRcblx0XG4yMDIyLTEwLTA0XG4xNTozMlxuXHRcblxuXG5UYW5qdW5nIFBlbGVwYXNcblx0XG5cdFxuMjAyMi0xMC0wOFxuMDA6MjVcblx0XG5cdFxuMjAyMi0xMC0wOFxuMTg6NTZcblx0XG5cblxuU2luZ2Fwb3JlXG5cdFxuXHRcbjIwMjItMTAtMDlcbjA3OjQxXG5cdFxuXHRcbjIwMjItMTAtMDlcbjE5OjAyXG5cdFxuXG5cbkNhcGUgVG93blxuXHRcblx0XG4yMDIyLTEwLTMwXG4xMjo0MFxuXHRcblx0XG4yMDIyLTExLTA0XG4wODo1OFxuXHRcblxuXG5XYWx2aXMgQmF5XG5cdFxuXHRcbjIwMjItMTEtMTBcbjE4OjA4XG5cdFxuXHRcbjIwMjItMTEtMTFcbjIwOjI2XG5cdFxuXG5cblBvaW50ZSBOb2lyZVxuXHRcblx0XG4yMDIyLTExLTE3XG4yMzoyOFxuXHRcblx0XG5cdFxuXG5cbkx1YW5kYVxuXHRcbjIwMjItMTEtMjEgTW9uXG4wNDowMFxuXHRcblx0XG4yMDIyLTExLTIzIFdlZFxuMDY6MDBcblx0XG5cdFxuXG5cbkx1YW5kYVxuXHRcbjIwMjItMTEtMjMgV2VkXG4xMDowMFxuXHRcblx0XG4yMDIyLTExLTI2IFNhdFxuMTg6MDBcblx0XG5cdFxuXG5cblNpbmdhcG9yZVxuXHRcbjIwMjItMTItMTUgVGh1XG4xMzowMFxuXHRcblx0XG4yMDIyLTEyLTE2IEZyaVxuMDk6MDBcblx0XG5cdFxuXG5cblFpbmdkYW9cblx0XG4yMDIyLTEyLTI0IFNhdFxuMDE6MDBcblx0XG5cdFxuMjAyMi0xMi0yNSBTdW5cbjAxOjAwIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiI1MjAifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIxMzA1In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMSJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiIzMzUifSx7Im5hbWUiOiJIVE1MIExlZnQiLCJ2YWx1ZSI6IjI0MCJ9LHsibmFtZSI6IkhUTUwgSGFzRnJhbWUiLCJ2YWx1ZSI6ImZhbHNlIn0seyJuYW1lIjoiSFRNTCBGcmFtZVNyYyIsInZhbHVlIjoiaHR0cHM6Ly9lbGluZXMuY29zY29zaGlwcGluZy5jb20vZWJ1c2luZXNzL3NhaWxpbmdTY2hlZHVsZS9zZWFyY2hCeVZlc3NlbE5hbWUvcmVzdWx0QnlWb3lhZ2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkZyYW1lRE9NWFBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiPGNvbGdyb3VwPjxjb2wgd2lkdGg9XCIyMTdcIj48Y29sIHdpZHRoPVwiMjE3XCI+PGNvbCB3aWR0aD1cIjIxN1wiPjxjb2wgd2lkdGg9XCIyMTdcIj48Y29sIHdpZHRoPVwiMjE3XCI+PGNvbCB3aWR0aD1cIjIxN1wiPjwvY29sZ3JvdXA+IDx0Ym9keSBjbGFzcz1cIml2dS10YWJsZS10Ym9keVwiPjx0ciBjbGFzcz1cIml2dS10YWJsZS1yb3dcIj48dGQgY2xhc3M9XCJcIj48ZGl2IGNsYXNzPVwiaXZ1LXRhYmxlLWNlbGxcIj48IS0tLS0+IDwhLS0tLT4gPCEtLS0tPiA8IS0tLS0+IDwhLS0tLT4gPGRpdiBkYXRhLXYtM2NmNWU3YjI9XCJcIiBjbGFzcz1cInRpbWUtbGluZS13cmFwXCI+PGRpdiBkYXRhLXYtM2NmNWU3YjI9XCJcIiBjbGFzcz1cInRpbWUtbGluZXNcIj48ZGl2IGRhdGEtdi0zY2Y1ZTdiMj1cIlwiIGNsYXNzPVwidGltZS1saW5lLWRpcmVjdGlvbiB0aW1lLWxpbmUtaWNvblwiPjxkaXYgZGF0YS12LTNjZjVlN2IyPVwiXCIgY2xhc3M9XCJpY29uLXVwXCIgc3R5bGU9XCJib3JkZXItY29sb3I6IHRyYW5zcGFyZW50O1wiPjwvZGl2PiA8ZGl2IGRhdGEtdi0zY2Y1ZTdiMj1cIlwiIGNsYXNzPVwiaWNvbi1yb3VuZG5lc3MgdGltZS1saW5lLXRoZW1lLWNvbG9yLWdyYXlcIj48L2Rpdj4gPGRpdiBkYXRhLXYtM2NmNWU3YjI9XCJcIiBjbGFzcz1cImljb24tZG93biB0aW1lLWxpbmUtdGhlbWUtY29sb3ItZ3JheVwiPjwvZGl2PjwvZGl2PiA8ZGl2IGRhdGEtdi0zY2Y1ZTdiMj1cIlwiIGNsYXNzPVwidGltZS1saW5lLWRpcmVjdGlvbiB0aW1lLWxpbmUtY29udGVudCB0aW1lLWxpbmUtZm9udC1ncmF5XCI+PHNwYW4gZGF0YS12LTNjZjVlN2IyPVwiXCI+UWluZ2Rhbzwvc3Bhbj48L2Rpdj48L2Rpdj48L2Rpdj48L2Rpdj48L3RkPjx0ZCBjbGFzcz1cIlwiPjxkaXYgY2xhc3M9XCJpdnUtdGFibGUtY2VsbFwiPjwhLS0tLT4gPCEtLS0tPiA8IS0tLS0+IDwhLS0tLT4gPCEtLS0tPiA8ZGl2PjxkaXYgY2xhc3M9XCJiZWZvcmUtdGltZVwiPiAgIDwvZGl2PjxkaXYgY2xhc3M9XCJiZWZvcmUtdGltZVwiIHN0eWxlPVwidGV4dC1hbGlnbjogbGVmdDtcIj4gPC9kaXY+In0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiI8dGFibGUgY2VsbHNwYWNpbmc9XCIwXCIgY2VsbHBhZGRpbmc9XCIwXCIgYm9yZGVyPVwiMFwiIHN0eWxlPVwid2lkdGg6IDEzMDVweDtcIj48Y29sZ3JvdXA+PGNvbCB3aWR0aD1cIjIxN1wiPjxjb2wgd2lkdGg9XCIyMTdcIj48Y29sIHdpZHRoPVwiMjE3XCI+PGNvbCB3aWR0aD1cIjIxN1wiPjxjb2wgd2lkdGg9XCIyMTdcIj48Y29sIHdpZHRoPVwiMjE3XCI+PC9jb2xncm91cD4gPHRib2R5IGNsYXNzPVwiaXZ1LXRhYmxlLXRib2R5XCI+PHRyIGNsYXNzPVwiaXZ1LXRhYmxlLXJvd1wiPjx0ZCBjbGFzcz1cIlwiPjxkaXYgY2xhc3M9XCJpdnUtdGFibGUtY2VsbFwiPjwhLS0tLT4gPCEtLS0tPiA8IS0tLS0+IDwhLS0tLT4gPCEtLS0tPiA8ZGl2IGRhdGEtdi0zY2Y1ZTdiMj1cIlwiIGNsYXNzPVwidGltZS1saW5lLXdyYXBcIj48ZGl2IGRhdGEtdi0zY2Y1ZTdiMj1cIlwiIGNsYXNzPVwidGltZS1saW5lc1wiPjxkaXYgZGF0YS12LTNjZjVlN2IyPVwiXCIgY2xhc3M9XCJ0aW1lLWxpbmUtZGlyZWN0aW9uIHRpbWUtbGluZS1pY29uXCI+PGRpdiBkYXRhLXYtM2NmNWU3YjI9XCJcIiBjbGFzcz1cImljb24tdXBcIiBzdHlsZT1cImJvcmRlci1jb2xvcjogdHJhbnNwYXJlbnQ7XCI+PC9kaXY+IDxkaXYgZGF0YS12LTNjZjVlN2IyPVwiXCIgY2xhc3M9XCJpY29uLXJvdW5kbmVzcyB0aW1lLWxpbmUtdGhlbWUtY29sb3ItZ3JheVwiPjwvZGl2PiA8ZGl2IGRhdGEtdi0zY2Y1ZTdiMj1cIlwiIGNsYXNzPVwiaWNvbi1kb3duIHRpbWUtbGluZS10aGVtZS1jb2xvci1ncmF5XCI+PC9kaXY+PC9kaXY+IDxkaXYgZGF0YS12LTNjZjVlN2IyPVwiXCIgY2xhc3M9XCJ0aW1lLWxpbmUtZGlyZWN0aW9uIHRpbWUtbGluZS1jb250ZW50IHRpbWUtbGluZS1mb250LWdyYXlcIj48c3BhbiBkYXRhLXYtM2NmNWU3YjI9XCJcIj5RaW5nZGFvPC9zcGFuPjwvZGl2PjwvZGl2PjwvZGl2PjwvZGl2PjwvdGQ+PHRkIGNsYXNzPVwiXCI+PGRpdiBjbGFzcz1cIml2dS10YWJsZS1jZWxsXCI+PCEtLS0tPiA8IS0tLS0+IDwhLS0tLT4gPCEtLS0tPiA8IS0tLS0+IDxkaXY+PGRpdiBjbGFzcz1cImJlZm9yZS0ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifV0sImF0dHJpYnV0ZXMiOlt7Im5hbWUiOiJVbmlxdWVJRCIsInZhbHVlIjoiY2Q2ZDdiYTgtMDY4MS00ZjNmLTgyMzEtNmQ2YWQzN2QzZDc4In0seyJuYW1lIjoiSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Ik5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiVGFibGUifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfDF8MXwxfDJ8LTF8MXwxfDF8MXwyfC0xfC0xfDF8MXwxfC0xfDF8MXwxfDF8MSJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiMjQxIn0seyJuYW1lIjoiVG9wIiwidmFsdWUiOiIzMzYifSx7Im5hbWUiOiJXaWR0aCIsInZhbHVlIjoiMTMwNSJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiNTIwIn0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn1dLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzcsNjEsODBdLCJlcnJvciI6bnVsbCwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsImNhcHR1cmVWZXJzaW9uIjoyNDAwfQ==" InformativeScreenshot="b33b86fb-0104-4310-b4a0-57bf7ddea686.png" SearchSteps="Selector" />
+                  </uix:NCheckState.Target>
+                </uix:NCheckState>
+                <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=249130d9-4fb4-4017-b546-71f92b3a010d&#xA;condition=windowExists" DisplayName="Check App State 4" HealingAgentBehavior="Disabled" Timeout="[0]">
+                  <uix:NCheckState.IfExists>
+                    <Sequence>
+                      <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=82a802eb-58df-4e9e-a0d7-ecbeeb98b0b3&#xA;window=$window-3$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 8" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="d751be42-f4f1-4d11-9704-40138190b2fd">
+                        <uix:NApplicationCard.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Do" />
+                          </ActivityAction>
+                        </uix:NApplicationCard.Body>
+                        <uix:NApplicationCard.OCREngine>
+                          <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                            <ActivityFunc.Argument>
+                              <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                            </ActivityFunc.Argument>
+                          </ActivityFunc>
+                        </uix:NApplicationCard.OCREngine>
+                        <uix:NApplicationCard.TargetApp>
+                          <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" />
+                        </uix:NApplicationCard.TargetApp>
+                      </uix:NApplicationCard>
+                    </Sequence>
+                  </uix:NCheckState.IfExists>
+                  <uix:NCheckState.IfNotExists>
+                    <Sequence />
+                  </uix:NCheckState.IfNotExists>
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" Guid="0f06bf9b-40d8-42f3-af7c-e5eaf12552cc" SearchSteps="Selector" />
+                  </uix:NCheckState.Target>
+                </uix:NCheckState>
+              </Sequence>
+            </uix:NCheckState.IfExists>
+            <uix:NCheckState.IfNotExists>
+              <Sequence />
+            </uix:NCheckState.IfNotExists>
+            <uix:NCheckState.Target>
+              <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" Guid="95ece566-5e01-4a90-b4fd-470a5931dab8" SearchSteps="Selector" />
+            </uix:NCheckState.Target>
+          </uix:NCheckState>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=55573d8a-7528-48e3-ae7e-f8e88eaee690" DisplayName="Assign 19">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[errorMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=6a3d3622-5ad7-4492-98bd-f5fbbd385ebc&#xA;source=constant&#xA;userDefined=false&#xA;return=M-IsBotExecutedSuccessfully" DisplayName="Assign 20">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[M_IsBotExecutedSuccessfully]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[false]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" sap2010:Annotation.AnnotationText="command=createFolder&#xA;uid=963779d6-e723-407e-bc6a-ac9f266d038b&#xA;folderPath=$@AAApplicationPath$\Temp\Error Handling&#xA;isOverwrite=True" DisplayName="CreateDirectory 1" Path="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;\Temp\Error Handling&quot;]" />
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5231eb16-d3a3-449d-aa47-223a1971f6ca&#xA;sourceString=$vErrorSnapShotPath$Error_$System:Day.Number:toString$_$System:Month.Number:toString$_$System:Year.Number:toString$_$System:Hour.Number:toString$_$System:Minute.Number:toString$_$System:Second.Number:toString$.png&#xA;return=m-string-start-in-path" DisplayName="Assign 21">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[m_string_start_in_path]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[vErrorSnapShotPath+"Error_"+Date.Now.Day.ToString()+"_"+Date.Now.Month.ToString()+"_"+Date.Now.Year.ToString()+"_"+Date.Now.Hour.ToString()+"_"+Date.Now.Minute.ToString()+"_"+Date.Now.Second.ToString()+".png"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <uix:NTakeScreenshot sap2010:Annotation.AnnotationText="command=captureDesktop&#xA;uid=b0bd0bf2-d8c8-4b36-8726-7d97ff263210&#xA;filePath=file://$m-string-start-in-path$&#xA;isOverwriteFile=True" DisplayName="NTakeScreenshot 1" FileName="[m_string_start_in_path]" FileNameMode="None" HealingAgentBehavior="SameAsCard" />
+              <ui:WriteTextFile File="{x:Null}" sap2010:Annotation.AnnotationText="command=logToFile&#xA;uid=e99abcda-9f45-4eef-b7f3-227e18797dd7&#xA;filePath=file://$@AAApplicationPath$/Temp/Error%20Handling/Error%20Message.txt&#xA;logContent=$errorLineNumber.Number:toString$&#xA;$errorMessage$&#xA;appendTimestamp=False&#xA;logOption=OVERWRITE_FILE&#xA;encodingValue=UTF8" DisplayName="LogToFile 1" FileName="[in_Config(&quot;AAApplicationPath&quot;).ToString()+&quot;/Temp/Error%20Handling/Error%20Message.txt&quot;]" Text="[errorLineNumber.ToString()+Environment.NewLine+errorMessage]" />
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=584f21ac-eb64-4186-a36e-7077bbe1d562&#xA;sourceString=Fail&#xA;return=vTaskStatus" DisplayName="Assign 22">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Fail"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=7015c16d-2104-49d6-b33f-c18cb6b77e2c&#xA;sourceString=$vTaskStatus$&#xA;return=vTaskStatus" DisplayName="Assign 23">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[vTaskStatus]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[vTaskStatus]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch sap2010:Annotation.AnnotationText="command=try&#xA;uid=3e6da7cf-c512-4535-bf55-7afb588e672a" DisplayName="TryCatch 2">
+      <TryCatch.Try>
+        <Sequence>
+          <If sap2010:Annotation.AnnotationText="command=if&#xA;uid=462ec828-f821-41ea-8bd0-a154913f4d64&#xA;condition=stringVariable" Condition="[vTaskStatus.Contains(&quot;Fail&quot;)]" DisplayName="If 7">
+            <If.Then>
+              <Sequence>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=c9fad0b5-3c9e-4e06-b223-eb1b0fcf6594&#xA;sourceString=Error&#xA;return=vLogType" DisplayName="Assign 24">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLogType]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Error"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <uix:NCheckState sap2010:Annotation.AnnotationText="command=if&#xA;uid=65f91745-8179-4a7f-aef8-37f4bb475169&#xA;condition=windowExists" DisplayName="Check App State 6" HealingAgentBehavior="Disabled" Timeout="[0]">
+                  <uix:NCheckState.IfExists>
+                    <Sequence>
+                      <uix:NApplicationCard sap2010:Annotation.AnnotationText="command=closeWindow&#xA;uid=65e7e6d3-41df-449d-a000-65fd9ca8c22b&#xA;window=$window-3$" CloseMode="[NAppCloseMode.Always]" DisplayName="NApplicationCard 9" HealingAgentBehavior="Job" OpenMode="[NAppOpenMode.Never]" ScopeGuid="d1dbeba9-7dad-4289-b494-596312741108">
+                        <uix:NApplicationCard.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Do" />
+                          </ActivityAction>
+                        </uix:NApplicationCard.Body>
+                        <uix:NApplicationCard.OCREngine>
+                          <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                            <ActivityFunc.Argument>
+                              <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                            </ActivityFunc.Argument>
+                          </ActivityFunc>
+                        </uix:NApplicationCard.OCREngine>
+                        <uix:NApplicationCard.TargetApp>
+                          <uix:TargetApp Area="0, 0, 0, 0" Selector="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" />
+                        </uix:NApplicationCard.TargetApp>
+                      </uix:NApplicationCard>
+                    </Sequence>
+                  </uix:NCheckState.IfExists>
+                  <uix:NCheckState.IfNotExists>
+                    <Sequence />
+                  </uix:NCheckState.IfNotExists>
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" FullSelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" FuzzySelectorArgument="&lt;wnd app='*' title='COSCO SHIPPING Lines*' /&gt;" Guid="43d655e1-40bb-4b39-a61c-0d3fcc4a1782" SearchSteps="Selector" />
+                  </uix:NCheckState.Target>
+                </uix:NCheckState>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=8d580976-c5ac-44f1-9832-b28ff86d8eac&#xA;sourceString=$vLogType$&#xA;return=vLogType" DisplayName="Assign 25">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vLogType]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vLogType]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=5df61a8a-d838-4f3a-a282-14322a6cd550&#xA;sourceString=$System:AATaskName$&#xA;return=vTaskDetails" DisplayName="Assign 26">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskDetails]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[WorkflowName]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=751134b9-688f-49ea-8db5-02776b203faf&#xA;sourceString=$vTaskDetails$&#xA;return=vTaskDetails" DisplayName="Assign 27">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vTaskDetails]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vTaskDetails]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=46d60679-994f-406c-8e16-66e6fcc62b86&#xA;sourceString=$errorLineNumber.Number:toString$&#xA;return=vErrorLineNo" DisplayName="Assign 28">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorLineNo]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[errorLineNumber.ToString()]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=ff1cdab3-bbf8-4007-b402-ec18b1cfc2f5&#xA;sourceString=$vErrorLineNo$&#xA;return=vErrorLineNo" DisplayName="Assign 29">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorLineNo]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vErrorLineNo]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=9d6852bc-09bf-401f-a8b9-d0fb1f3defb5&#xA;sourceString=$errorMessage$&#xA;return=vErrorDescription" DisplayName="Assign 30">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorDescription]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[errorMessage]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap2010:Annotation.AnnotationText="command=assign&#xA;uid=09abc922-1db9-4b5c-8b87-f42ef7e463e7&#xA;sourceString=$vErrorDescription$&#xA;return=vErrorDescription" DisplayName="Assign 31">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[vErrorDescription]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[vErrorDescription]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LVR_Logs&#xA;uid=07e70278-1f35-4276-a56a-9bbcedfa4567&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;FILE&quot;,&#xA;  &quot;string&quot;: &quot;repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/OpsSupport/LVR/LVR_Logs&quot;&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=True&#xA;return=[&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorDescription&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorDescription&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vErrorLineNo&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vErrorLineNo&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vLogType&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vLogType&quot;&#xA;    }&#xA;  },&#xA;  {&#xA;    &quot;key&quot;: &quot;vTaskDetails&quot;,&#xA;    &quot;value&quot;: {&#xA;      &quot;type&quot;: &quot;VARIABLE&quot;,&#xA;      &quot;variableName&quot;: &quot;vTaskDetails&quot;&#xA;    }&#xA;  }&#xA;]" ContinueOnError="[True]" DisplayName="InvokeWorkflowFile 1" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\OpsSupport\LVR\LVR_Logs.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vErrorDescription">[vErrorDescription]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vErrorLineNo">[vErrorLineNo]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vLogType">[vLogType]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="vTaskDetails">[vTaskDetails]</InOutArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                    <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+              </Sequence>
+            </If.Then>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence>
+              <Assign sap2010:Annotation.AnnotationText="command=try&#xA;uid=3e6da7cf-c512-4535-bf55-7afb588e672a" DisplayName="Assign 32">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[Error_Description]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:MessageBox ChosenButton="{x:Null}" sap2010:Annotation.AnnotationText="command=messageBox&#xA;uid=51cae433-7d18-42e8-b1d4-a3e11f3b3dc9&#xA;title=Automation Anywhere Enterprise Client&#xA;content=$errorLineNumber.Number:toString$&#xA;$Error-Description$&#xA;scrollLines=30&#xA;closeMsgBox=True&#xA;timeOut=5" AutoCloseAfter="[TimeSpan.FromSeconds(5)]" Caption="Automation Anywhere Enterprise Client" DisplayName="MessageBox 8" Text="[errorLineNumber.ToString()+Environment.NewLine+Error_Description]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="command=runTask&#xA;taskName=repository:///Automation%20Anywhere/Bots/My%20Tasks/CMA-CGM/Reusable_Components/COMMON/KillAABrowserAgents&#xA;uid=550c8a8a-569a-43ff-a92a-825659689700&#xA;taskbot={&#xA;  &quot;type&quot;: &quot;DICTIONARY&quot;,&#xA;  &quot;dictionary&quot;: []&#xA;}&#xA;repeatOption=DO_NOT_REPEAT&#xA;delayNextRepetition=False&#xA;continueOnError=False" ContinueOnError="[False]" DisplayName="InvokeWorkflowFile 2" UnSafe="False" WorkflowFileName="My Tasks\CMA-CGM\Reusable_Components\COMMON\KillAABrowserAgents.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, uit:TerminalConnection)" x:Key="TerminalSessions">[TerminalSessions]</InOutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

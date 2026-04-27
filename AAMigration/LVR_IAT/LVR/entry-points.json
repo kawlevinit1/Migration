@@ -1,0 +1,20 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "F_A_BA_Master.xaml",
+      "uniqueId": "e95ed292-32cd-4fd4-94f3-36b7ec8cd0e4",
+      "type": "process"
+    },
+    {
+      "filePath": "MainTask.xaml",
+      "uniqueId": "70310d43-5233-4def-b510-bdb65347c1ee",
+      "type": "process"
+    },
+    {
+      "filePath": "WayBill-OBl_Release_Master.xaml",
+      "uniqueId": "ee528705-e988-4428-a963-6476d86e11b7",
+      "type": "process"
+    }
+  ]
+}
